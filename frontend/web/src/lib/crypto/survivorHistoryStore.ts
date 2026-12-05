@@ -1,3 +1,5 @@
+import type { ReportBuilderState } from '../../app/helper/reportBuilder.js';
+import type { SituationSummary } from '../../app/helper/situationSummary.js';
 import { decryptVaultRecord, deriveVaultKey, encryptVaultRecord } from './vault.js';
 
 const DB_NAME = 'cycle_local_store';
@@ -10,6 +12,8 @@ export interface SavedChatMessage {
   role: 'assistant' | 'user';
   text: string;
   aiBadge?: string;
+  followUpQuestion?: string | null;
+  suggestedActions?: string[];
   nextSteps?: string[];
   showPictureCards?: boolean;
   openClock?: boolean;
@@ -64,6 +68,8 @@ export interface SurvivorHistorySnapshot {
   timingStatus: 'within72' | 'past72' | null;
   chatHistory: SavedChatMessage[];
   userMessages: string[];
+  situationSummary?: SituationSummary;
+  reportDraft?: ReportBuilderState;
   notes: SavedPrivateNote[];
   careProgress: SavedCareProgress;
   referrals: SavedReferralRecord[];
@@ -211,6 +217,12 @@ function normalizeSnapshot(raw: unknown): SurvivorHistorySnapshot {
       obj.timingStatus === 'within72' || obj.timingStatus === 'past72' ? obj.timingStatus : null,
     chatHistory: Array.isArray(obj.chatHistory) ? obj.chatHistory : [],
     userMessages: Array.isArray(obj.userMessages) ? obj.userMessages : [],
+    ...(obj.situationSummary && typeof obj.situationSummary === 'object'
+      ? { situationSummary: obj.situationSummary }
+      : {}),
+    ...(obj.reportDraft && typeof obj.reportDraft === 'object'
+      ? { reportDraft: obj.reportDraft }
+      : {}),
     notes: Array.isArray(obj.notes) ? obj.notes : [],
     careProgress: {
       hoursElapsed:

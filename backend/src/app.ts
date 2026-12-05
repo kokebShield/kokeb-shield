@@ -83,16 +83,22 @@ export async function buildApp(env: AppEnv, options: BuildAppOptions = {}) {
     health: '/api/v1/health',
   }));
 
+  const defaultProvider =
+    env.AI_PROVIDER === 'gemini'
+      ? new GeminiLlmProvider({ apiKey: env.GOOGLE_API_KEY, model: env.AI_MODEL })
+      : env.AI_PROVIDER === 'anthropic'
+        ? new AnthropicLlmProvider({ apiKey: env.ANTHROPIC_API_KEY, model: env.AI_MODEL })
+        : env.GOOGLE_API_KEY.trim()
+          ? new GeminiLlmProvider({ apiKey: env.GOOGLE_API_KEY, model: env.AI_MODEL })
+          : new AnthropicLlmProvider({ apiKey: env.ANTHROPIC_API_KEY, model: env.AI_MODEL });
+
   const aiService = new AiClassificationService({
     aiEnabled: env.AI_ENABLED,
-    provider:
-      options.llmProvider ??
-      (env.GOOGLE_API_KEY.trim()
-        ? new GeminiLlmProvider({ apiKey: env.GOOGLE_API_KEY, model: env.AI_MODEL })
-        : new AnthropicLlmProvider({ apiKey: env.ANTHROPIC_API_KEY, model: env.AI_MODEL })),
+    provider: options.llmProvider ?? defaultProvider,
     reviewedContentIds:
       options.reviewedContentIds ?? new Set([...loadReviewedContentIds(), ...ALL_AI_CARD_IDS]),
-    ...(options.aiTimeoutMs !== undefined ? { timeoutMs: options.aiTimeoutMs } : {}),
+    timeoutMs: options.aiTimeoutMs ?? env.AI_TIMEOUT_MS,
+    maxTurns: env.AI_MAX_TURNS,
     ...(options.aiMaxPerIpPerMinute !== undefined
       ? { maxPerIpPerMinute: options.aiMaxPerIpPerMinute }
       : {}),

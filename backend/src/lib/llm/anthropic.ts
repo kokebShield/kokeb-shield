@@ -2,6 +2,7 @@ import Anthropic from '@anthropic-ai/sdk';
 import {
   LlmTimeoutError,
   LlmUnavailableError,
+  type LlmChatRequest,
   type LlmClassificationRequest,
   type LlmClassificationResponse,
   type LlmProvider,
@@ -24,6 +25,15 @@ export class AnthropicLlmProvider implements LlmProvider {
   }
 
   async classify(request: LlmClassificationRequest): Promise<LlmClassificationResponse> {
+    return this.chat({
+      systemPrompt: request.systemPrompt,
+      messages: [{ role: 'user', content: request.userPrompt }],
+      timeoutMs: request.timeoutMs,
+      maxTokens: 300,
+    });
+  }
+
+  async chat(request: LlmChatRequest): Promise<LlmClassificationResponse> {
     if (!this.client || !this.model) {
       throw new LlmUnavailableError('Anthropic API key or AI_MODEL is not configured');
     }
@@ -35,9 +45,12 @@ export class AnthropicLlmProvider implements LlmProvider {
       const response = await this.client.messages.create(
         {
           model: this.model,
-          max_tokens: 300,
+          max_tokens: request.maxTokens ?? 900,
           system: request.systemPrompt,
-          messages: [{ role: 'user', content: request.userPrompt }],
+          messages: request.messages.map((m) => ({
+            role: m.role,
+            content: m.content,
+          })),
         },
         { signal: controller.signal },
       );

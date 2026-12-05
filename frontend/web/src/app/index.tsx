@@ -296,8 +296,19 @@ export default function ProtectedApp({
   );
 
   const handleHistoryChatChange = useCallback(
-    (chatHistory: SavedChatMessage[], userMessages: string[]) => {
-      commitHistoryUpdate((prev) => ({ ...prev, chatHistory, userMessages }));
+    (
+      chatHistory: SavedChatMessage[],
+      userMessages: string[],
+      situationSummary?: typeof historySnapshot.situationSummary,
+      reportDraft?: typeof historySnapshot.reportDraft,
+    ) => {
+      commitHistoryUpdate((prev) => ({
+        ...prev,
+        chatHistory,
+        userMessages,
+        ...(situationSummary ? { situationSummary } : {}),
+        ...(reportDraft ? { reportDraft } : {}),
+      }));
     },
     [commitHistoryUpdate],
   );
@@ -465,10 +476,17 @@ export default function ProtectedApp({
             onOpenMore={() => setView('more')}
             savedMessages={historySnapshot.chatHistory}
             savedUserHistory={historySnapshot.userMessages}
+            {...(historySnapshot.situationSummary
+              ? { savedSituationSummary: historySnapshot.situationSummary }
+              : {})}
+            {...(historySnapshot.reportDraft
+              ? { savedReportDraft: historySnapshot.reportDraft }
+              : {})}
             historyHydratedVersion={historyHydratedVersion}
             historyApproved={historySnapshot.approved}
             onToggleHistoryApproval={handleToggleHistoryApproval}
             onHistoryChange={handleHistoryChatChange}
+            onSaveVaultNote={handleSaveNoteToHistory}
             onPreparePassport={(summaryText, serviceId) => {
               setPassportDraft(summaryText);
               setPassportTargetServiceId(serviceId ?? '');

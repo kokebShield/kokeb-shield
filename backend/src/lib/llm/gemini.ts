@@ -1,6 +1,7 @@
 import {
   LlmTimeoutError,
   LlmUnavailableError,
+  type LlmChatRequest,
   type LlmClassificationRequest,
   type LlmClassificationResponse,
   type LlmProvider,
@@ -30,6 +31,15 @@ export class GeminiLlmProvider implements LlmProvider {
   }
 
   async classify(request: LlmClassificationRequest): Promise<LlmClassificationResponse> {
+    return this.chat({
+      systemPrompt: request.systemPrompt,
+      messages: [{ role: 'user', content: request.userPrompt }],
+      timeoutMs: request.timeoutMs,
+      maxTokens: 1000,
+    });
+  }
+
+  async chat(request: LlmChatRequest): Promise<LlmClassificationResponse> {
     if (!this.apiKey || !this.model) {
       throw new LlmUnavailableError('Google API key or AI_MODEL is not configured');
     }
@@ -50,15 +60,13 @@ export class GeminiLlmProvider implements LlmProvider {
           systemInstruction: {
             parts: [{ text: request.systemPrompt }],
           },
-          contents: [
-            {
-              role: 'user',
-              parts: [{ text: request.userPrompt }],
-            },
-          ],
+          contents: request.messages.map((m) => ({
+            role: m.role === 'assistant' ? 'model' : 'user',
+            parts: [{ text: m.content }],
+          })),
           generationConfig: {
-            temperature: 0,
-            maxOutputTokens: 1000,
+            temperature: 0.2,
+            maxOutputTokens: request.maxTokens ?? 1000,
             responseMimeType: 'application/json',
           },
         }),

@@ -8,9 +8,22 @@ export interface LlmClassificationResponse {
   rawText: string;
 }
 
+export interface LlmChatMessage {
+  role: 'user' | 'assistant';
+  content: string;
+}
+
+export interface LlmChatRequest {
+  systemPrompt: string;
+  messages: LlmChatMessage[];
+  timeoutMs: number;
+  maxTokens?: number;
+}
+
 export interface LlmProvider {
   readonly name: string;
   classify(request: LlmClassificationRequest): Promise<LlmClassificationResponse>;
+  chat?(request: LlmChatRequest): Promise<LlmClassificationResponse>;
 }
 
 export class LlmTimeoutError extends Error {

@@ -33,7 +33,10 @@ const EnvSchema = z
       .enum(['true', 'false'])
       .default('false')
       .transform((value) => value === 'true'),
+    AI_PROVIDER: z.enum(['auto', 'anthropic', 'gemini']).default('auto'),
     AI_MODEL: z.string().default(''),
+    AI_MAX_TURNS: z.coerce.number().int().min(1).max(12).default(8),
+    AI_TIMEOUT_MS: z.coerce.number().int().min(1000).max(60000).default(15000),
     ANTHROPIC_API_KEY: z.string().default(''),
     GOOGLE_API_KEY: z.string().default(''),
     HASAB_API_KEY: z.string().default(''),
