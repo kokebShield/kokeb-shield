@@ -186,7 +186,9 @@ function Footer({
       <footer className="site-footer">
         <div className="site-footer-main">
           <div className="site-footer-brand">
-            <div className="site-footer-mark" aria-hidden="true">✦</div>
+            <div className="site-footer-mark" aria-hidden="true">
+              ✦
+            </div>
             <div>
               <strong>Kokeb (ኮከብ)</strong>
               <p>Quiet support, wherever you are.</p>
@@ -203,21 +205,39 @@ function Footer({
         <div className="site-footer-links">
           <div>
             <span className="site-footer-heading">Find support</span>
-            <button type="button" onClick={() => setView('helper')}>Help Chat</button>
-            <button type="button" onClick={() => setView('professionals')}>Talk to a professional</button>
-            <button type="button" onClick={() => setView('directory')}>Support directory</button>
+            <button type="button" onClick={() => setView('helper')}>
+              Help Chat
+            </button>
+            <button type="button" onClick={() => setView('professionals')}>
+              Talk to a professional
+            </button>
+            <button type="button" onClick={() => setView('directory')}>
+              Support directory
+            </button>
           </div>
           <div>
             <span className="site-footer-heading">Tools</span>
-            <button type="button" onClick={() => setView('ussd')}>Feature-phone access</button>
-            <button type="button" onClick={() => setView('care')}>Care and guidance</button>
-            <button type="button" onClick={() => setView('more')}>Private tools</button>
+            <button type="button" onClick={() => setView('ussd')}>
+              Feature-phone access
+            </button>
+            <button type="button" onClick={() => setView('care')}>
+              Care and guidance
+            </button>
+            <button type="button" onClick={() => setView('more')}>
+              Private tools
+            </button>
           </div>
           <div>
             <span className="site-footer-heading">Privacy</span>
-            <button type="button" onClick={() => setView('trust')}>Privacy and device data</button>
-            <button type="button" onClick={() => setView('rights')}>Your rights</button>
-            <span className="site-footer-status"><span aria-hidden="true">●</span> Built for safer choices</span>
+            <button type="button" onClick={() => setView('trust')}>
+              Privacy and device data
+            </button>
+            <button type="button" onClick={() => setView('rights')}>
+              Your rights
+            </button>
+            <span className="site-footer-status">
+              <span aria-hidden="true">●</span> Built for safer choices
+            </span>
           </div>
         </div>
         <div className="site-footer-bottom">

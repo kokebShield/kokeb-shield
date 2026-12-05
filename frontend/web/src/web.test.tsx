@@ -120,7 +120,9 @@ describe('@safe-path/web', () => {
     });
     fireEvent.click(screen.getByText('Save and open calendar'));
 
-    await waitFor(() => expect(screen.getByText('Calendar')).toBeTruthy());
+    await waitFor(() =>
+      expect(screen.getAllByRole('button', { name: 'Calendar' }).length).toBeGreaterThanOrEqual(1),
+    );
     expect(screen.getByText('Period in 8 days')).toBeTruthy();
     expect(screen.queryByRole('button', { name: 'EN' })).toBeNull();
     expect(screen.queryByRole('button', { name: 'አማ' })).toBeNull();
@@ -591,11 +593,24 @@ describe('@safe-path/web', () => {
     expect(screen.getByText('Period · Day 1')).toBeTruthy();
     expect(screen.getByText('Day 1 cramps noted')).toBeTruthy();
 
-    fireEvent.click(screen.getByRole('button', { name: 'Insights' }));
+    fireEvent.click(screen.getAllByRole('button', { name: 'Insights' })[0]!);
     expect(screen.getByText('Recorded periods')).toBeTruthy();
     expect(screen.getAllByText(/Day 1 cramps noted/).length).toBeGreaterThanOrEqual(1);
 
     fireEvent.click(screen.getByRole('button', { name: 'Period days' }));
     expect(screen.getAllByText(/Flow: Medium/).length).toBeGreaterThanOrEqual(1);
+  });
+
+  it('renders mobile-responsive Help Chat layout, sticky composer controls, and mobile bottom navigation', () => {
+    const { container } = render(<ProtectedApp />);
+    fireEvent.click(screen.getByRole('button', { name: 'Skip for now' }));
+
+    expect(container.querySelector('.sp-chat-grid')).toBeTruthy();
+    expect(container.querySelector('.sp-chat-card')).toBeTruthy();
+    expect(container.querySelector('.sp-chat-top')).toBeTruthy();
+    expect(container.querySelector('.sp-welcome-cards')).toBeTruthy();
+    expect(container.querySelector('.sp-chat-composer')).toBeTruthy();
+    expect(container.querySelector('.sp-speak-btn')).toBeTruthy();
+    expect(screen.getByRole('navigation', { name: 'Mobile navigation' })).toBeTruthy();
   });
 });

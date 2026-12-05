@@ -1342,7 +1342,7 @@ export function HelperPage({
             />
             <button
               type="button"
-              className="sp-chip-btn"
+              className="sp-chip-btn sp-speak-btn"
               aria-label={isRecording ? enUi.helper.voice.stop : enUi.helper.voice.start}
               onClick={isRecording ? stopVoiceRecording : startVoiceRecording}
             >

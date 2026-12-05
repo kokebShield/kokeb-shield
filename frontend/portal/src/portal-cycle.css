@@ -354,3 +354,16 @@
     gap: 10px;
   }
 }
+
+@media (max-width: 639px) {
+  .org-portal-mobilebar {
+    padding: 12px;
+  }
+  .org-portal-main {
+    padding: 16px 12px 36px;
+  }
+  .org-portal-card {
+    padding: 16px 14px;
+    border-radius: 14px;
+  }
+}
