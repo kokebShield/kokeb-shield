@@ -1297,6 +1297,24 @@ export function CycleApp({
               </div>
             </section>
           )}
+          <footer className="cycle-site-footer">
+            <div className="cycle-site-footer-main">
+              <div>
+                <strong>Kokeb (ኮከብ)</strong>
+                <span> A calm space for everyday care.</span>
+              </div>
+              <span className="cycle-site-footer-note">Your entries stay on this device.</span>
+            </div>
+            <nav className="cycle-site-footer-links" aria-label="Footer navigation">
+              <button type="button" onClick={() => setActiveTab('calendar')}>{copy.navCalendar}</button>
+              <button type="button" onClick={() => openLogForKey(selectedKey)}>{copy.navLog}</button>
+              <button type="button" onClick={() => setActiveTab('insights')}>{copy.navInsights}</button>
+            </nav>
+            <div className="cycle-site-footer-bottom">
+              <span>© {new Date().getFullYear()} Kokeb</span>
+              <span>Private by design</span>
+            </div>
+          </footer>
         </main>
       </div>
     </div>
