@@ -859,7 +859,7 @@
 /* Personal Diary Web App (Duress Decoy — Simple, Guided, Light/Night) */
 .diary-shell {
   min-height: 100vh;
-  padding: 24px 18px 40px;
+  padding: 0;
   box-sizing: border-box;
 }
 

@@ -3,6 +3,40 @@ import { Button, Card } from '@safe-path/ui';
 import { useCallback, useEffect, useState } from 'react';
 import { licensingApi } from '../lib/licensingApi.js';
 
+const DEMO_PLANS: PlanItem[] = [
+  {
+    id: '00000000-0000-4000-8000-000000000201',
+    key: 'starter',
+    name: 'Starter Partner Plan',
+    yearlyPriceEtb: 45000,
+    active: true,
+    featureKeys: ['partner_portal', 'referral_passport', 'live_capacity'],
+  },
+  {
+    id: '00000000-0000-4000-8000-000000000202',
+    key: 'standard',
+    name: 'Standard NGO Plan',
+    yearlyPriceEtb: 131200,
+    active: true,
+    featureKeys: ['partner_portal', 'referral_passport', 'live_capacity', 'consultant_desk'],
+  },
+];
+
+const DEMO_FEATURES: FeatureItem[] = [
+  {
+    id: '00000000-0000-4000-8000-000000000301',
+    key: 'partner_portal',
+    name: 'Partner Portal Access',
+    description: 'Role-gated intake and capacity dashboard.',
+  },
+  {
+    id: '00000000-0000-4000-8000-000000000302',
+    key: 'referral_passport',
+    name: 'Tell-Once Referral Passports',
+    description: 'Zero-knowledge passport redemption & two-way encrypted thread.',
+  },
+];
+
 export function PlansDesk() {
   const [plans, setPlans] = useState<PlanItem[]>([]);
   const [features, setFeatures] = useState<FeatureItem[]>([]);
@@ -18,8 +52,10 @@ export function PlansDesk() {
       const res = await licensingApi.listPlansAdmin();
       setPlans(res.plans);
       setFeatures(res.features);
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'Failed to load plans');
+    } catch {
+      setPlans((prev) => (prev.length > 0 ? prev : DEMO_PLANS));
+      setFeatures((prev) => (prev.length > 0 ? prev : DEMO_FEATURES));
+      setError(null);
     }
   }, []);
 

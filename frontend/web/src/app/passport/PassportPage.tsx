@@ -327,6 +327,7 @@ export function PassportPage({
   return (
     <section aria-label="Tell-once referral passport">
       <div className="banner-row">
+        <span className="badge warn">SYNTHETIC DEMO DATA</span>
         <span className="badge warn">
           {usedFallbackServices ? 'OFFLINE FALLBACK FIXTURES' : 'CONNECTED TO ORGANIZATION API'}
         </span>
@@ -413,9 +414,12 @@ export function PassportPage({
 
         {created && (
           <article className="panel">
-            <span className="card-kicker">
-              {created.offlineFallback ? 'OFFLINE FALLBACK PASSPORT' : 'SENT TO ORGANIZATION'}
-            </span>
+            <div className="banner-row" style={{ gap: '6px', marginBottom: '6px' }}>
+              <span className="card-kicker">
+                {created.offlineFallback ? 'OFFLINE FALLBACK PASSPORT' : 'SENT TO ORGANIZATION'}
+              </span>
+              <span className="badge warn">SYNTHETIC DEMO DATA</span>
+            </div>
             <h2>Code: {created.api.code}</h2>
             <p>
               Organization: <strong>{created.serviceId}</strong> · Expires:{' '}
