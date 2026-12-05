@@ -1306,9 +1306,15 @@ export function CycleApp({
               <span className="cycle-site-footer-note">Your entries stay on this device.</span>
             </div>
             <nav className="cycle-site-footer-links" aria-label="Footer navigation">
-              <button type="button" onClick={() => setActiveTab('calendar')}>{copy.navCalendar}</button>
-              <button type="button" onClick={() => openLogForKey(selectedKey)}>{copy.navLog}</button>
-              <button type="button" onClick={() => setActiveTab('insights')}>{copy.navInsights}</button>
+              <button type="button" onClick={() => setActiveTab('calendar')}>
+                {copy.navCalendar}
+              </button>
+              <button type="button" onClick={() => openLogForKey(selectedKey)}>
+                {copy.navLog}
+              </button>
+              <button type="button" onClick={() => setActiveTab('insights')}>
+                {copy.navInsights}
+              </button>
             </nav>
             <div className="cycle-site-footer-bottom">
               <span>© {new Date().getFullYear()} Kokeb</span>
