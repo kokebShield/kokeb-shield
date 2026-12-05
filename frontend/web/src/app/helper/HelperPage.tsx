@@ -867,8 +867,13 @@ export function HelperPage({
       }
     }
 
+    // Natural report requests should open the guided report flow immediately.
+    const directReportRequest =
+      /\b(i want to report|want to report|report this|file a report|file report)\b/.test(lower);
+
     // Trigger guided report builder if she asks to report/document/resume (or says resume/continue when paused)
     if (
+      directReportRequest ||
       /\b(prepare a report|make a report|write a report|create a report|start report|resume report|continue report|document this|official report)\b|ሪፖርት/.test(
         lower,
       ) ||
