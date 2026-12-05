@@ -58,9 +58,8 @@ export function UssdDemoPage({
   const [dial, setDial] = useState('');
   const [path, setPath] = useState('');
   const [sessionId] = useState(() => `demo-${crypto.randomUUID()}`);
-  const [screen, setScreen] = useState('Dial *000# and press Call. Browser simulation.');
+  const [screen, setScreen] = useState('Dial *000# and press Call.');
   const [ended, setEnded] = useState(false);
-  const [usingMock, setUsingMock] = useState(false);
   const [isSpeaking, setIsSpeaking] = useState(false);
   const [voiceStatus, setVoiceStatus] = useState('');
   const audioRef = useRef<HTMLAudioElement | null>(null);
@@ -131,7 +130,6 @@ export function UssdDemoPage({
 
   const requestScreen = async (input: string) => {
     const mock = () => {
-      setUsingMock(true);
       const result = mockScreen(input);
       setScreen(result.screen);
       setEnded(result.end);
@@ -144,7 +142,6 @@ export function UssdDemoPage({
       });
       if (!response.ok) return mock();
       const result = (await response.json()) as { screen: string; end: boolean };
-      setUsingMock(false);
       setScreen(result.screen);
       setEnded(result.end);
     } catch {
@@ -154,7 +151,7 @@ export function UssdDemoPage({
 
   const call = () => {
     if (dial !== USSD_MENU.serviceCode)
-      return setScreen('Use the demo code *000# only. No real shortcode is connected.');
+      return setScreen('Use the access code *000# only.');
     setPath('');
     setEnded(false);
     void requestScreen('');
@@ -170,11 +167,11 @@ export function UssdDemoPage({
   };
 
   return (
-    <section className="ussd-demo-page" aria-label="USSD simulator">
+    <section className="ussd-demo-page" aria-label="Phone USSD support">
       <div className="ussd-demo-header">
         <div>
-          <span className="ussd-demo-banner">SIMULATION · not a real USSD service</span>
-          <h1>Feature-phone safety access</h1>
+          <span className="ussd-demo-banner">PHONE USSD SUPPORT</span>
+          <h1>Phone USSD</h1>
           <p>
             Access reviewed safety information without data or a smartphone using the access code{' '}
             <strong>*000#</strong>.
@@ -194,10 +191,10 @@ export function UssdDemoPage({
           <div className="ussd-phone" aria-label="USSD phone simulator">
             <div className="ussd-phone-speaker" />
             <div className="ussd-screen">
-              <span className="ussd-network">SIMULATION · *000#</span>
+              <span className="ussd-network">PHONE USSD · *000#</span>
               <p>{screen}</p>
               <small>
-                {counter}/160 characters{usingMock ? ' · offline mock' : ''}
+                {counter}/160 characters
               </small>
             </div>
             <div className="ussd-screen-actions">

@@ -16,6 +16,7 @@ import {
 import { toServiceFallbackList } from '../lib/demoAccounts.js';
 import { PortalApiError, portalApi } from '../lib/portalApi.js';
 import { ROLE_DESK_CONFIG } from '../roleConfig.js';
+import { redeemDemoPassport } from '../lib/demoPassportStore.js';
 
 interface DecryptedMessage {
   id: string;
@@ -166,7 +167,10 @@ export function Intake({ staff, refreshKey }: { staff: StaffProfile; refreshKey:
     }
 
     try {
-      const result = await portalApi.redeemPassport(code);
+      const result =
+        staff.id.startsWith('demo-')
+          ? (redeemDemoPassport(code) ?? (await portalApi.redeemPassport(code)))
+          : await portalApi.redeemPassport(code);
       setRedeemed(result);
       setCodeInput('');
       if (optionalKey) {

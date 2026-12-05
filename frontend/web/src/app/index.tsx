@@ -93,6 +93,7 @@ function Header({
   );
   const links: [View, string, boolean][] = [
     ['helper', ui.helper.title, view === 'helper'],
+    ['ussd', 'Phone USSD', view === 'ussd'],
     ['care', ui.nav.care, view === 'care'],
     ['directory', ui.nav.support, view === 'directory'],
     ['more', ui.nav.more, isMoreActive],
@@ -167,6 +168,13 @@ function Footer({
         </button>
         <button
           type="button"
+          className={view === 'ussd' ? 'selected' : ''}
+          onClick={() => setView('ussd')}
+        >
+          USSD
+        </button>
+        <button
+          type="button"
           className={view === 'care' ? 'selected' : ''}
           onClick={() => setView('care')}
         >
@@ -218,7 +226,7 @@ function Footer({
           <div>
             <span className="site-footer-heading">Tools</span>
             <button type="button" onClick={() => setView('ussd')}>
-              Demo: basic phone mode
+              Phone USSD
             </button>
             <button type="button" onClick={() => setView('care')}>
               Care and guidance
@@ -716,7 +724,7 @@ export default function ProtectedApp({
                 <span>Create a short referral code or QR card</span>
               </button>
               <button type="button" className="sp-more-card" onClick={() => setView('ussd')}>
-                <strong>Feature-phone USSD demo</strong>
+                <strong>Phone USSD</strong>
                 <span>Try reviewed safety menus without data or a smartphone</span>
               </button>
               <button type="button" className="sp-more-card" onClick={() => setView('vault')}>

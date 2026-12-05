@@ -2,6 +2,7 @@ import type { StaffIntakeItem, StaffPassportRedeemResponse, StaffProfile } from 
 import { Badge, Button, Card, Eyebrow } from '@safe-path/ui';
 import { type FormEvent, useCallback, useEffect, useState } from 'react';
 import { decryptPassportPayload, extractOutOfBandKey } from '../lib/decryptPassport.js';
+import { redeemDemoPassport } from '../lib/demoPassportStore.js';
 import { PortalApiError, portalApi } from '../lib/portalApi.js';
 
 function parseHandoff(value: string): { code: string; key: string } {
@@ -69,7 +70,10 @@ export function ReportCodes({ staff, refreshKey }: { staff: StaffProfile; refres
     }
     setLoading(true);
     try {
-      const result = await portalApi.redeemPassport(parsed.code);
+      const result =
+        staff.id.startsWith('demo-')
+          ? (redeemDemoPassport(parsed.code) ?? (await portalApi.redeemPassport(parsed.code)))
+          : await portalApi.redeemPassport(parsed.code);
       setRedeemed(result);
       const key = parsed.key || keyInput.trim();
       if (parsed.key) setKeyInput(parsed.key);

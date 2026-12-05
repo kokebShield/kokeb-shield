@@ -16,6 +16,7 @@ import {
   extractOutOfBandKey,
 } from '../../lib/crypto/passportCrypto.js';
 import { createPassportKeyQrPayload } from '../../lib/qr.js';
+import { saveDemoPassport } from '../../lib/demoPassportStore.js';
 
 const ALL_SCOPES: ConsentScope[] = [
   'triage_summary',
@@ -219,8 +220,22 @@ export function PassportPage({
         ...(trimmedCodeWord.length >= 3 ? { codeWord: trimmedCodeWord } : {}),
       });
 
+      const effectiveApiRes = fellBack
+        ? { ...apiRes, expiresAt: new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString() }
+        : apiRes;
+      if (fellBack) {
+        saveDemoPassport({
+          api: effectiveApiRes,
+          ciphertext: encrypted.ciphertext,
+          iv: encrypted.iv,
+          scopes: [...scopes],
+          routing: selectedService,
+          createdAt: new Date().toISOString(),
+        });
+      }
+
       const createdPayload = {
-        api: apiRes,
+        api: effectiveApiRes,
         outOfBandKey: encrypted.outOfBandKey,
         serviceId: selectedService,
         scopes: [...scopes],
@@ -228,25 +243,25 @@ export function PassportPage({
       };
       setCreated(createdPayload);
       onSaveReferral?.({
-        id: apiRes.id,
-        code: apiRes.code,
-        revokeToken: apiRes.revokeToken,
+        id: effectiveApiRes.id,
+        code: effectiveApiRes.code,
+        revokeToken: effectiveApiRes.revokeToken,
         outOfBandKey: encrypted.outOfBandKey,
         serviceId: selectedService,
         scopes: [...scopes],
         summary: summaryText.trim() || 'Survivor-selected intake summary',
         status: 'issued',
-        expiresAt: apiRes.expiresAt,
+        expiresAt: effectiveApiRes.expiresAt,
         createdAt: new Date().toISOString(),
         offlineFallback: fellBack,
       });
-      setLookupCode(apiRes.code);
-      setLookupSecret(apiRes.revokeToken);
+      setLookupCode(effectiveApiRes.code);
+      setLookupSecret(effectiveApiRes.revokeToken);
       setLookupKey(encrypted.outOfBandKey);
       setMessages([]);
       setStatusResult({
         status: 'issued',
-        expiresAt: apiRes.expiresAt,
+        expiresAt: effectiveApiRes.expiresAt,
         updatedAt: new Date().toISOString(),
       });
     } catch (err) {
@@ -355,6 +370,8 @@ export function PassportPage({
             ))}
           </select>
 
+          <details className="passport-advanced">
+            <summary>Choose what to share</summary>
           <p>
             <strong>Consent scopes:</strong>
           </p>
@@ -371,6 +388,7 @@ export function PassportPage({
               </button>
             ))}
           </div>
+          </details>
 
           <label htmlFor="passport-summary">Report summary to encrypt for this organization</label>
           <textarea
@@ -381,16 +399,17 @@ export function PassportPage({
             onChange={(e) => setSummaryText(e.target.value)}
           />
 
-          <label htmlFor="passport-codeword">
-            Optional secret code word (min 3 chars, for check-ins)
-          </label>
-          <input
-            id="passport-codeword"
-            type="text"
-            placeholder="e.g. bluebird"
-            value={codeWord}
-            onChange={(e) => setCodeWord(e.target.value)}
-          />
+          <details className="passport-advanced">
+            <summary>Add a check-in code (optional)</summary>
+            <label htmlFor="passport-codeword">Optional secret code word (for check-ins)</label>
+            <input
+              id="passport-codeword"
+              type="text"
+              placeholder="e.g. bluebird"
+              value={codeWord}
+              onChange={(e) => setCodeWord(e.target.value)}
+            />
+          </details>
 
           <label className="banner-row">
             <input

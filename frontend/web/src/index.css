@@ -892,7 +892,7 @@ output {
 }
 .bottom-nav {
   display: none;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(5, 1fr);
   gap: 8px;
   margin-top: 40px;
   padding-top: 12px;
@@ -1082,6 +1082,22 @@ output {
 .sp-more-help-link:focus-visible {
   color: var(--sp-accent, #3dff86) !important;
   background: var(--sp-surface-hover, #223026) !important;
+}
+.passport-advanced {
+  margin: 4px 0 2px;
+  padding: 10px 12px;
+  border: 1px solid var(--sp-border, #2a382e);
+  border-radius: 10px;
+  background: var(--sp-surface, #1b261e);
+}
+.passport-advanced summary {
+  color: var(--sp-muted, #a9b8ac);
+  cursor: pointer;
+  font-weight: 600;
+}
+.passport-advanced[open] {
+  display: grid;
+  gap: 10px;
 }
 .vault-box {
   display: grid;
