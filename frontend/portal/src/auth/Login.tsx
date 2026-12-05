@@ -1,8 +1,8 @@
 import type { StaffProfile } from '@safe-path/shared';
 import { Button, SyntheticBadge } from '@safe-path/ui';
 import { type FormEvent, useState } from 'react';
-import { CopyIcon, KokebLogo, PasswordEyeIcon } from '../components/KokebLogo.js';
-import { authenticateDemoAccount, DEMO_LOGIN_HINTS } from '../lib/demoAccounts.js';
+import { KokebLogo, PasswordEyeIcon } from '../components/KokebLogo.js';
+import { authenticateDemoAccount } from '../lib/demoAccounts.js';
 import { PortalApiError, portalApi } from '../lib/portalApi.js';
 
 export function Login({
@@ -22,20 +22,9 @@ export function Login({
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
-  const [copiedKey, setCopiedKey] = useState<string | null>(null);
   const [totpCode, setTotpCode] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
-
-  async function copyValue(key: string, text: string) {
-    try {
-      await navigator.clipboard.writeText(text);
-    } catch {
-      // Clipboard API may be restricted on insecure non-localhost origins
-    }
-    setCopiedKey(key);
-    window.setTimeout(() => setCopiedKey((prev) => (prev === key ? null : prev)), 1500);
-  }
 
   async function submitCredentials(event: FormEvent) {
     event.preventDefault();
@@ -117,53 +106,6 @@ export function Login({
             Dedicated workspaces for Platform Admins, Ethiopian One-Stop Organizations, and
             Volunteer Consultants. Sign in below to open your dashboard.
           </p>
-
-          <div
-            className="mt-1 grid gap-1 rounded-[12px] border border-[#e5e0d4] bg-[#f4f1e8] px-3 py-2 text-[11px] text-[#44574a]"
-            aria-label="Demo login credentials"
-          >
-            <p className="font-semibold text-[#1c261e]">Demo accounts (copy or fill):</p>
-            {DEMO_LOGIN_HINTS.map((item) => (
-              <div
-                key={item.email}
-                className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 border-t border-[#e5e0d4] py-1"
-              >
-                <strong className="min-w-[82px] text-[#1c261e]">{item.role}</strong>
-                <div className="flex flex-wrap items-center gap-1.5">
-                  <code className="font-mono text-[11px]">{item.email}</code>
-                  <button
-                    type="button"
-                    className="inline-flex items-center border border-[#e5e0d4] bg-white px-1 py-0.5 text-[10px] text-[#44574a]"
-                    aria-label={`Copy ${item.role} email`}
-                    onClick={() => void copyValue(`${item.role}-email`, item.email)}
-                  >
-                    <CopyIcon copied={copiedKey === `${item.role}-email`} />
-                  </button>
-                  <span className="text-[#8b897e]">·</span>
-                  <code className="font-mono text-[11px]">{item.pass}</code>
-                  <button
-                    type="button"
-                    className="inline-flex items-center border border-[#e5e0d4] bg-white px-1 py-0.5 text-[10px] text-[#44574a]"
-                    aria-label={`Copy ${item.role} password`}
-                    onClick={() => void copyValue(`${item.role}-pass`, item.pass)}
-                  >
-                    <CopyIcon copied={copiedKey === `${item.role}-pass`} />
-                  </button>
-                </div>
-                <button
-                  type="button"
-                  className="border border-[#cbd8c3] bg-white px-2 py-0.5 text-[11px] font-medium text-[#1b4332]"
-                  onClick={() => {
-                    setEmail(item.email);
-                    setPassword(item.pass);
-                    setError('');
-                  }}
-                >
-                  Use
-                </button>
-              </div>
-            ))}
-          </div>
         </div>
 
         <section className="org-portal-card bg-white p-6 sm:p-7">

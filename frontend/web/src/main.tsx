@@ -216,6 +216,11 @@ export function CalcRoot({ onOpenOrganization }: { onOpenOrganization?: () => vo
                 ? 'በቀን መቁጠሪያው ላይ ቀናትን 1–9 (10 ለ0) በመንካት ወይም በኪቦርድ በመጻፍ መክፈት ይችላሉ።'
                 : 'Tip: tap calendar days 1–9 (day 10 = 0) or type your passcode on the keyboard. Diary passcode opens a harmless diary page.'}
             </p>
+            <p className="cycle-setup-hint">
+              {am
+                ? 'ማሳሰቢያ፦ ይህ የመጀመሪያ ማዋቀሪያ ገጽ ከተቀመጠ በኋላ ዳግም አይመጣም። የይለፍ ቃልዎን መቀየር ከፈለጉ በተጠበቀው ቦታ ውስጥ ያለውን "ተጨማሪ / ቅንብሮች" (Settings) ይጠቀሙ።'
+                : 'Note: This setup page appears only once and will never show again after saving. If you ever want to change your passcode later, use Settings (More tools) inside the protected space.'}
+            </p>
             {setupError && (
               <p className="cycle-error" role="alert">
                 {setupError}
