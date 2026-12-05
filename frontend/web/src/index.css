@@ -1041,6 +1041,48 @@ output {
   color: var(--sp-subtle, #718477);
   font-size: 0.74rem;
 }
+.sp-more-help {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 22px;
+  margin-top: 22px;
+  padding: 20px 22px;
+  border: 1px solid var(--sp-border, #2a382e);
+  border-radius: 16px;
+  background: linear-gradient(135deg, var(--sp-surface, #1b261e), var(--sp-card, #131c16));
+}
+.sp-more-help-kicker {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--sp-accent, #3dff86);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+.sp-more-help h2 {
+  margin: 0;
+  color: var(--sp-text, #eef3ea);
+  font-size: 1.05rem;
+}
+.sp-more-help p {
+  margin: 5px 0 0;
+  color: var(--sp-muted, #a9b8ac);
+  font-size: 0.86rem;
+}
+.sp-more-help-link {
+  min-height: 42px;
+  padding: 0 16px;
+  border-color: var(--sp-primary-border, #52bb74) !important;
+  color: var(--sp-text, #eef3ea) !important;
+  background: transparent !important;
+  white-space: nowrap;
+}
+.sp-more-help-link:hover,
+.sp-more-help-link:focus-visible {
+  color: var(--sp-accent, #3dff86) !important;
+  background: var(--sp-surface-hover, #223026) !important;
+}
 .vault-box {
   display: grid;
   gap: 10px;
@@ -2115,6 +2157,14 @@ output {
   .site-footer-bottom {
     display: grid;
     gap: 4px;
+  }
+  .sp-more-help {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .sp-more-help-link {
+    width: 100%;
   }
 }
 

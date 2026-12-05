@@ -295,6 +295,7 @@ export function HelperPage({
   onNavigate,
   onTalkToPerson,
   onTalkToProfessional,
+  onOpenUssd,
   onOpenCare,
   onOpenMore,
   onPreparePassport,
@@ -310,6 +311,7 @@ export function HelperPage({
   onNavigate?: (target: SupportCardNavTarget) => void;
   onTalkToPerson: () => void;
   onTalkToProfessional: () => void;
+  onOpenUssd: () => void;
   onOpenCare: () => void;
   onOpenMore: () => void;
   onPreparePassport?: (summaryText: string, serviceId?: string) => void;
@@ -1353,6 +1355,16 @@ export function HelperPage({
             </button>
           </form>
         </div>
+        <section className="sp-more-help" aria-label="More ways to get help">
+          <div>
+            <span className="sp-more-help-kicker">MORE WAYS TO GET HELP</span>
+            <h2>No smartphone? Use a basic phone (USSD).</h2>
+            <p>Access reviewed safety information with a simple feature-phone menu.</p>
+          </div>
+          <button type="button" className="sp-more-help-link" onClick={onOpenUssd}>
+            Open basic phone mode <span aria-hidden="true">→</span>
+          </button>
+        </section>
       </div>
     </section>
   );

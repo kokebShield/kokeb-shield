@@ -218,7 +218,7 @@ function Footer({
           <div>
             <span className="site-footer-heading">Tools</span>
             <button type="button" onClick={() => setView('ussd')}>
-              Feature-phone access
+              Demo: basic phone mode
             </button>
             <button type="button" onClick={() => setView('care')}>
               Care and guidance
@@ -526,6 +526,7 @@ export default function ProtectedApp({
             onNavigate={(target) => setView(target)}
             onTalkToPerson={() => setView('directory')}
             onTalkToProfessional={() => setView('professionals')}
+            onOpenUssd={() => setView('ussd')}
             onOpenCare={() => setView('care')}
             onOpenMore={() => setView('more')}
             savedMessages={historySnapshot.chatHistory}
