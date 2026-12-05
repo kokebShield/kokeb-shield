@@ -31,6 +31,7 @@ import { CarePage } from './care/CarePage.js';
 import { DirectoryPage } from './directory/DirectoryPage.js';
 import { HelperPage, type TimingStatus } from './helper/HelperPage.js';
 import { PassportPage } from './passport/PassportPage.js';
+import { UssdRoadmapCard } from './components/UssdRoadmapCard.js';
 import { RightsPage } from './rights/RightsPage.js';
 import { PrivacyNotice } from './trust/PrivacyNotice.js';
 import { VaultPage } from './vault/VaultPage.js';
@@ -648,6 +649,8 @@ export default function ProtectedApp({
                 <span>See what stays on your device or wipe data</span>
               </button>
             </div>
+
+            <UssdRoadmapCard onOpenFullDemo={() => setView('ussd')} />
           </section>
         )}
 

@@ -51,18 +51,28 @@ async function apiJson<T>(path: string, init: RequestInit = {}): Promise<T> {
   if (!['GET', 'HEAD', 'OPTIONS'].includes(method)) {
     headers.set(STAFF_CSRF_HEADER, '1');
   }
-  const res = await fetch(`${getApiBase()}${API_BASE_PATH}${path}`, {
-    ...init,
-    credentials: 'include',
-    headers,
-  });
-  const text = await res.text();
-  const payload = text ? (JSON.parse(text) as Record<string, unknown>) : {};
-  if (!res.ok) {
-    const errObj = payload['error'] as { message?: string } | undefined;
-    throw new Error(errObj?.message ?? `Request failed (${res.status})`);
+  const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+  const timer = controller !== null ? globalThis.setTimeout(() => controller.abort(), 8_000) : null;
+
+  try {
+    const res = await fetch(`${getApiBase()}${API_BASE_PATH}${path}`, {
+      ...init,
+      credentials: 'include',
+      headers,
+      ...(controller ? { signal: controller.signal } : {}),
+    });
+    const text = await res.text();
+    const payload = text ? (JSON.parse(text) as Record<string, unknown>) : {};
+    if (!res.ok) {
+      const errObj = payload['error'] as { message?: string } | undefined;
+      throw new Error(errObj?.message ?? `Request failed (${res.status})`);
+    }
+    return payload as T;
+  } finally {
+    if (timer !== null) {
+      globalThis.clearTimeout(timer);
+    }
   }
-  return payload as T;
 }
 
 export const licensingApi = {

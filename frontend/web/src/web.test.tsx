@@ -1,6 +1,9 @@
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import ProtectedApp from './app/index.js';
+import { UssdRoadmapCard } from './app/components/UssdRoadmapCard.js';
+import { DirectoryPage } from './app/directory/DirectoryPage.js';
+import { PassportPage } from './app/passport/PassportPage.js';
 import { RightsPage } from './app/rights/RightsPage.js';
 import { clearActiveSessionCode } from './boot.js';
 import { DiaryDecoy } from './disguise/DiaryDecoy.js';
@@ -476,12 +479,60 @@ describe('@safe-path/web', () => {
     expect(screen.getByRole('main', { name: 'Personal diary' }).getAttribute('data-theme')).toBe(
       'night',
     );
+    expect(screen.getByRole('button', { name: 'Writing dashboard' })).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: /Saved entries/i }));
     expect(screen.getByText('Study session at library')).toBeTruthy();
+    expect(screen.getAllByText(/^Saved .*:/).length).toBeGreaterThanOrEqual(1);
     fireEvent.change(screen.getByLabelText('Search diary entries'), {
       target: { value: 'macchiato' },
     });
     expect(screen.getByText('Study session at library')).toBeTruthy();
+  });
+
+  it('renders SYNTHETIC DEMO DATA and PUBLIC VERIFIED HELPLINE badges offline with zero alert errors', async () => {
+    vi.spyOn(globalThis, 'fetch').mockRejectedValue(new Error('offline'));
+
+    const { unmount } = render(<DirectoryPage language="en" />);
+    await waitFor(() => {
+      expect(screen.getAllByText('SYNTHETIC DEMO DATA').length).toBeGreaterThanOrEqual(1);
+      expect(screen.getAllByText('PUBLIC VERIFIED HELPLINE').length).toBeGreaterThanOrEqual(1);
+    });
+    expect(screen.queryAllByRole('alert')).toHaveLength(0);
+    unmount();
+
+    render(
+      <PassportPage
+        initialSummary="Confidential follow-up request"
+        initialServiceId="gandhi-osc"
+      />,
+    );
+    await waitFor(() => {
+      expect(screen.getAllByText('SYNTHETIC DEMO DATA').length).toBeGreaterThanOrEqual(1);
+    });
+    expect(screen.queryAllByRole('alert')).toHaveLength(0);
+  });
+
+  it('steps through the interactive 3-screen USSD & Low-Bandwidth Roadmap preview offline', async () => {
+    vi.spyOn(globalThis, 'fetch').mockRejectedValue(new Error('offline'));
+    render(<UssdRoadmapCard onOpenFullDemo={vi.fn()} />);
+
+    expect(screen.getByText('Screen 1 of 3')).toBeTruthy();
+    expect(screen.getByText('Offline PWA Shell (sw.js)')).toBeTruthy();
+    expect(screen.getByText('On-Device NLP & Static JSON Guidance')).toBeTruthy();
+    expect(screen.getByText('USSD & SMS Gateway')).toBeTruthy();
+
+    fireEvent.click(screen.getByRole('button', { name: /1\. Amharic/i }));
+    expect(screen.getByText('Screen 2 of 3')).toBeTruthy();
+
+    fireEvent.click(screen.getByRole('button', { name: /1\. Nearest One-Stop Center/i }));
+    await waitFor(() => {
+      expect(screen.getByText('Screen 3 of 3')).toBeTruthy();
+      expect(
+        screen.getByText(
+          /SIMULATED USSD PREVIEW — Requires Ethio telecom \/ Safaricom shortcode partnership for live deployment\./i,
+        ),
+      ).toBeTruthy();
+    });
   });
 
   it('renders Ethiopia Women Rights content pack across situations, myths, gaps, and languages', () => {

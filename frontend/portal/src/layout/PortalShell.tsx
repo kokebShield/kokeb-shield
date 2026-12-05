@@ -86,6 +86,20 @@ const ALL_LINKS: readonly NavLinkItem[] = [
     roles: ['admin'],
   },
   {
+    to: '/roadmap',
+    key: 'roadmap',
+    fallbackLabel: 'USSD Roadmap',
+    roles: [
+      'admin',
+      'nurse',
+      'shelter_coordinator',
+      'legal_officer',
+      'counsellor',
+      'responder',
+      'org_user',
+    ],
+  },
+  {
     to: '/license',
     key: 'license',
     fallbackLabel: 'Partner Licence',
@@ -146,6 +160,9 @@ export function PortalShell({
                 </div>
               </div>
               <div className="flex items-center gap-2">
+                <span className="inline-flex items-center rounded-full border border-[#c8841a] bg-[#f8f1df] px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#7a4b06]">
+                  SYNTHETIC DEMO DATA
+                </span>
                 {onBackToCalendar ? (
                   <button type="button" className="org-back-pill" onClick={onBackToCalendar}>
                     &larr; Calendar
@@ -233,6 +250,18 @@ export function PortalShell({
           </aside>
 
           <main className="org-portal-main">
+            <div className="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-[12px] border border-[#e5e0d4] bg-white px-4 py-2 text-xs">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="inline-flex items-center rounded-full border border-[#c8841a] bg-[#f8f1df] px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#7a4b06]">
+                  SYNTHETIC DEMO DATA
+                </span>
+                <span className="text-[#6c7268]">
+                  Partner intake, gap analytics, licensing, and audit logs use synthetic demo
+                  fixtures.
+                </span>
+              </div>
+              <span className="font-mono text-[11px] text-[#6c7268]">{roleConfig.roleLabel}</span>
+            </div>
             {liveNotice ? (
               <div
                 role="status"

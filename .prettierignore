@@ -7,3 +7,7 @@ playwright-report/
 test-results/
 .vite/
 *.tsbuildinfo
+.venv/
+**/.venv/**
+.pytest_cache/
+**/.pytest_cache/**

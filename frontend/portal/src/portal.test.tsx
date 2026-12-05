@@ -3,6 +3,9 @@ import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/re
 import { MemoryRouter } from 'react-router-dom';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { PortalApp } from './App.js';
+import { OrganizationsDesk } from './admin/OrganizationsDesk.js';
+import { PaymentsDesk } from './admin/PaymentsDesk.js';
+import { PlansDesk } from './admin/PlansDesk.js';
 import { Alerts } from './alerts/Alerts.js';
 import { Audit } from './audit/Audit.js';
 import { Capacity } from './capacity/Capacity.js';
@@ -10,6 +13,7 @@ import { Gaps } from './gaps/Gaps.js';
 import { Intake } from './intake/Intake.js';
 import { PortalShell } from './layout/PortalShell.js';
 import { Referrals } from './referrals/Referrals.js';
+import { UssdRoadmapCard } from './roadmap/UssdRoadmapCard.js';
 
 describe('@safe-path/portal', () => {
   afterEach(() => {
@@ -95,11 +99,14 @@ describe('@safe-path/portal', () => {
     });
     fireEvent.click(screen.getByRole('button', { name: 'Verify & enter desk' }));
 
-    await waitFor(() => {
-      expect(screen.getByText('Clinical intake & 72h PEP queue')).toBeTruthy();
-      expect(screen.getByText('Clinical & 72h Emergency Checklist')).toBeTruthy();
-      expect(screen.getByText('No clinical passports waiting in queue.')).toBeTruthy();
-    });
+    await waitFor(
+      () => {
+        expect(screen.getByText('Clinical intake & 72h PEP queue')).toBeTruthy();
+        expect(screen.getByText('Clinical & 72h Emergency Checklist')).toBeTruthy();
+        expect(screen.getByText('No clinical passports waiting in queue.')).toBeTruthy();
+      },
+      { timeout: 3000 },
+    );
     expect(fetchMock).toHaveBeenCalledTimes(4);
   });
 
@@ -163,6 +170,7 @@ describe('@safe-path/portal', () => {
         </MemoryRouter>,
       );
       expect(screen.getAllByText('Kokeb (ኮከብ)').length).toBeGreaterThanOrEqual(1);
+      expect(screen.getAllByText('SYNTHETIC DEMO DATA').length).toBeGreaterThanOrEqual(1);
       expect(screen.getByText(c.heading)).toBeTruthy();
       expect(screen.getByText(c.protocolTitle)).toBeTruthy();
       unmount();
@@ -250,5 +258,48 @@ describe('@safe-path/portal', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Create warm referral' }));
     expect(screen.queryAllByRole('alert')).toHaveLength(0);
     unmount();
+  });
+
+  it('falls back seamlessly to synthetic fixtures on Admin Licensing & Payments desks when offline', async () => {
+    vi.spyOn(globalThis, 'fetch').mockRejectedValue(new Error('offline'));
+
+    render(
+      <MemoryRouter>
+        <OrganizationsDesk />
+        <PlansDesk />
+        <PaymentsDesk />
+      </MemoryRouter>,
+    );
+
+    await waitFor(
+      () => {
+        expect(
+          screen.getAllByText('Gandhi Memorial Hospital One-Stop Center').length,
+        ).toBeGreaterThanOrEqual(1);
+        expect(screen.getByText('Starter Partner Plan')).toBeTruthy();
+        expect(screen.getByText(/CBE-SYNTH-88412/)).toBeTruthy();
+      },
+      { timeout: 3000 },
+    );
+    expect(screen.queryAllByRole('alert')).toHaveLength(0);
+  });
+
+  it('steps through Portal USSD & Low-Bandwidth Roadmap simulator offline', async () => {
+    vi.spyOn(globalThis, 'fetch').mockRejectedValue(new Error('offline'));
+    render(<UssdRoadmapCard />);
+
+    expect(screen.getByText('Screen 1 of 3')).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: /1\. Amharic/i }));
+    expect(screen.getByText('Screen 2 of 3')).toBeTruthy();
+
+    fireEvent.click(screen.getByRole('button', { name: /1\. Nearest One-Stop Center/i }));
+    await waitFor(() => {
+      expect(screen.getByText('Screen 3 of 3')).toBeTruthy();
+      expect(
+        screen.getByText(
+          /SIMULATED USSD PREVIEW — Requires Ethio telecom \/ Safaricom shortcode partnership for live deployment\./i,
+        ),
+      ).toBeTruthy();
+    });
   });
 });

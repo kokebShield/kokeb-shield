@@ -1,6 +1,11 @@
 # Dependencies
 node_modules/
 .pnpm-store/
+.venv/
+**/.venv/
+**/.pytest_cache/
+__pycache__/
+*.pyc
 
 # Environment & secrets
 .env
