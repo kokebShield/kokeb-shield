@@ -1,6 +1,9 @@
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import ProtectedApp from './app/index.js';
+import { UssdRoadmapCard } from './app/components/UssdRoadmapCard.js';
+import { DirectoryPage } from './app/directory/DirectoryPage.js';
+import { PassportPage } from './app/passport/PassportPage.js';
 import { RightsPage } from './app/rights/RightsPage.js';
 import { clearActiveSessionCode } from './boot.js';
 import { DiaryDecoy } from './disguise/DiaryDecoy.js';
@@ -117,7 +120,9 @@ describe('@safe-path/web', () => {
     });
     fireEvent.click(screen.getByText('Save and open calendar'));
 
-    await waitFor(() => expect(screen.getByText('Calendar')).toBeTruthy());
+    await waitFor(() =>
+      expect(screen.getAllByRole('button', { name: 'Calendar' }).length).toBeGreaterThanOrEqual(1),
+    );
     expect(screen.getByText('Period in 8 days')).toBeTruthy();
     expect(screen.queryByRole('button', { name: 'EN' })).toBeNull();
     expect(screen.queryByRole('button', { name: 'አማ' })).toBeNull();
@@ -476,12 +481,60 @@ describe('@safe-path/web', () => {
     expect(screen.getByRole('main', { name: 'Personal diary' }).getAttribute('data-theme')).toBe(
       'night',
     );
+    expect(screen.getByRole('button', { name: 'Writing dashboard' })).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: /Saved entries/i }));
     expect(screen.getByText('Study session at library')).toBeTruthy();
+    expect(screen.getAllByText(/^Saved .*:/).length).toBeGreaterThanOrEqual(1);
     fireEvent.change(screen.getByLabelText('Search diary entries'), {
       target: { value: 'macchiato' },
     });
     expect(screen.getByText('Study session at library')).toBeTruthy();
+  });
+
+  it('renders SYNTHETIC DEMO DATA and PUBLIC VERIFIED HELPLINE badges offline with zero alert errors', async () => {
+    vi.spyOn(globalThis, 'fetch').mockRejectedValue(new Error('offline'));
+
+    const { unmount } = render(<DirectoryPage language="en" />);
+    await waitFor(() => {
+      expect(screen.getAllByText('SYNTHETIC DEMO DATA').length).toBeGreaterThanOrEqual(1);
+      expect(screen.getAllByText('PUBLIC VERIFIED HELPLINE').length).toBeGreaterThanOrEqual(1);
+    });
+    expect(screen.queryAllByRole('alert')).toHaveLength(0);
+    unmount();
+
+    render(
+      <PassportPage
+        initialSummary="Confidential follow-up request"
+        initialServiceId="gandhi-osc"
+      />,
+    );
+    await waitFor(() => {
+      expect(screen.getAllByText('SYNTHETIC DEMO DATA').length).toBeGreaterThanOrEqual(1);
+    });
+    expect(screen.queryAllByRole('alert')).toHaveLength(0);
+  });
+
+  it('steps through the interactive 3-screen USSD & Low-Bandwidth Roadmap preview offline', async () => {
+    vi.spyOn(globalThis, 'fetch').mockRejectedValue(new Error('offline'));
+    render(<UssdRoadmapCard onOpenFullDemo={vi.fn()} />);
+
+    expect(screen.getByText('Screen 1 of 3')).toBeTruthy();
+    expect(screen.getByText('Offline PWA Shell (sw.js)')).toBeTruthy();
+    expect(screen.getByText('On-Device NLP & Static JSON Guidance')).toBeTruthy();
+    expect(screen.getByText('USSD & SMS Gateway')).toBeTruthy();
+
+    fireEvent.click(screen.getByRole('button', { name: /1\. Amharic/i }));
+    expect(screen.getByText('Screen 2 of 3')).toBeTruthy();
+
+    fireEvent.click(screen.getByRole('button', { name: /1\. Nearest One-Stop Center/i }));
+    await waitFor(() => {
+      expect(screen.getByText('Screen 3 of 3')).toBeTruthy();
+      expect(
+        screen.getByText(
+          /SIMULATED USSD PREVIEW — Requires Ethio telecom \/ Safaricom shortcode partnership for live deployment\./i,
+        ),
+      ).toBeTruthy();
+    });
   });
 
   it('renders Ethiopia Women Rights content pack across situations, myths, gaps, and languages', () => {
@@ -540,11 +593,24 @@ describe('@safe-path/web', () => {
     expect(screen.getByText('Period · Day 1')).toBeTruthy();
     expect(screen.getByText('Day 1 cramps noted')).toBeTruthy();
 
-    fireEvent.click(screen.getByRole('button', { name: 'Insights' }));
+    fireEvent.click(screen.getAllByRole('button', { name: 'Insights' })[0]!);
     expect(screen.getByText('Recorded periods')).toBeTruthy();
     expect(screen.getAllByText(/Day 1 cramps noted/).length).toBeGreaterThanOrEqual(1);
 
     fireEvent.click(screen.getByRole('button', { name: 'Period days' }));
     expect(screen.getAllByText(/Flow: Medium/).length).toBeGreaterThanOrEqual(1);
+  });
+
+  it('renders mobile-responsive Help Chat layout, sticky composer controls, and mobile bottom navigation', () => {
+    const { container } = render(<ProtectedApp />);
+    fireEvent.click(screen.getByRole('button', { name: 'Skip for now' }));
+
+    expect(container.querySelector('.sp-chat-grid')).toBeTruthy();
+    expect(container.querySelector('.sp-chat-card')).toBeTruthy();
+    expect(container.querySelector('.sp-chat-top')).toBeTruthy();
+    expect(container.querySelector('.sp-welcome-cards')).toBeTruthy();
+    expect(container.querySelector('.sp-chat-composer')).toBeTruthy();
+    expect(container.querySelector('.sp-speak-btn')).toBeTruthy();
+    expect(screen.getByRole('navigation', { name: 'Mobile navigation' })).toBeTruthy();
   });
 });

@@ -57,23 +57,37 @@ async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
     ...((init.headers as Record<string, string> | undefined) ?? {}),
   };
 
-  const response = await fetch(`${API_BASE_URL}${path}`, {
-    ...init,
-    method,
-    credentials: 'include',
-    headers,
-  });
+  const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+  const timer = controller !== null ? globalThis.setTimeout(() => controller.abort(), 8_000) : null;
 
-  if (!response.ok) {
-    const raw: unknown = await response.json().catch(() => null);
-    const parsed = ApiErrorSchema.safeParse(raw);
-    if (parsed.success) {
-      throw new PortalApiError(response.status, parsed.data.error.code, parsed.data.error.message);
+  try {
+    const response = await fetch(`${API_BASE_URL}${path}`, {
+      ...init,
+      method,
+      credentials: 'include',
+      headers,
+      ...(controller ? { signal: controller.signal } : {}),
+    });
+
+    if (!response.ok) {
+      const raw: unknown = await response.json().catch(() => null);
+      const parsed = ApiErrorSchema.safeParse(raw);
+      if (parsed.success) {
+        throw new PortalApiError(
+          response.status,
+          parsed.data.error.code,
+          parsed.data.error.message,
+        );
+      }
+      throw new PortalApiError(response.status, 'REQUEST_ERROR', 'Request failed');
     }
-    throw new PortalApiError(response.status, 'REQUEST_ERROR', 'Request failed');
-  }
 
-  return (await response.json()) as T;
+    return (await response.json()) as T;
+  } finally {
+    if (timer !== null) {
+      globalThis.clearTimeout(timer);
+    }
+  }
 }
 
 export const portalApi = {
@@ -237,7 +251,9 @@ export const portalApi = {
   },
 
   subscribeStream(onEvent: (evt: StaffStreamEvent) => void): () => void {
-    if (typeof EventSource === 'undefined') {
+    const isMockMode =
+      typeof import.meta !== 'undefined' && import.meta.env?.['VITE_MOCK_MODE'] === 'true';
+    if (isMockMode || typeof EventSource === 'undefined') {
       return () => undefined;
     }
     const source = new EventSource(`${API_BASE_PATH}${API_ROUTES.STAFF_STREAM}`, {

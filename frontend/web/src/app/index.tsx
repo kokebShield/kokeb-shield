@@ -31,6 +31,7 @@ import { CarePage } from './care/CarePage.js';
 import { DirectoryPage } from './directory/DirectoryPage.js';
 import { HelperPage, type TimingStatus } from './helper/HelperPage.js';
 import { PassportPage } from './passport/PassportPage.js';
+import { UssdRoadmapCard } from './components/UssdRoadmapCard.js';
 import { RightsPage } from './rights/RightsPage.js';
 import { PrivacyNotice } from './trust/PrivacyNotice.js';
 import { VaultPage } from './vault/VaultPage.js';
@@ -144,7 +145,15 @@ function Header({
   );
 }
 
-function Footer({ view, setView }: { view: View; setView: (view: View) => void }) {
+function Footer({
+  view,
+  setView,
+  onExit,
+}: {
+  view: View;
+  setView: (view: View) => void;
+  onExit: () => void;
+}) {
   const isMore = ['more', 'passport', 'rights', 'vault', 'trust'].includes(view);
   return (
     <>
@@ -175,10 +184,66 @@ function Footer({ view, setView }: { view: View; setView: (view: View) => void }
         </button>
       </nav>
       <footer className="site-footer">
-        <p>
-          <strong>Kokeb (ኮከብ)</strong> · Private on-device support · Quick exit returns to the
-          calendar, but does not erase browser history or device logs.
-        </p>
+        <div className="site-footer-main">
+          <div className="site-footer-brand">
+            <div className="site-footer-mark" aria-hidden="true">
+              ✦
+            </div>
+            <div>
+              <strong>Kokeb (ኮከብ)</strong>
+              <p>Quiet support, wherever you are.</p>
+            </div>
+          </div>
+          <p className="site-footer-note">
+            Your choices stay in your control. Quick Exit returns to the calendar; it does not erase
+            browser history or device logs.
+          </p>
+          <button type="button" className="site-footer-exit" onClick={onExit}>
+            Quick Exit
+          </button>
+        </div>
+        <div className="site-footer-links">
+          <div>
+            <span className="site-footer-heading">Find support</span>
+            <button type="button" onClick={() => setView('helper')}>
+              Help Chat
+            </button>
+            <button type="button" onClick={() => setView('professionals')}>
+              Talk to a professional
+            </button>
+            <button type="button" onClick={() => setView('directory')}>
+              Support directory
+            </button>
+          </div>
+          <div>
+            <span className="site-footer-heading">Tools</span>
+            <button type="button" onClick={() => setView('ussd')}>
+              Feature-phone access
+            </button>
+            <button type="button" onClick={() => setView('care')}>
+              Care and guidance
+            </button>
+            <button type="button" onClick={() => setView('more')}>
+              Private tools
+            </button>
+          </div>
+          <div>
+            <span className="site-footer-heading">Privacy</span>
+            <button type="button" onClick={() => setView('trust')}>
+              Privacy and device data
+            </button>
+            <button type="button" onClick={() => setView('rights')}>
+              Your rights
+            </button>
+            <span className="site-footer-status">
+              <span aria-hidden="true">●</span> Built for safer choices
+            </span>
+          </div>
+        </div>
+        <div className="site-footer-bottom">
+          <span>© {new Date().getFullYear()} Kokeb</span>
+          <span>Reviewed information · No automatic calls or messages</span>
+        </div>
       </footer>
     </>
   );
@@ -666,6 +731,8 @@ export default function ProtectedApp({
                 <span>See what stays on your device or wipe data</span>
               </button>
             </div>
+
+            <UssdRoadmapCard onOpenFullDemo={() => setView('ussd')} />
           </section>
         )}
 
@@ -762,7 +829,7 @@ export default function ProtectedApp({
         </div>
       )}
 
-      <Footer view={view} setView={setView} />
+      <Footer view={view} setView={setView} onExit={handleQuickExit} />
     </main>
   );
 }

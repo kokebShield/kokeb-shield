@@ -20,6 +20,7 @@ import { portalApi } from './lib/portalApi.js';
 import './portal-cycle.css';
 import { Referrals } from './referrals/Referrals.js';
 import { ReportCodes } from './reports/ReportCodes.js';
+import { UssdRoadmapCard } from './roadmap/UssdRoadmapCard.js';
 import { ROLE_DESK_CONFIG } from './roleConfig.js';
 
 export function PortalApp({
@@ -185,6 +186,7 @@ export function PortalApp({
           <Route path="/admin/organizations" element={<OrganizationsDesk />} />
           <Route path="/admin/plans" element={<PlansDesk />} />
           <Route path="/admin/payments" element={<PaymentsDesk />} />
+          <Route path="/roadmap" element={<UssdRoadmapCard />} />
           <Route path="/license" element={<PartnerLicense staff={staff} />} />
           <Route path="*" element={<Navigate to={defaultRoute} replace />} />
         </Route>

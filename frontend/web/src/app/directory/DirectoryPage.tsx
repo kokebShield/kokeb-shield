@@ -48,9 +48,14 @@ export function DirectoryPage({
         if (mounted) setApiFallback(true);
       },
     });
-    client.listServices({ limit: 50 }).then((res) => {
-      if (mounted) setApiServices(res.items);
-    });
+    client
+      .listServices({ limit: 50 })
+      .then((res) => {
+        if (mounted) setApiServices(res.items);
+      })
+      .catch(() => {
+        if (mounted) setApiFallback(true);
+      });
     return () => {
       mounted = false;
     };
@@ -107,8 +112,9 @@ export function DirectoryPage({
       <div className="sp-support-head">
         <div className="banner-row">
           <h1>{isAm ? 'የኢትዮጵያ የድጋፍ እና One-Stop ማዕከላት' : 'Ethiopia Support & One-Stop Centers'}</h1>
+          <span className="badge warn">SYNTHETIC DEMO DATA</span>
           {apiServices.length > 0 && (
-            <span className="badge warn">
+            <span className="badge">
               {apiFallback ? 'OFFLINE FALLBACK' : 'LIVE CAPACITY SYNCED'}
             </span>
           )}
@@ -150,26 +156,38 @@ export function DirectoryPage({
         {visible.map((item) => {
           const isExpanded = expandedId === item.id;
           const live = liveById.get(item.id);
+          const normalizedPhone = (item.phone ?? '').replace(/\s+/g, '');
+          const isVerifiedPublicHelpline =
+            normalizedPhone === '7711' ||
+            normalizedPhone === '991' ||
+            normalizedPhone === '+251115508394';
           return (
             <article key={item.id} className="sp-support-row">
               <div className="sp-support-main">
-                <span className="sp-support-eyebrow">
-                  {item.category === 'one_stop_center'
-                    ? isAm
-                      ? 'ONE-STOP ማዕከል'
-                      : 'ONE-STOP CENTER'
-                    : item.category === 'helpline'
+                <div className="banner-row" style={{ gap: '6px', flexWrap: 'wrap' }}>
+                  <span className="sp-support-eyebrow">
+                    {item.category === 'one_stop_center'
                       ? isAm
-                        ? 'የኢትዮጵያ እርዳታ መስመር'
-                        : 'ETHIOPIA HELPLINE'
-                      : isAm
-                        ? 'የሴቶች እና ልጃገረዶች ድጋፍ'
-                        : 'GIRLS & WOMEN SUPPORT'}
-                  {' · '}
-                  {item.region.toUpperCase()}
-                  {live ? ` · ${live.capacity_status.toUpperCase()}` : ''}
-                  {live?.verified_by ? ' · VERIFIED' : ''}
-                </span>
+                        ? 'ONE-STOP ማዕከል'
+                        : 'ONE-STOP CENTER'
+                      : item.category === 'helpline'
+                        ? isAm
+                          ? 'የኢትዮጵያ እርዳታ መስመር'
+                          : 'ETHIOPIA HELPLINE'
+                        : isAm
+                          ? 'የሴቶች እና ልጃገረዶች ድጋፍ'
+                          : 'GIRLS & WOMEN SUPPORT'}
+                    {' · '}
+                    {item.region.toUpperCase()}
+                    {live ? ` · ${live.capacity_status.toUpperCase()}` : ''}
+                    {live?.verified_by ? ' · VERIFIED' : ''}
+                  </span>
+                  {isVerifiedPublicHelpline ? (
+                    <span className="badge">PUBLIC VERIFIED HELPLINE</span>
+                  ) : (
+                    <span className="badge warn">SYNTHETIC DEMO DATA</span>
+                  )}
+                </div>
                 {item.id === nearestMatch.resource.id && (
                   <span className="sp-nearest-pill">Nearest to {nearestMatch.cityLabel}</span>
                 )}
@@ -243,11 +261,14 @@ export function DirectoryPage({
           extraRegisteredServices.map((svc) => (
             <article key={svc.id} className="sp-support-row">
               <div className="sp-support-main">
-                <span className="sp-support-eyebrow">
-                  {svc.type.toUpperCase()} · {svc.region.toUpperCase()} · CAPACITY:{' '}
-                  {svc.capacity_status.toUpperCase()}
-                  {svc.verified_by ? ` · VERIFIED (${svc.verified_by})` : ' · PENDING REVIEW'}
-                </span>
+                <div className="banner-row" style={{ gap: '6px', flexWrap: 'wrap' }}>
+                  <span className="sp-support-eyebrow">
+                    {svc.type.toUpperCase()} · {svc.region.toUpperCase()} · CAPACITY:{' '}
+                    {svc.capacity_status.toUpperCase()}
+                    {svc.verified_by ? ` · VERIFIED (${svc.verified_by})` : ' · PENDING REVIEW'}
+                  </span>
+                  <span className="badge warn">SYNTHETIC DEMO DATA</span>
+                </div>
                 <h2>{svc.names.en}</h2>
                 <p>
                   {svc.zone} / {svc.woreda} · {svc.hours}

@@ -27,6 +27,7 @@ export interface RoleDeskConfig {
     plans?: string;
     paymentsAdmin?: string;
     license?: string;
+    roadmap?: string;
   };
   intake: {
     eyebrow: string;

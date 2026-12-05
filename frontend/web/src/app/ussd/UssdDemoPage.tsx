@@ -257,10 +257,6 @@ export function UssdDemoPage({
             <li>Choose a language and menu option</li>
             <li>Use 9 to go back and 0 to exit</li>
           </ul>
-          <p className="hint">
-            This browser preview does not contact telecom networks or send calls and messages. A
-            real phone may still keep dialling history.
-          </p>
         </aside>
       </div>
     </section>
