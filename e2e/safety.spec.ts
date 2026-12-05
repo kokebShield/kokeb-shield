@@ -4,9 +4,7 @@ import { expect, test } from '@playwright/test';
 test('protected route is reachable without changing the visible URL', async ({ page }) => {
   await page.goto('/');
   await page.getByLabel('Protected passcode (4–6 digits)').fill('2580');
-  await page.getByLabel('Confirm protected passcode').fill('2580');
-  await page.getByLabel('Diary passcode (4–6 digits)').fill('7391');
-  await page.getByLabel('Confirm diary passcode').fill('7391');
+  await page.getByLabel('Diary passcode — fake password (4–6 digits)').fill('7391');
   await page.getByRole('button', { name: 'Save and open calendar' }).click();
 
   await expect(page.getByRole('button', { name: 'Day 2', exact: true })).toBeVisible();
@@ -21,17 +19,15 @@ test('protected route is reachable without changing the visible URL', async ({ p
   await expect(page.getByRole('button', { name: 'Exit' })).toBeVisible();
 });
 
-test('organization entity button at top-left opens portal on the same URL', async ({ page }) => {
+test('partner portal button at top opens portal on the same URL', async ({ page }) => {
   await page.goto('/');
-  const orgBtn = page.getByRole('button', { name: 'I am an organization entity' });
+  const orgBtn = page.getByRole('button', { name: 'Partner Portal' });
   await expect(orgBtn).toBeVisible();
   await orgBtn.click();
-  await expect(
-    page.getByRole('heading', { name: 'Institution Portal (SYNTHETIC DEMO)' }),
-  ).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Institution & Partner Login' })).toBeVisible();
   expect(new URL(page.url()).pathname).toBe('/');
-  await page.getByRole('button', { name: /Back to Cycle Care/i }).click();
-  await expect(page.getByRole('heading', { name: 'Cycle Care' })).toBeVisible();
+  await page.getByRole('button', { name: /Back to calendar/i }).click();
+  await expect(page.getByRole('heading', { name: 'Kokeb (ኮከብ)' })).toBeVisible();
 });
 
 test('disguise and protected shell have no serious axe findings', async ({ page }) => {

@@ -8,6 +8,8 @@ export default tseslint.config(
       '**/node_modules/**',
       '**/playwright-report/**',
       '**/test-results/**',
+      '**/.venv/**',
+      '**/.pytest_cache/**',
       '**/*.d.ts',
     ],
   },
