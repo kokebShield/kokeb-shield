@@ -29,6 +29,8 @@ export const API_ROUTES = {
   PASSPORT_MESSAGES_LIST: '/passports/messages/list',
   PASSPORT_BY_ID: '/passports/:id',
   AI_CLASSIFY: '/ai/classify',
+  AI_CHAT: '/ai/chat',
+  AI_REPORT: '/ai/report',
   RECEIPTS_SIGN: '/receipts/sign',
   RECEIPTS_PUBLIC_KEY: '/receipts/public-key',
   USSD: '/ussd',

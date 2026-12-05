@@ -2,10 +2,9 @@ import { AI_CARD_BY_ID, type AiCatalogCard } from '@safe-path/content';
 import { analyzeMessage } from '@safe-path/nlp';
 import { API_BASE_PATH, API_ROUTES, type Category, type Language } from '@safe-path/shared';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import type { SavedChatMessage } from '../../lib/crypto/survivorHistoryStore.js';
+import type { SavedChatMessage, SavedPrivateNote } from '../../lib/crypto/survivorHistoryStore.js';
 import { getLocaleUi, tUi } from '../../lib/i18n.js';
 import { createAsrProvider } from '../../lib/voice/asr.js';
-import { createTtsProvider } from '../../lib/voice/tts.js';
 import {
   detectTimezoneLocation,
   ETHIOPIA_SUPPORT_RESOURCES,
@@ -15,17 +14,53 @@ import {
 } from '../data/ethiopiaSupport.js';
 import { CardIcon } from './CardIcon.js';
 import {
-  findMatchingSupportCard,
   getCardLocalizedContent,
   SUPPORT_WELCOME_CARDS,
   WELCOME_MESSAGE,
   type SupportCardNavTarget,
   type SupportWelcomeCard,
 } from './cards.js';
+import {
+  ALL_REPORT_FIELDS,
+  buildCompletenessSummary,
+  buildLocalReportDraft,
+  createInitialReportState,
+  formatReportPlainText,
+  getMissingRequiredFields,
+  getQuestionPrompt,
+  getReportIntroMessage,
+  isCreateNowCommand,
+  isSkipCommand,
+  isStopCommand,
+  isWithin72HoursText,
+  isYesCommand,
+  REPORT_QUESTIONS,
+  toRedactedChecklistPayload,
+  type ReportBuilderState,
+  type ReportDraft,
+} from './reportBuilder.js';
+import { ReportBuilderPanel } from './ReportBuilderPanel.js';
+import { buildOnDeviceRulesReply } from './rulesResponder.js';
+import {
+  buildRedactedHistoryTurns,
+  createEmptySituationSummary,
+  toBackendSituationSummary,
+  updateSituationSummary,
+  type SituationSummary,
+} from './situationSummary.js';
 
 export type TimingStatus = 'within72' | 'past72' | null;
 
-type ChatAction = 'care' | 'support' | 'more' | 'confirm_report' | 'decline_report';
+type ChatAction =
+  | 'care'
+  | 'support'
+  | 'more'
+  | 'confirm_report'
+  | 'decline_report'
+  | 'start_report'
+  | 'safety_plan'
+  | 'vault'
+  | 'rights';
 
 type StructuredReport = {
   date: string;
@@ -37,32 +72,24 @@ type StructuredReport = {
   plainText: string;
 };
 
-interface BackendAiResponse {
+interface BackendChatResponse {
   mode: 'disabled' | 'rules' | 'llm';
-  message: string;
   status: 'ok' | 'unavailable';
   source: 'llm' | 'rules' | 'fallback';
   ai_label: 'AI';
-  talk_to_person: true;
-  category: Category;
-  intent:
-    | 'triage'
-    | 'barrier'
-    | 'time_box'
-    | 'script'
-    | 'glossary'
-    | 'reporting_path'
-    | 'time_window'
-    | 'off_topic'
-    | 'danger';
-  support_card_id?: SupportWelcomeCard['id'];
-  understood: string;
-  open_clock: boolean;
-  show_picture_cards: boolean;
-  danger: boolean;
-  confidence: number;
+  reply: string;
+  language: Language;
   content_ids: string[];
-  routing_mode: 'proceed' | 'confirm' | 'picture_cards';
+  follow_up_question: string | null;
+  suggested_actions: Array<
+    'care' | 'support' | 'more' | 'start_report' | 'safety_plan' | 'vault' | 'rights'
+  >;
+  start_report: boolean;
+  needs_human: boolean;
+  risk_flag: boolean;
+  danger: boolean;
+  category: Category;
+  retrieved_card_ids: string[];
 }
 
 type ChatMessage = {
@@ -70,6 +97,7 @@ type ChatMessage = {
   role: 'assistant' | 'user';
   text: string;
   aiBadge?: string;
+  followUpQuestion?: string | null;
   cards?: AiCatalogCard[];
   nextSteps?: string[];
   navTarget?: SupportCardNavTarget;
@@ -94,30 +122,6 @@ const ETHIOPIAN_CITIES = [
   { name: 'Jimma', lat: 7.67, lon: 36.83 },
 ];
 
-const ETHIOPIAN_PLACES = [
-  'addis ababa',
-  'addis',
-  'bole',
-  'piassa',
-  'adama',
-  'hawassa',
-  'bahir dar',
-  'mekelle',
-  'dire dawa',
-  'gondar',
-  'jimma',
-  'durame',
-  'oromia',
-  'amhara',
-  'sidama',
-  'tigray',
-  'አዲስ አበባ',
-  'አዳማ',
-  'ሀዋሳ',
-  'ባህር ዳር',
-  'መቐለ',
-];
-
 function nearestEthiopianCity(lat: number, lon: number): string {
   let closest = ETHIOPIAN_CITIES[0]!;
   let minDist = Infinity;
@@ -129,18 +133,6 @@ function nearestEthiopianCity(lat: number, lon: number): string {
     }
   }
   return `${closest.name}, Ethiopia`;
-}
-function detectPlaceInText(text: string): string | null {
-  const lower = text.toLowerCase();
-  for (const place of ETHIOPIAN_PLACES) {
-    if (lower.includes(place)) {
-      return place
-        .split(' ')
-        .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
-        .join(' ');
-    }
-  }
-  return null;
 }
 
 function resolveCatalogCards(ids: string[]): AiCatalogCard[] {
@@ -195,100 +187,6 @@ function pickSuggestedCenters(category: Category, danger: boolean): EthiopiaSupp
   );
 }
 
-function buildStructuredReport(
-  userHistory: string[],
-  language: Language,
-  timingStatus: TimingStatus,
-  detectedLocation: string,
-  coords: GeoCoords | null,
-): StructuredReport {
-  const combined = userHistory.join(' | ');
-  const analysis = analyzeMessage(combined || 'Support request', { languageHint: language });
-  const textPlace = detectPlaceInText(combined);
-  const finalLocation = textPlace ? `${textPlace}, Ethiopia` : detectedLocation;
-
-  const timing =
-    timingStatus === 'within72'
-      ? 'Within 72 hours (urgent medical window)'
-      : timingStatus === 'past72'
-        ? 'More than 72 hours ago'
-        : 'Timing not specified';
-
-  const needs: string[] = [];
-  if (
-    timingStatus === 'within72' ||
-    analysis.category === 'sexual' ||
-    /medical|clinic|hospital|hurt|pain/.test(combined.toLowerCase())
-  ) {
-    needs.push('Confidential Medical Care (One-Stop Center)');
-  }
-  if (
-    /home|unsafe|leave|stay|shelter|run|hit|threat/.test(combined.toLowerCase()) ||
-    analysis.danger
-  ) {
-    needs.push('Safe House / Emergency Shelter (AWSAD / OPRIFS)');
-  }
-  if (/legal|police|court|rights|divorce|marry|forced/.test(combined.toLowerCase())) {
-    needs.push('Free Legal Aid (EWLA 7711)');
-  }
-  if (needs.length === 0) {
-    needs.push('Confidential Counseling, Medical Check, and Safe Referral');
-  }
-
-  const nearestCenter = findNearestSupportResource({
-    coords: textPlace ? null : coords,
-    locationText: finalLocation,
-  });
-  const nearestCallable = findNearestSupportResource({
-    coords: textPlace ? null : coords,
-    locationText: finalLocation,
-    requirePhone: true,
-  });
-  const matchedPlaces = Array.from(
-    new Map(
-      [
-        nearestCenter.resource,
-        nearestCallable.resource,
-        ...ETHIOPIA_SUPPORT_RESOURCES.filter(
-          (item) =>
-            item.id === 'ewla-7711' || item.id === 'awsad-shelter' || item.id === 'oprifs-girls',
-        ),
-      ].map((r) => [r.id, r]),
-    ).values(),
-  ).slice(0, 4);
-
-  const recommendedContacts = matchedPlaces.map((m) => ({
-    id: m.id,
-    name: m.name,
-    city: m.city,
-    ...(m.phone ? { phone: m.phone } : {}),
-  }));
-
-  const date = new Date().toISOString().slice(0, 10);
-  const concernSummary = analysis.redactedText || 'Requesting confidential support and guidance.';
-
-  const plainText = [
-    'CONFIDENTIAL SUPPORT REQUEST (ETHIOPIA)',
-    `Date: ${date}`,
-    `Timing: ${timing}`,
-    `Location: ${finalLocation}`,
-    `Summary: ${concernSummary}`,
-    `Support Requested: ${needs.join(', ')}`,
-    'Recommended Local Centers:',
-    ...recommendedContacts.map((c) => `- ${c.name}${c.phone ? ` (${c.phone})` : ''} — ${c.city}`),
-  ].join('\n');
-
-  return {
-    date,
-    timing,
-    location: finalLocation,
-    concernSummary,
-    supportNeeded: needs.join(', '),
-    recommendedContacts,
-    plainText,
-  };
-}
-
 export function HelperPage({
   language,
   timingStatus,
@@ -301,10 +199,13 @@ export function HelperPage({
   onPreparePassport,
   savedMessages,
   savedUserHistory,
+  savedSituationSummary,
+  savedReportDraft,
   historyHydratedVersion = 0,
   historyApproved = true,
   onToggleHistoryApproval,
   onHistoryChange,
+  onSaveVaultNote,
 }: {
   language: Language;
   timingStatus: TimingStatus;
@@ -317,13 +218,27 @@ export function HelperPage({
   onPreparePassport?: (summaryText: string, serviceId?: string) => void;
   savedMessages?: SavedChatMessage[];
   savedUserHistory?: string[];
+  savedSituationSummary?: SituationSummary;
+  savedReportDraft?: ReportBuilderState;
   historyHydratedVersion?: number;
   historyApproved?: boolean;
   onToggleHistoryApproval?: (approved: boolean) => void;
-  onHistoryChange?: (messages: SavedChatMessage[], userHistory: string[]) => void;
+  onHistoryChange?: (
+    messages: SavedChatMessage[],
+    userHistory: string[],
+    situationSummary?: SituationSummary,
+    reportDraft?: ReportBuilderState,
+  ) => void;
+  onSaveVaultNote?: (entry: SavedPrivateNote) => void;
 }) {
   const [input, setInput] = useState('');
   const [userHistory, setUserHistory] = useState<string[]>(() => savedUserHistory ?? []);
+  const [situationSummary, setSituationSummary] = useState<SituationSummary>(
+    () => savedSituationSummary ?? createEmptySituationSummary(timingStatus),
+  );
+  const [reportState, setReportState] = useState<ReportBuilderState>(
+    () => savedReportDraft ?? createInitialReportState(),
+  );
   const [reportOffered, setReportOffered] = useState(false);
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [detectedCoords, setDetectedCoords] = useState<GeoCoords | null>(null);
@@ -333,22 +248,18 @@ export function HelperPage({
   const enUi = useMemo(() => getLocaleUi(language), [language]);
   const [sessionId] = useState(() => `web-${crypto.randomUUID()}`);
 
-  // Voice Input (ASR) & Voice Output (TTS) behind provider abstractions
+  // Voice Input (ASR) behind provider abstraction
   const asr = useMemo(() => createAsrProvider(), []);
-  const tts = useMemo(() => createTtsProvider(), []);
   const [isRecording, setIsRecording] = useState(false);
   const [voiceDraft, setVoiceDraft] = useState<string | null>(null);
   const [voiceError, setVoiceError] = useState<string | null>(null);
-  const [speakingMsgId, setSpeakingMsgId] = useState<string | null>(null);
-  const [isPaused, setIsPaused] = useState(false);
   const voiceDraftRef = useRef('');
 
   useEffect(() => {
     return () => {
       asr.stop();
-      tts.stop();
     };
-  }, [asr, tts]);
+  }, [asr]);
 
   const navigateTarget = (target: SupportCardNavTarget) => {
     if (onNavigate) {
@@ -414,24 +325,41 @@ export function HelperPage({
     if (savedUserHistory) {
       setUserHistory(savedUserHistory);
     }
-  }, [historyHydratedVersion, savedMessages, savedUserHistory]);
+    if (savedSituationSummary) {
+      setSituationSummary(savedSituationSummary);
+    }
+    if (savedReportDraft) {
+      setReportState(savedReportDraft);
+    }
+  }, [
+    historyHydratedVersion,
+    savedMessages,
+    savedUserHistory,
+    savedSituationSummary,
+    savedReportDraft,
+  ]);
 
   useEffect(() => {
     if (!onHistoryChange) return;
-    const hasInteraction = messages.some((m) => m.id !== 'welcome') || userHistory.length > 0;
+    const hasInteraction =
+      messages.some((m) => m.id !== 'welcome') ||
+      userHistory.length > 0 ||
+      reportState.phase !== 'idle';
     if (!hasInteraction) return;
     const serializable: SavedChatMessage[] = messages.map((m) => ({
       id: m.id,
       role: m.role,
       text: m.text,
       ...(m.aiBadge ? { aiBadge: m.aiBadge } : {}),
+      ...(m.followUpQuestion !== undefined ? { followUpQuestion: m.followUpQuestion } : {}),
+      ...(m.actions ? { suggestedActions: m.actions } : {}),
       ...(m.nextSteps ? { nextSteps: m.nextSteps } : {}),
       ...(m.showPictureCards !== undefined ? { showPictureCards: m.showPictureCards } : {}),
       ...(m.openClock !== undefined ? { openClock: m.openClock } : {}),
       ...(m.report ? { report: m.report } : {}),
     }));
-    onHistoryChange(serializable, userHistory);
-  }, [messages, userHistory, onHistoryChange]);
+    onHistoryChange(serializable, userHistory, situationSummary, reportState);
+  }, [messages, userHistory, situationSummary, reportState, onHistoryChange]);
 
   useEffect(() => {
     const nearestLabel = `${nearestOneStop.resource.name} (${nearestOneStop.cityLabel})`;
@@ -499,22 +427,179 @@ export function HelperPage({
     setMessages((prev) => [...prev, userMsg, replyMsg]);
   };
 
-  const appendReportCard = (history: string[]) => {
-    const report = buildStructuredReport(
-      history,
-      language,
-      timingStatus,
-      detectedLocation,
-      detectedCoords,
-    );
+  const startGuidedReport = (skipConfirm = false) => {
+    const hasProgress = Object.values(reportState.checklist).some((c) => c.status !== 'missing');
+    if (reportState.paused || reportState.pausedByDanger || hasProgress) {
+      const resumePhase =
+        reportState.pausedFromPhase &&
+        reportState.pausedFromPhase !== 'idle' &&
+        reportState.pausedFromPhase !== 'done'
+          ? reportState.pausedFromPhase
+          : 'asking';
+
+      if (resumePhase === 'collecting_files') {
+        setReportState((prev) => ({
+          ...prev,
+          phase: 'collecting_files',
+          paused: false,
+          pausedByDanger: false,
+        }));
+        setMessages((prev) => [
+          ...prev,
+          {
+            id: `a-rep-res-${Date.now()}`,
+            role: 'assistant',
+            aiBadge: isAm ? 'AI · ማስረጃ ፋይሎች' : 'AI · Evidence Files',
+            text: isAm
+              ? 'ካቆምንበት እንቀጥል። ፎቶዎች፣ ስክሪንሾቶች ወይም ሰነዶች ካሉዎት ከታች ማከል ወይም መዝለል ይችላሉ።'
+              : 'Let us continue from where we paused. You can attach photos, screenshots, or documents below, or skip.',
+          },
+        ]);
+        return;
+      }
+
+      if (resumePhase === 'reviewing' && reportState.draft) {
+        setReportState((prev) => ({
+          ...prev,
+          phase: 'reviewing',
+          paused: false,
+          pausedByDanger: false,
+        }));
+        setMessages((prev) => [
+          ...prev,
+          {
+            id: `a-rep-res-${Date.now()}`,
+            role: 'assistant',
+            aiBadge: isAm ? 'AI · ረቂቅ ሪፖርት' : 'AI · Report Draft',
+            text: isAm
+              ? 'የተቀመጠው ረቂቅ ሪፖርት ከታች ተከፍቷል።'
+              : 'Your saved report draft is open below for review.',
+          },
+        ]);
+        return;
+      }
+
+      if (resumePhase === 'consenting' && reportState.draft) {
+        setReportState((prev) => ({
+          ...prev,
+          phase: 'consenting',
+          paused: false,
+          pausedByDanger: false,
+        }));
+        setMessages((prev) => [
+          ...prev,
+          {
+            id: `a-rep-res-${Date.now()}`,
+            role: 'assistant',
+            aiBadge: isAm ? 'AI · ፈቃድ እና ማጋራት' : 'AI · Save or Share',
+            text: isAm
+              ? 'የተቀመጠውን ሪፖርት ከታች ማስቀመጥ ወይም ማጋራት ይችላሉ።'
+              : 'Your confirmed report is ready below to save or share.',
+          },
+        ]);
+        return;
+      }
+
+      if (reportState.currentFieldIndex < ALL_REPORT_FIELDS.length) {
+        const key = ALL_REPORT_FIELDS[reportState.currentFieldIndex]!;
+        setReportState((prev) => ({
+          ...prev,
+          phase: 'asking',
+          paused: false,
+          pausedByDanger: false,
+        }));
+        setMessages((prev) => [
+          ...prev,
+          {
+            id: `a-rep-res-${Date.now()}`,
+            role: 'assistant',
+            aiBadge: isAm ? 'AI · የሪፖርት አዘጋጅ' : 'AI · Guided Report',
+            text: isAm
+              ? `ካቆምንበት እንቀጥል።\n\n${getQuestionPrompt(key, language)}`
+              : `Let us continue your saved draft from where we paused.\n\n${getQuestionPrompt(key, language)}`,
+          },
+        ]);
+        return;
+      }
+    }
+
+    if (skipConfirm) {
+      const fresh = createInitialReportState();
+      fresh.phase = 'asking';
+      setReportState(fresh);
+      setMessages((prev) => [
+        ...prev,
+        {
+          id: `a-rep-q0-${Date.now()}`,
+          role: 'assistant',
+          aiBadge: isAm ? 'AI · የሪፖርት አዘጋጅ' : 'AI · Guided Report',
+          text: getQuestionPrompt('what_happened', language),
+        },
+      ]);
+      return;
+    }
+
+    const fresh = createInitialReportState();
+    fresh.phase = 'confirm_start';
+    setReportState(fresh);
     setMessages((prev) => [
       ...prev,
       {
-        id: `a-report-${Date.now()}`,
+        id: `a-rep-intro-${Date.now()}`,
         role: 'assistant',
-        text: 'I have prepared a structured summary below. It stays on your device unless you choose to copy, download, or share it.',
-        report,
-        actions: ['support'],
+        aiBadge: isAm ? 'AI · የሪፖርት አዘጋጅ' : 'AI · Guided Report',
+        text: getReportIntroMessage(language),
+      },
+    ]);
+  };
+
+  const draftGuidedReport = async (nextState: ReportBuilderState, replyLang: Language) => {
+    let draft: ReportDraft = buildLocalReportDraft(nextState, replyLang);
+    try {
+      const res = await fetch(`${API_BASE_PATH}${API_ROUTES.AI_REPORT}`, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({
+          checklist: toRedactedChecklistPayload(nextState),
+          evidence_metadata: nextState.evidence.map((ev) => ({
+            id: ev.id,
+            fileType: ev.mimeType,
+            addedAt: ev.addedAt,
+            description: ev.description || 'Supporting file',
+            sha256: ev.sha256,
+          })),
+          language: replyLang,
+          session_id: sessionId,
+        }),
+      });
+      if (res.ok) {
+        const data = (await res.json()) as { draft?: Omit<ReportDraft, 'includeRiskSignals'> };
+        if (data.draft) {
+          // Restore local unredacted values on-device while keeping clean AI structure
+          const localDraft = buildLocalReportDraft(nextState, replyLang);
+          draft = {
+            ...data.draft,
+            incident: localDraft.incident,
+            parties: localDraft.parties,
+            safe_contact: localDraft.safe_contact,
+            includeRiskSignals: data.draft.risk_signals.length > 0,
+          };
+        }
+      }
+    } catch {
+      // Offline fallback already built in `draft`
+    }
+
+    setReportState({ ...nextState, phase: 'reviewing', draft });
+    setMessages((prev) => [
+      ...prev,
+      {
+        id: `a-rep-rev-${Date.now()}`,
+        role: 'assistant',
+        aiBadge: isAm ? 'AI · ረቂቅ ሪፖርት' : 'AI · Report Draft Ready',
+        text: isAm
+          ? 'ረቂቅ ሪፖርቱ ከታች ተዘጋጅቷል። ማንኛውንም ክፍል ማስተካከል ወይም መሰረዝ ይችላሉ። እስኪያረጋግጡ ድረስ ምንም ነገር አይጋራም።'
+          : 'Your draft report is ready below. You can edit any field or toggle sections. Nothing is finalized or shared until you confirm.',
       },
     ]);
   };
@@ -523,10 +608,10 @@ export function HelperPage({
     const userMsg: ChatMessage = {
       id: `u-${Date.now()}`,
       role: 'user',
-      text: 'Yes, please prepare a report',
+      text: isAm ? 'አዎ፣ ሪፖርት አዘጋጅ' : 'Yes, please prepare a report',
     };
     setMessages((prev) => [...prev, userMsg]);
-    appendReportCard(userHistory);
+    startGuidedReport(true);
   };
 
   const handleDeclineReport = () => {
@@ -576,36 +661,21 @@ export function HelperPage({
 
     const analysis = analyzeMessage(trimmed, { languageHint: language });
     const lower = trimmed.toLowerCase();
-
-    if (
-      /report|document|prepare|message to send|ሪፖርት/.test(lower) ||
-      (reportOffered && /^(yes|yeah|yep|ok|okay|sure|please|አዎ|እሺ)\b/i.test(lower))
-    ) {
-      setMessages((prev) => [...prev, userMsg]);
-      setInput('');
-      appendReportCard(nextHistory);
-      return;
-    }
-
-    if (reportOffered && /^(no|not now|later|skip|አይ)\b/i.test(lower)) {
-      setInput('');
-      setMessages((prev) => [
-        ...prev,
-        userMsg,
-        {
-          id: `a-${Date.now() + 1}`,
-          role: 'assistant',
-          text: 'Of course, there is no rush at all. You can tap any topic or talk to a person whenever you wish.',
-          showPictureCards: true,
-        },
-      ]);
-      return;
-    }
-
+    const isAmharicQuery = language === 'am' || /[\u1200-\u137F]/.test(trimmed);
+    const replyLang: Language = isAmharicQuery ? 'am' : language;
     const replyId = `a-${Date.now() + 1}`;
 
-    // Danger triggers fixed emergency card + hotline numbers immediately (never from AI).
+    // Danger ALWAYS short-circuits first (even mid-report) and never calls the LLM.
     if (analysis.danger) {
+      if (reportState.phase !== 'idle' && reportState.phase !== 'done') {
+        setReportState((prev) => ({
+          ...prev,
+          paused: true,
+          pausedFromPhase: prev.phase,
+          phase: 'idle',
+          pausedByDanger: true,
+        }));
+      }
       const emergencyCards = resolveCatalogCards([
         'emergency-helpline-card',
         'plan-step-safe-space-01',
@@ -617,36 +687,236 @@ export function HelperPage({
           id: replyId,
           role: 'assistant',
           aiBadge:
-            language === 'am'
+            replyLang === 'am'
               ? 'AI · አስቸኳይ ደህንነት (እርዳታ መስመር ቅድሚያ)'
               : 'AI · Immediate Safety (Helplines First)',
           text:
-            language === 'am'
-              ? 'አሁን ውይይቱን መቀጠል ለእርስዎ ደህና ነው? ደህንነትዎ ቅድሚያ ይሰጠዋል—የአስቸኳይ ደህንነት ካርድ እና ሚስጥራዊ የእርዳታ መስመሮች ከታች አሉ፤ በማንኛውም ጊዜ Esc መጫን ይችላሉ።'
+            replyLang === 'am'
+              ? 'አሁን ውይይቱን መቀጠል ለእርስዎ ደህና ነው? ደህንነትዎ ቅድሚያ ይሰጠዋል—የአስቸኳይ ደህንነት ካርድ እና ሚስጥራዊ የእርዳታ መስመሮች ከታች አሉ፤ በማንኛውም ጊዜ Esc መጫን ይችላሉ። (የሪፖርት ረቂቅዎ በመሳሪያዎ ላይ ተቀምጧል፣ በኋላ መቀጠል ይችላሉ።)'
               : 'Is it safe for you to continue chatting right now? Your safety comes first—the emergency card and confidential helplines are below, and you can press Esc anytime.',
           cards: emergencyCards,
           suggestedCenters: pickSuggestedCenters(analysis.category, true),
-          actions: ['confirm_report', 'decline_report', 'support'],
+          actions: ['support'],
         },
       ]);
-      setReportOffered(true);
       setInput('');
       return;
     }
 
-    const isAmharicQuery = language === 'am' || /[\u1200-\u137F]/.test(trimmed);
-    const replyLang = isAmharicQuery ? 'am' : language;
-    const initialCards = resolveCatalogCards(analysis.content_ids);
-    const initialMatchedCard = findMatchingSupportCard(trimmed, analysis.content_ids);
-    const initialCardBody = initialMatchedCard
-      ? getCardLocalizedContent(initialMatchedCard, replyLang)
-      : undefined;
-    const isUnknown = analysis.category === 'unknown' && !initialMatchedCard;
+    // Active guided report flow
+    if (reportState.phase !== 'idle' && reportState.phase !== 'done') {
+      setMessages((prev) => [...prev, userMsg]);
+      setInput('');
 
-    const amharicOffTopicMsg =
-      'ስለጻፉልኝ አመሰግናለሁ። እኔ የSafe Path ድጋፍ መመሪያ ነኝ—ስለ አስቸኳይ ደህንነት፣ የ72 ሰዓት የህክምና እንክብካቤ፣ የስልክ ደህንነት፣ መብቶችዎ እና በኢትዮጵያ ስላሉ የድጋፍ ማዕከላት (7711) መረጃ እሰጣለሁ። ከታች ካሉት ካርዶች አንዱን መምረጥ ይችላሉ።';
-    const englishOffTopicMsg =
-      'Thank you for reaching out. I am the Safe Path support guide—I can help with immediate safety, 72-hour medical care, digital safety, your rights, or finding Ethiopian support centers and helplines (7711). Please tap a topic card below if you would like to explore any of these.';
+      if (isStopCommand(trimmed)) {
+        setReportState((prev) => ({
+          ...prev,
+          paused: true,
+          pausedFromPhase: prev.phase,
+          phase: 'idle',
+        }));
+        setMessages((prev) => [
+          ...prev,
+          {
+            id: replyId,
+            role: 'assistant',
+            text:
+              replyLang === 'am'
+                ? 'እሺ፣ ረቂቁን በመሳሪያዎ ላይ በሚስጥር አስቀምጫለሁ። በማንኛውም ጊዜ "ሪፖርት ቀጥል" ብለው መቀጠል ይችላሉ።'
+                : 'Okay, I have saved your draft privately on this device. You can say "resume report" anytime to continue.',
+          },
+        ]);
+        return;
+      }
+
+      if (reportState.phase === 'confirm_start') {
+        if (isYesCommand(trimmed)) {
+          const next = { ...reportState, phase: 'asking' as const, currentFieldIndex: 0 };
+          setReportState(next);
+          setMessages((prev) => [
+            ...prev,
+            {
+              id: replyId,
+              role: 'assistant',
+              aiBadge: replyLang === 'am' ? 'AI · የሪፖርት አዘጋጅ' : 'AI · Guided Report',
+              text: getQuestionPrompt('what_happened', replyLang),
+            },
+          ]);
+        } else {
+          setReportState((prev) => ({ ...prev, phase: 'idle' }));
+          setMessages((prev) => [
+            ...prev,
+            {
+              id: replyId,
+              role: 'assistant',
+              text:
+                replyLang === 'am'
+                  ? 'ምንም ችግር የለም። በፈለጉት ጊዜ እንነጋገር።'
+                  : 'Of course, there is no pressure at all. We can just keep talking.',
+            },
+          ]);
+        }
+        return;
+      }
+
+      if (reportState.phase === 'asking') {
+        if (isCreateNowCommand(trimmed)) {
+          setReportState((prev) => ({ ...prev, phase: 'collecting_files' }));
+          setMessages((prev) => [
+            ...prev,
+            {
+              id: replyId,
+              role: 'assistant',
+              aiBadge: replyLang === 'am' ? 'AI · ማስረጃ ፋይሎች' : 'AI · Evidence Files',
+              text:
+                replyLang === 'am'
+                  ? 'እሺ፣ ተጨማሪ አማራጭ ጥያቄዎችን አቁሜአለሁ። ሪፖርቱን ከማዘጋጀቴ በፊት የሚደግፉ ፎቶዎች፣ ስክሪንሾቶች ወይም ሰነዶች አሉዎት? ከታች ማከል ወይም መዝለል ይችላሉ።'
+                  : 'Okay, I will skip the remaining optional questions. Before I prepare the report, do you have any photos, screenshots, or documents to attach? You can add them below or skip.',
+            },
+          ]);
+          return;
+        }
+
+        const currentKey = ALL_REPORT_FIELDS[reportState.currentFieldIndex]!;
+        const isRequired = REPORT_QUESTIONS[currentKey].required;
+        const skipped = isSkipCommand(trimmed);
+        const updatedChecklist = {
+          ...reportState.checklist,
+          [currentKey]: skipped
+            ? { value: '', status: isRequired ? ('missing' as const) : ('skipped' as const) }
+            : { value: trimmed, status: 'provided' as const },
+        };
+
+        const extraCards =
+          currentKey === 'when' && !skipped && isWithin72HoursText(trimmed)
+            ? resolveCatalogCards(['care-sv-window-01', 'glossary-pep-01'])
+            : [];
+
+        const nextIdx = reportState.currentFieldIndex + 1;
+        if (nextIdx < ALL_REPORT_FIELDS.length) {
+          const nextKey = ALL_REPORT_FIELDS[nextIdx]!;
+          setReportState({
+            ...reportState,
+            checklist: updatedChecklist,
+            currentFieldIndex: nextIdx,
+          });
+          setMessages((prev) => [
+            ...prev,
+            {
+              id: replyId,
+              role: 'assistant',
+              aiBadge: replyLang === 'am' ? 'AI · የሪፖርት አዘጋጅ' : 'AI · Guided Report',
+              text:
+                extraCards.length > 0
+                  ? `${replyLang === 'am' ? 'ይህ በ72 ሰዓት ውስጥ ስለሆነ የህክምና እንክብካቤ መረጃ ከታች አለ።' : 'Because this was recent, confidential 72-hour health care information is below.'}\n\n${getQuestionPrompt(nextKey, replyLang)}`
+                  : getQuestionPrompt(nextKey, replyLang),
+              ...(extraCards.length > 0 ? { cards: extraCards, actions: ['care' as const] } : {}),
+            },
+          ]);
+        } else {
+          setReportState({
+            ...reportState,
+            checklist: updatedChecklist,
+            phase: 'collecting_files',
+          });
+          setMessages((prev) => [
+            ...prev,
+            {
+              id: replyId,
+              role: 'assistant',
+              aiBadge: replyLang === 'am' ? 'AI · ማስረጃ ፋይሎች' : 'AI · Evidence Files',
+              text:
+                replyLang === 'am'
+                  ? 'አመሰግናለሁ። የተፈጠረውን ነገር የሚደግፉ ፎቶዎች፣ የመልዕክት ስክሪንሾቶች ወይም የህክምና ወረቀቶች አሉዎት? ከታች ማከል ወይም መዝለል ይችላሉ።'
+                  : 'Thank you. Do you have any photos, messages, screenshots, or medical papers that support what happened? You can attach them in the panel below or skip.',
+            },
+          ]);
+        }
+        return;
+      }
+
+      if (reportState.phase === 'checking') {
+        const missing = getMissingRequiredFields(reportState);
+        if (missing.length > 0 && !/^(continue|proceed|yes|ቀጥል|አዎ)$/i.test(trimmed)) {
+          const targetKey = missing[0]!;
+          const updatedChecklist = {
+            ...reportState.checklist,
+            [targetKey]: isSkipCommand(trimmed)
+              ? { value: 'not provided', status: 'skipped' as const }
+              : { value: trimmed, status: 'provided' as const },
+          };
+          const nextState = { ...reportState, checklist: updatedChecklist };
+          const stillMissing = getMissingRequiredFields(nextState);
+          if (stillMissing.length > 0) {
+            setReportState(nextState);
+            setMessages((prev) => [
+              ...prev,
+              {
+                id: replyId,
+                role: 'assistant',
+                text: `${buildCompletenessSummary(nextState, replyLang)}\n\n${getQuestionPrompt(stillMissing[0]!, replyLang)}`,
+              },
+            ]);
+            return;
+          }
+          await draftGuidedReport(nextState, replyLang);
+          return;
+        }
+        await draftGuidedReport(reportState, replyLang);
+        return;
+      }
+    }
+
+    // Trigger guided report builder if she asks to report/document/resume (or says resume/continue when paused)
+    if (
+      /\b(prepare a report|make a report|write a report|create a report|start report|resume report|continue report|document this|official report)\b|ሪፖርት/.test(
+        lower,
+      ) ||
+      ((reportState.paused || reportState.pausedByDanger) &&
+        /^(resume|continue|continue it|resume it|ቀጥል|እንቀጥል)\b/i.test(lower)) ||
+      (reportOffered && /^(yes|yeah|yep|ok|okay|sure|please|አዎ|እሺ)\b/i.test(lower))
+    ) {
+      setMessages((prev) => [...prev, userMsg]);
+      setInput('');
+      startGuidedReport(false);
+      return;
+    }
+
+    if (reportOffered && /^(no|not now|later|skip|አይ)\b/i.test(lower)) {
+      setInput('');
+      setReportOffered(false);
+      setMessages((prev) => [
+        ...prev,
+        userMsg,
+        {
+          id: replyId,
+          role: 'assistant',
+          text:
+            replyLang === 'am'
+              ? 'ምንም ችግር የለም፤ በራስዎ ፍጥነት እንቀጥል።'
+              : 'Of course, there is no rush at all. Take your time and let me know what you would like to focus on.',
+        },
+      ]);
+      return;
+    }
+
+    const nextSummary = updateSituationSummary(
+      situationSummary,
+      analysis.redactedText,
+      analysis,
+      timingStatus,
+    );
+    const rulesReply = buildOnDeviceRulesReply(trimmed, analysis, nextSummary, replyLang);
+    const updatedSummary: SituationSummary = {
+      ...nextSummary,
+      usedVariantIds: [...nextSummary.usedVariantIds, rulesReply.variantId],
+      askedQuestions: rulesReply.questionKey
+        ? [...nextSummary.askedQuestions, rulesReply.questionKey]
+        : nextSummary.askedQuestions,
+    };
+    setSituationSummary(updatedSummary);
+
+    const initialCards = resolveCatalogCards(rulesReply.contentIds);
 
     setMessages((prev) => [
       ...prev,
@@ -654,55 +924,39 @@ export function HelperPage({
       {
         id: replyId,
         role: 'assistant',
-        aiBadge: isAmharicQuery ? 'AI · ወደ ካርዶች በመምራት ላይ' : 'AI · Routing to cards',
-        text: initialCardBody
-          ? initialCardBody.responseParagraphs.join('\n\n')
-          : isUnknown
-            ? isAmharicQuery
-              ? amharicOffTopicMsg
-              : englishOffTopicMsg
-            : isAmharicQuery
-              ? 'ስለዚህ ጉዳይ በትክክል እንደተረዳሁት እርግጠኛ ነኝ? ከታች ያሉትን አማራጮች ይመልከቱ።'
-              : `It sounds like this relates to ${analysis.category.replace('_', ' ')}—did I understand that right?`,
-        ...(initialCardBody ? { nextSteps: initialCardBody.nextSteps } : {}),
-        ...(initialMatchedCard?.navTarget && initialCardBody
-          ? {
-              navTarget: initialMatchedCard.navTarget,
-              navLabel: initialCardBody.navLabel ?? 'Open',
-            }
-          : {}),
-        ...(initialMatchedCard?.secondaryNavTarget && initialCardBody
-          ? {
-              secondaryNavTarget: initialMatchedCard.secondaryNavTarget,
-              secondaryNavLabel: initialCardBody.secondaryNavLabel ?? 'Open',
-            }
-          : {}),
-        cards: isUnknown ? [] : initialCards,
-        showPictureCards: isUnknown,
-        ...(isUnknown ? {} : { suggestedCenters: pickSuggestedCenters(analysis.category, false) }),
-        actions: isUnknown ? [] : ['confirm_report', 'decline_report', 'support'],
+        aiBadge: isAmharicQuery ? 'AI · በመሳሪያ ላይ' : 'AI · On-device support',
+        text: rulesReply.reply,
+        followUpQuestion: rulesReply.followUpQuestion,
+        cards: initialCards,
+        showPictureCards: rulesReply.showOptionalTopics,
+        suggestedCenters:
+          rulesReply.contentIds.length > 0 ? pickSuggestedCenters(analysis.category, false) : [],
+        actions: rulesReply.actions,
       },
     ]);
-    if (!isUnknown) setReportOffered(true);
     setInput('');
 
+    const redactedHistory = buildRedactedHistoryTurns(messages, 8);
+
     try {
-      const res = await fetch(`${API_BASE_PATH}${API_ROUTES.AI_CLASSIFY}`, {
+      const res = await fetch(`${API_BASE_PATH}${API_ROUTES.AI_CHAT}`, {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
         body: JSON.stringify({
           scrubbed_text: analysis.redactedText,
-          smart_assist_enabled: true,
-          user_previewed_scrubbed: true,
-          rules_confidence: analysis.confidence,
+          history: redactedHistory,
           language_hint: replyLang,
+          situation_summary: toBackendSituationSummary(updatedSummary),
           session_id: sessionId,
         }),
       });
       if (!res.ok) return;
-      const data = (await res.json()) as BackendAiResponse;
+      const data = (await res.json()) as BackendChatResponse;
+      if (data.mode !== 'llm' && !data.danger && !data.risk_flag) {
+        return;
+      }
 
-      if (data.danger) {
+      if (data.danger || data.risk_flag) {
         setMessages((prev) =>
           prev.map((m) =>
             m.id === replyId
@@ -711,10 +965,12 @@ export function HelperPage({
                   aiBadge: isAmharicQuery
                     ? 'AI · አስቸኳይ ደህንነት (እርዳታ መስመር ቅድሚያ)'
                     : 'AI · Immediate Safety (Helplines First)',
-                  text: data.understood,
-                  cards: resolveCatalogCards(['emergency-helpline-card', ...data.content_ids]),
+                  text: data.reply,
+                  followUpQuestion: data.follow_up_question,
+                  cards: resolveCatalogCards(
+                    Array.from(new Set(['emergency-helpline-card', ...data.content_ids])),
+                  ),
                   showPictureCards: false,
-                  openClock: data.open_clock,
                   suggestedCenters: pickSuggestedCenters(data.category, true),
                   actions: ['confirm_report', 'decline_report', 'support'],
                 }
@@ -726,58 +982,44 @@ export function HelperPage({
       }
 
       const selectedCards = resolveCatalogCards(data.content_ids);
-      const matchedCard =
-        (data.support_card_id
-          ? SUPPORT_WELCOME_CARDS.find((c) => c.id === data.support_card_id)
-          : undefined) ??
-        findMatchingSupportCard(
-          trimmed,
-          data.content_ids,
-          data.intent === 'off_topic' ? undefined : data.category,
-        );
-      const matchedBody = matchedCard ? getCardLocalizedContent(matchedCard, replyLang) : undefined;
-      const isOffTopic = data.intent === 'off_topic' && selectedCards.length === 0 && !matchedCard;
-      const isGuideOverview = matchedCard?.id === 'how_it_works';
-      const updatedActions: ChatAction[] = isOffTopic
-        ? []
-        : isGuideOverview
-          ? ['support']
-          : ['confirm_report', 'decline_report', 'support'];
-      if (!isOffTopic && data.category === 'sexual') updatedActions.push('care');
-      if (!isOffTopic && data.category === 'tech_facilitated') updatedActions.push('more');
-      if (!isOffTopic && !isGuideOverview) setReportOffered(true);
-
-      const combinedText = isOffTopic
-        ? isAmharicQuery
-          ? amharicOffTopicMsg
-          : englishOffTopicMsg
-        : matchedBody
-          ? `${data.understood}\n\n${matchedBody.responseParagraphs.join('\n\n')}`
-          : data.understood;
+      const mappedActions: ChatAction[] = [];
+      if (data.start_report) {
+        mappedActions.push('confirm_report', 'decline_report');
+        setReportOffered(true);
+      }
+      for (const act of data.suggested_actions) {
+        if (act === 'start_report') {
+          if (!mappedActions.includes('confirm_report')) mappedActions.push('confirm_report');
+        } else if (!mappedActions.includes(act)) {
+          mappedActions.push(act);
+        }
+      }
+      if (!mappedActions.includes('support')) {
+        mappedActions.push('support');
+      }
 
       setMessages((prev) =>
         prev.map((m) =>
           m.id === replyId
             ? {
                 ...m,
-                aiBadge: data.mode === 'llm' ? 'AI · Routed' : 'AI · On-device rules',
-                text: combinedText,
-                ...(matchedBody ? { nextSteps: matchedBody.nextSteps } : {}),
-                ...(matchedCard?.navTarget && matchedBody
-                  ? { navTarget: matchedCard.navTarget, navLabel: matchedBody.navLabel ?? 'Open' }
-                  : {}),
-                ...(matchedCard?.secondaryNavTarget && matchedBody
-                  ? {
-                      secondaryNavTarget: matchedCard.secondaryNavTarget,
-                      secondaryNavLabel: matchedBody.secondaryNavLabel ?? 'Open',
-                    }
-                  : {}),
-                cards: matchedCard ? [] : selectedCards,
-                showPictureCards: (data.show_picture_cards && !matchedCard) || isOffTopic,
-                openClock: data.open_clock,
+                aiBadge:
+                  data.mode === 'llm'
+                    ? isAmharicQuery
+                      ? 'AI · ውይይት'
+                      : 'AI · Conversational'
+                    : isAmharicQuery
+                      ? 'AI · በመሳሪያ ላይ'
+                      : 'AI · On-device rules',
+                text: data.reply,
+                followUpQuestion: data.follow_up_question,
+                cards: selectedCards,
+                showPictureCards: false,
                 suggestedCenters:
-                  isOffTopic || isGuideOverview ? [] : pickSuggestedCenters(data.category, false),
-                actions: updatedActions,
+                  data.needs_human || selectedCards.length > 0
+                    ? pickSuggestedCenters(data.category, false)
+                    : [],
+                actions: mappedActions,
               }
             : m,
         ),
@@ -827,40 +1069,6 @@ export function HelperPage({
     setIsRecording(false);
     setVoiceDraft(null);
     setVoiceError(null);
-  };
-
-  // Voice Output handlers (explicit user trigger only; never auto-plays)
-  const playMessageAudio = (msg: ChatMessage) => {
-    setVoiceError(null);
-    setSpeakingMsgId(msg.id);
-    setIsPaused(false);
-    tts.speak(msg.text, language, {
-      onEnd: () => {
-        setSpeakingMsgId(null);
-        setIsPaused(false);
-      },
-      onError: (errMsg) => {
-        setVoiceError(errMsg);
-        setSpeakingMsgId(null);
-        setIsPaused(false);
-      },
-    });
-  };
-
-  const togglePauseAudio = () => {
-    if (isPaused) {
-      tts.resume();
-      setIsPaused(false);
-    } else {
-      tts.pause();
-      setIsPaused(true);
-    }
-  };
-
-  const stopMessageAudio = () => {
-    tts.stop();
-    setSpeakingMsgId(null);
-    setIsPaused(false);
   };
 
   const copyReport = async (id: string, text: string) => {
@@ -1050,6 +1258,15 @@ export function HelperPage({
                   .map((para, idx) => (
                     <p key={`${msg.id}-p-${idx}`}>{para}</p>
                   ))}
+
+                {msg.followUpQuestion && (
+                  <p
+                    className="sp-follow-up-question"
+                    style={{ fontWeight: 500, marginTop: '6px' }}
+                  >
+                    {msg.followUpQuestion}
+                  </p>
+                )}
 
                 {msg.nextSteps && msg.nextSteps.length > 0 && (
                   <ul className="sp-report-list">
@@ -1257,28 +1474,19 @@ export function HelperPage({
                         {language === 'am' ? 'የደህንነት መሳሪያዎች' : 'Safety tools'}
                       </button>
                     )}
-                  </div>
-                )}
-
-                {msg.role === 'assistant' && (
-                  <div className="sp-msg-actions" aria-label="Voice playback controls">
-                    {speakingMsgId === msg.id ? (
-                      <>
-                        <button type="button" className="sp-chip-btn" onClick={togglePauseAudio}>
-                          {isPaused ? enUi.helper.voice.resume : enUi.helper.voice.pause}
-                        </button>
-                        <button type="button" className="sp-chip-btn" onClick={stopMessageAudio}>
-                          {enUi.helper.voice.stop_audio}
-                        </button>
-                      </>
-                    ) : (
-                      <button
-                        type="button"
-                        className="sp-chip-btn"
-                        aria-label={`Listen to message ${msg.id}`}
-                        onClick={() => playMessageAudio(msg)}
-                      >
-                        🔊 {enUi.helper.voice.listen}
+                    {msg.actions.includes('safety_plan') && (
+                      <button type="button" onClick={() => navigateTarget('care')}>
+                        {language === 'am' ? 'የደህንነት እቅድ' : 'Safety plan'}
+                      </button>
+                    )}
+                    {msg.actions.includes('vault') && (
+                      <button type="button" onClick={() => navigateTarget('vault')}>
+                        {language === 'am' ? 'ሚስጥራዊ ማስቀመጫ' : 'Evidence Vault'}
+                      </button>
+                    )}
+                    {msg.actions.includes('rights') && (
+                      <button type="button" onClick={() => navigateTarget('rights')}>
+                        {language === 'am' ? 'መብቶችዎን ይወቁ' : 'Know your rights'}
                       </button>
                     )}
                   </div>
@@ -1323,6 +1531,94 @@ export function HelperPage({
               </div>
             </div>
           )}
+
+          <ReportBuilderPanel
+            state={reportState}
+            language={language}
+            onAddEvidence={(meta) =>
+              setReportState((prev) => ({ ...prev, evidence: [...prev.evidence, meta] }))
+            }
+            onUpdateEvidenceDescription={(id, description) =>
+              setReportState((prev) => ({
+                ...prev,
+                evidence: prev.evidence.map((ev) => (ev.id === id ? { ...ev, description } : ev)),
+              }))
+            }
+            onRemoveEvidence={(id) =>
+              setReportState((prev) => ({
+                ...prev,
+                evidence: prev.evidence.filter((ev) => ev.id !== id),
+              }))
+            }
+            onFinishFilesStep={() => {
+              const missing = getMissingRequiredFields(reportState);
+              if (missing.length > 0) {
+                setReportState((prev) => ({ ...prev, phase: 'checking' }));
+                setMessages((prev) => [
+                  ...prev,
+                  {
+                    id: `a-rep-chk-${Date.now()}`,
+                    role: 'assistant',
+                    text: `${buildCompletenessSummary(reportState, language)}\n\n${getQuestionPrompt(missing[0]!, language)}`,
+                  },
+                ]);
+              } else {
+                void draftGuidedReport(reportState, language);
+              }
+            }}
+            onUpdateDraft={(draft) => setReportState((prev) => ({ ...prev, draft }))}
+            onConfirmDraft={() =>
+              setReportState((prev) => ({ ...prev, phase: 'consenting', confirmed: true }))
+            }
+            onPauseReport={() => {
+              setReportState((prev) => ({
+                ...prev,
+                paused: true,
+                pausedFromPhase: prev.phase,
+                phase: 'idle',
+              }));
+              setMessages((prev) => [
+                ...prev,
+                {
+                  id: `a-rep-pause-${Date.now()}`,
+                  role: 'assistant',
+                  text: isAm
+                    ? 'ረቂቁ በመሳሪያዎ ላይ ተቀምጧል። በማንኛውም ጊዜ "ሪፖርት ቀጥል" ብለው መቀጠል ይችላሉ።'
+                    : 'Your draft is saved privately on this device. Say "resume report" whenever you want to continue.',
+                },
+              ]);
+            }}
+            onSaveToVaultOnly={(draft) => {
+              void (async () => {
+                const plain = formatReportPlainText(draft);
+                const digest = await crypto.subtle.digest(
+                  'SHA-256',
+                  new TextEncoder().encode(plain),
+                );
+                const hashHex = Array.from(new Uint8Array(digest), (b) =>
+                  b.toString(16).padStart(2, '0'),
+                ).join('');
+                onSaveVaultNote?.({
+                  id: `report-vault-${Date.now()}`,
+                  note: plain,
+                  hashHex,
+                  timestamp: new Date().toISOString(),
+                });
+              })();
+              setReportState((prev) => ({ ...prev, phase: 'done' }));
+              setMessages((prev) => [
+                ...prev,
+                {
+                  id: `a-rep-vault-${Date.now()}`,
+                  role: 'assistant',
+                  text: isAm
+                    ? 'ሪፖርቱ በመሳሪያዎ Encrypted Evidence Vault ውስጥ ተቀምጧል፤ ወደ ማንም አልተላከም።'
+                    : 'Saved to your encrypted Evidence Vault on this device only. Nothing was shared with anyone.',
+                },
+              ]);
+            }}
+            {...(onPreparePassport ? { onPreparePassport } : {})}
+          />
 
           <p className="hint" style={{ margin: '4px 0', fontSize: '0.78rem' }}>
             {enUi.helper.voice.privacy_note}
