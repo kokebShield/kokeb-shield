@@ -1,0 +1,121 @@
+/* Safe Path visual system. Disguise screens must not import this file.
+   Dark is the default. Light is opt-in via [data-theme="light"].
+   Named families are used when installed on the device. System faces are the
+   offline fallback so this app does not request a font host. */
+
+:root,
+[data-theme='dark'] {
+  --bg: #0b120d;
+  --surface: #131c16;
+  --surface-2: #1b261e;
+  --border: #2a382e;
+  --text: #eef3ea;
+  --text-muted: #a9b8ac;
+  --primary: #52bb74;
+  --primary-hover: #63cc85;
+  --on-primary: #06130b;
+  --accent: #3dff86;
+  --danger: #e5645c;
+  --warning: #e8b93c;
+  --info: #5cc8c2;
+  --sage: #cde5b8;
+  --on-sage: #0f1711;
+  --shadow: 0 1px 0 rgba(11, 18, 13, 0.4);
+  color-scheme: dark;
+}
+
+[data-theme='light'] {
+  --bg: #f3f7ef;
+  --surface: #ffffff;
+  --surface-2: #e6efdd;
+  --border: #cbd8c3;
+  --text: #0f1711;
+  --text-muted: #44574a;
+  --primary: #25744a;
+  --primary-hover: #1f6340;
+  --on-primary: #ffffff;
+  --accent: #1b6b3f;
+  --danger: #c0392b;
+  --warning: #8a5f00;
+  --info: #0f766e;
+  --sage: #cde5b8;
+  --on-sage: #0f1711;
+  --shadow: 0 1px 0 rgba(15, 23, 17, 0.06);
+  color-scheme: light;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', 'Segoe UI', 'Noto Sans', ui-sans-serif, system-ui, sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.6;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+.font-display {
+  font-family:
+    'Space Grotesk', 'Segoe UI Semibold', 'Segoe UI', ui-sans-serif, system-ui, sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+:lang(am),
+:lang(ti),
+[lang='am'],
+[lang='ti'] {
+  font-family: 'Noto Sans Ethiopic', Ebrima, Nyala, 'Segoe UI', sans-serif;
+  font-size: 1.0625em;
+  line-height: 1.7;
+}
+
+html.large-text,
+html.large-text body,
+html[data-large-text='true'],
+html[data-large-text='true'] body {
+  font-size: 18px;
+}
+
+[data-large-text='true'] {
+  font-size: 1.125em;
+}
+
+html.picture-only .prose-copy {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+}
+
+*:focus {
+  outline: none;
+}
+
+*:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

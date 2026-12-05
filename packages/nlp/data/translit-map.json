@@ -1,0 +1,38 @@
+[
+  {
+    "id": "translit-en-sample-01",
+    "latin_variants": ["hlp", "halp"],
+    "canonical_latin": "help",
+    "category": "unknown",
+    "language": "en",
+    "status": "draft",
+    "TODO_REVIEW": true
+  },
+  {
+    "id": "translit-am-placeholder-01",
+    "latin_variants": ["TODO_REVIEW"],
+    "canonical_latin": "TODO_REVIEW",
+    "category": "unknown",
+    "language": "am",
+    "status": "draft",
+    "TODO_REVIEW": true
+  },
+  {
+    "id": "translit-om-placeholder-01",
+    "latin_variants": ["TODO_REVIEW"],
+    "canonical_latin": "TODO_REVIEW",
+    "category": "unknown",
+    "language": "om",
+    "status": "draft",
+    "TODO_REVIEW": true
+  },
+  {
+    "id": "translit-ti-placeholder-01",
+    "latin_variants": ["TODO_REVIEW"],
+    "canonical_latin": "TODO_REVIEW",
+    "category": "unknown",
+    "language": "ti",
+    "status": "draft",
+    "TODO_REVIEW": true
+  }
+]

@@ -1,0 +1,221 @@
+openapi: 3.0.3
+info:
+  title: Anonymous Referral-Outcome Tracker API
+  version: 1.0.0
+  description: Privacy-first referral tracker demo. No user accounts for women; synthetic
+    institution accounts only. Unknown, expired, and deleted codes return identical
+    404 responses.
+paths:
+  /api/referrals/:
+    post:
+      operationId: referrals_create
+      description: Creates an anonymous referral with only whitelisted consented fields.
+        Returns code and expires_at.
+      summary: Create an anonymous referral code
+      tags:
+        - referrals
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReferralCreateRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ReferralCreateRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ReferralCreateRequest'
+        required: true
+      security:
+        - tokenAuth: []
+        - {}
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReferralCreateResponse'
+          description: ''
+  /api/referrals/{code}/redeem/:
+    post:
+      operationId: referrals_redeem_create
+      description: Binds the referral to the authenticated institution, sets status
+        to RECEIVED, and returns consented_fields.
+      summary: Redeem a referral code (institution only)
+      parameters:
+        - in: path
+          name: code
+          schema:
+            type: string
+          required: true
+      tags:
+        - referrals
+      security:
+        - tokenAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReferralRedeemResponse'
+          description: ''
+        '403':
+          description: Referral already bound to a different institution.
+        '404':
+          description: Referral not found (unknown, expired, or deleted).
+  /api/referrals/{code}/status/:
+    get:
+      operationId: referrals_status_retrieve
+      description: Returns only status and expires_at. Unknown, expired, and deleted
+        codes return the same 404 body.
+      summary: Check public referral status
+      parameters:
+        - in: path
+          name: code
+          schema:
+            type: string
+          required: true
+      tags:
+        - referrals
+      security:
+        - tokenAuth: []
+        - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReferralPublicStatus'
+          description: ''
+        '404':
+          description: Referral not found (unknown, expired, or deleted).
+    patch:
+      operationId: referrals_status_partial_update
+      description: Allows only forward transitions RECEIVED -> ACCEPTED -> APPOINTMENT_SET
+        by the bound institution.
+      summary: Advance referral status (institution only)
+      parameters:
+        - in: path
+          name: code
+          schema:
+            type: string
+          required: true
+      tags:
+        - referrals
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedReferralStatusUpdate'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedReferralStatusUpdate'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedReferralStatusUpdate'
+      security:
+        - tokenAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReferralPublicStatus'
+          description: ''
+        '400':
+          description: Invalid forward status transition.
+        '403':
+          description: Wrong institution or unredeemed referral.
+        '404':
+          description: Referral not found (unknown, expired, or deleted).
+components:
+  schemas:
+    PatchedReferralStatusUpdate:
+      type: object
+      properties:
+        status:
+          $ref: '#/components/schemas/ReferralStatusUpdateStatusEnum'
+    ReferralCreateRequest:
+      type: object
+      properties:
+        consented_fields:
+          type: object
+          additionalProperties:
+            type: string
+            maxLength: 64
+      required:
+        - consented_fields
+    ReferralCreateResponse:
+      type: object
+      properties:
+        code:
+          type: string
+          readOnly: true
+        expires_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+        - code
+        - expires_at
+    ReferralPublicStatus:
+      type: object
+      properties:
+        status:
+          allOf:
+            - $ref: '#/components/schemas/Status7a4Enum'
+          readOnly: true
+        expires_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+        - expires_at
+        - status
+    ReferralRedeemResponse:
+      type: object
+      properties:
+        code:
+          type: string
+          readOnly: true
+        status:
+          allOf:
+            - $ref: '#/components/schemas/Status7a4Enum'
+          readOnly: true
+        consented_fields:
+          readOnly: true
+        expires_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+        - code
+        - consented_fields
+        - expires_at
+        - status
+    ReferralStatusUpdateStatusEnum:
+      enum:
+        - ACCEPTED
+        - APPOINTMENT_SET
+      type: string
+      description: |-
+        * `ACCEPTED` - ACCEPTED
+        * `APPOINTMENT_SET` - APPOINTMENT_SET
+    Status7a4Enum:
+      enum:
+        - PENDING
+        - RECEIVED
+        - ACCEPTED
+        - APPOINTMENT_SET
+      type: string
+      description: |-
+        * `PENDING` - Pending
+        * `RECEIVED` - Received
+        * `ACCEPTED` - Accepted
+        * `APPOINTMENT_SET` - Appointment Set
+  securitySchemes:
+    tokenAuth:
+      type: apiKey
+      in: header
+      name: Authorization
+      description: Token-based authentication with required prefix "Token"

@@ -1,0 +1,28 @@
+[
+  {
+    "id": "tech-abuse-monitoring-01",
+    "type": "tech_abuse_item",
+    "category": "tech_facilitated",
+    "title": "If someone may be checking your phone",
+    "body": "If you think someone can see your messages, calls, or location, you may want to use the quick exit in this app and avoid changing phone settings suddenly if that could raise suspicion. TODO_REVIEW: digital safety steps and stalkerware checks to be reviewed by a digital-safety specialist.",
+    "status": "draft",
+    "TODO_REVIEW": true,
+    "safety_critical": true,
+    "source": "TODO_REVIEW: source pending",
+    "locales": ["en"],
+    "platform": "mobile_device"
+  },
+  {
+    "id": "tech-abuse-accounts-02",
+    "type": "tech_abuse_item",
+    "category": "tech_facilitated",
+    "title": "Protecting your online accounts",
+    "body": "You may want to review who has access to your email, social media, or shared accounts when you are in a safe place. TODO_REVIEW: account recovery and password-safety steps to be reviewed by a digital-safety specialist.",
+    "status": "draft",
+    "TODO_REVIEW": true,
+    "safety_critical": false,
+    "source": "TODO_REVIEW: source pending",
+    "locales": ["en"],
+    "platform": "online_accounts"
+  }
+]

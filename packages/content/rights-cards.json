@@ -1,0 +1,28 @@
+[
+  {
+    "id": "rights-reporting-01",
+    "type": "rights_card",
+    "category": "unknown",
+    "title": "Options for reporting to police",
+    "body": "You have choices about whether and when to speak with police or a specialised unit. You may want to ask a support worker to explain what happens during a report before you decide. TODO_REVIEW: Ethiopian legal rights, reporting procedures, and confidentiality rules must be confirmed by a legal officer.",
+    "status": "draft",
+    "TODO_REVIEW": true,
+    "safety_critical": true,
+    "source": "TODO_REVIEW: source pending",
+    "locales": ["en"],
+    "legal_basis": "TODO_REVIEW: legal officer to confirm applicable law"
+  },
+  {
+    "id": "rights-protection-02",
+    "type": "rights_card",
+    "category": "unknown",
+    "title": "Asking about free legal help",
+    "body": "Free legal aid or paralegal support may be available to help explain your options in plain language. TODO_REVIEW: legal aid eligibility and scope must be confirmed by a legal officer.",
+    "status": "draft",
+    "TODO_REVIEW": true,
+    "safety_critical": false,
+    "source": "TODO_REVIEW: source pending",
+    "locales": ["en"],
+    "legal_basis": "TODO_REVIEW: legal officer to confirm legal aid scope"
+  }
+]

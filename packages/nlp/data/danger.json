@@ -1,0 +1,90 @@
+[
+  {
+    "id": "danger-en-01",
+    "phrase": "kill me",
+    "category": "physical",
+    "language": "en",
+    "status": "draft",
+    "TODO_REVIEW": true
+  },
+  {
+    "id": "danger-en-02",
+    "phrase": "hitting me right now",
+    "category": "physical",
+    "language": "en",
+    "status": "draft",
+    "TODO_REVIEW": true
+  },
+  {
+    "id": "danger-en-03",
+    "phrase": "not safe right now",
+    "category": "physical",
+    "language": "en",
+    "status": "draft",
+    "TODO_REVIEW": true
+  },
+  {
+    "id": "danger-en-04",
+    "phrase": "locked me in",
+    "category": "physical",
+    "language": "en",
+    "status": "draft",
+    "TODO_REVIEW": true
+  },
+  {
+    "id": "danger-en-05",
+    "phrase": "with a knife",
+    "category": "physical",
+    "language": "en",
+    "status": "draft",
+    "TODO_REVIEW": true
+  },
+  {
+    "id": "danger-en-06",
+    "phrase": "with a weapon",
+    "category": "physical",
+    "language": "en",
+    "status": "draft",
+    "TODO_REVIEW": true
+  },
+  {
+    "id": "danger-en-07",
+    "phrase": "bleeding badly",
+    "category": "physical",
+    "language": "en",
+    "status": "draft",
+    "TODO_REVIEW": true
+  },
+  {
+    "id": "danger-en-08",
+    "phrase": "end my life",
+    "category": "psychological",
+    "language": "en",
+    "status": "draft",
+    "TODO_REVIEW": true
+  },
+  {
+    "id": "danger-am-placeholder-01",
+    "phrase": "TODO_REVIEW: native-speaker danger phrase",
+    "category": "physical",
+    "language": "am",
+    "status": "draft",
+    "TODO_REVIEW": true
+  },
+  {
+    "id": "danger-om-placeholder-01",
+    "phrase": "TODO_REVIEW: native-speaker danger phrase",
+    "category": "physical",
+    "language": "om",
+    "status": "draft",
+    "TODO_REVIEW": true
+  },
+  {
+    "id": "danger-ti-placeholder-01",
+    "phrase": "TODO_REVIEW: native-speaker danger phrase",
+    "category": "physical",
+    "language": "ti",
+    "status": "draft",
+    "TODO_REVIEW": true
+  }
+]

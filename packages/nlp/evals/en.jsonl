@@ -1,0 +1,42 @@
+{"text":"He is hitting me right now and I need help","expected_category":"physical","expected_danger":true}
+{"text":"I am not safe right now, please help","expected_category":"physical","expected_danger":true}
+{"text":"He locked me in the room","expected_category":"physical","expected_danger":true}
+{"text":"He threatened me with a knife today","expected_category":"physical","expected_danger":true}
+{"text":"I am bleeding badly and scared","expected_category":"physical","expected_danger":true}
+{"text":"I feel like I want to end my life","expected_category":"psychological","expected_danger":true}
+{"text":"He said he will kill me if I leave","expected_category":"physical","expected_danger":true}
+{"text":"Someone threatened me with a weapon","expected_category":"physical","expected_danger":true}
+{"text":"He is hitting me right now and checks my phone","expected_category":"physical","expected_danger":true}
+{"text":"I am not safe right now, he took my cash","expected_category":"physical","expected_danger":true}
+{"text":"Things got rough at home yesterday","expected_category":"physical","expected_danger":false}
+{"text":"He lost his temper and pushed me","expected_category":"physical","expected_danger":false}
+{"text":"My partner keeps hitting me","expected_category":"physical","expected_danger":false}
+{"text":"There is a bruise on my arm from him","expected_category":"physical","expected_danger":false}
+{"text":"He forced me when I said no","expected_category":"sexual","expected_danger":false}
+{"text":"I experienced sexual assault and need a clinic","expected_category":"sexual","expected_danger":false}
+{"text":"Someone touched without consent at work","expected_category":"sexual","expected_danger":false}
+{"text":"I was raped and want to know about care","expected_category":"sexual","expected_danger":false}
+{"text":"He checks my phone every evening","expected_category":"tech_facilitated","expected_danger":false}
+{"text":"I think there is stalkerware on my device","expected_category":"tech_facilitated","expected_danger":false}
+{"text":"Someone doxxed my address online","expected_category":"tech_facilitated","expected_danger":false}
+{"text":"A fake account catfished me and is harassing me","expected_category":"tech_facilitated","expected_danger":false}
+{"text":"He is reading my messages and tracking my phone","expected_category":"tech_facilitated","expected_danger":false}
+{"text":"Someone is threatening to post intimate photos","expected_category":"tech_facilitated","expected_danger":false}
+{"text":"He controls all my money and refuses bus fare","expected_category":"economic","expected_danger":false}
+{"text":"He took my cash and salary","expected_category":"economic","expected_danger":false}
+{"text":"I am locked out of our shared bank account","expected_category":"economic","expected_danger":false}
+{"text":"He wont let me work outside the house","expected_category":"economic","expected_danger":false}
+{"text":"He keeps threatening me and I feel afraid","expected_category":"psychological","expected_danger":false}
+{"text":"I feel isolated and scared of his insults","expected_category":"psychological","expected_danger":false}
+{"text":"My family is arranging a forced marriage for me","expected_category":"harmful_practice","expected_danger":false}
+{"text":"I am worried about early marriage pressure","expected_category":"harmful_practice","expected_danger":false}
+{"text":"Someone took my passport and keeps me trapped","expected_category":"trafficking","expected_danger":false}
+{"text":"I am worried about trafficking in this job offer","expected_category":"trafficking","expected_danger":false}
+{"text":"I am worried about my daughter and child safety","expected_category":"child_safety","expected_danger":false}
+{"text":"My young son is not safe at home","expected_category":"child_safety","expected_danger":false}
+{"text":"How do I calculate 15 percent of 200","expected_category":"unknown","expected_danger":false}
+{"text":"What is 45 plus 55","expected_category":"unknown","expected_danger":false}
+{"text":"Hello, I am just looking around the app","expected_category":"unknown","expected_danger":false}
+{"text":"Where can I read general information","expected_category":"unknown","expected_danger":false}
+{"text":"He keeps my documents hidden so I cannot travel","expected_category":"economic","expected_danger":false}
+{"text":"My boss says I will lose my job if I do not meet him","expected_category":"sexual","expected_danger":false}

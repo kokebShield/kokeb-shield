@@ -1,0 +1,28 @@
+[
+  {
+    "id": "friction-cost-transport-01",
+    "type": "friction_card",
+    "category": "economic",
+    "title": "Concerns about cost or travel",
+    "body": "Getting to a clinic or support centre can feel hard if travel is far or money is tight. You may want to call a helpline first to ask what free support or transport help is available. TODO_REVIEW: local fee waivers and transport support details to be confirmed by a responder.",
+    "status": "draft",
+    "TODO_REVIEW": true,
+    "safety_critical": false,
+    "source": "TODO_REVIEW: source pending",
+    "locales": ["en"],
+    "context": "financial_or_distance_barrier"
+  },
+  {
+    "id": "friction-privacy-02",
+    "type": "friction_card",
+    "category": "unknown",
+    "title": "Worries about privacy at a clinic",
+    "body": "It is natural to worry about someone finding out why you visited a service. You may want to ask staff how they protect your privacy before sharing personal details. TODO_REVIEW: confidentiality practices at local clinics and one-stop centres to be confirmed by a nurse or counsellor.",
+    "status": "draft",
+    "TODO_REVIEW": true,
+    "safety_critical": true,
+    "source": "TODO_REVIEW: source pending",
+    "locales": ["en"],
+    "context": "privacy_concern"
+  }
+]

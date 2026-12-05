@@ -1,0 +1,40 @@
+[
+  {
+    "id": "plan-step-safe-space-01",
+    "type": "plan_step",
+    "category": "physical",
+    "title": "Finding a safer place nearby",
+    "body": "If you feel unsafe at home, you may want to think about a place nearby where you can go, such as a trusted person's home or a public building. TODO_REVIEW: local safe-space guidance and emergency steps to be confirmed by a responder or counsellor.",
+    "steps": [
+      "Think of one or two places nearby where you feel safer.",
+      "TODO_REVIEW: add responder-reviewed exit step."
+    ],
+    "status": "draft",
+    "TODO_REVIEW": true,
+    "safety_critical": true,
+    "source": "TODO_REVIEW: source pending",
+    "locales": ["en"],
+    "drawer": "immediate_safety",
+    "order": 1,
+    "urgent": true
+  },
+  {
+    "id": "plan-step-bag-02",
+    "type": "plan_step",
+    "category": "physical",
+    "title": "Keeping key items together",
+    "body": "Some people find it helpful to keep a few personal items, such as identification or spare money, in a place they can reach quickly if they decide to leave. TODO_REVIEW: practical checklist items to be reviewed by a counsellor.",
+    "steps": [
+      "Keep essential items in one easy-to-reach spot if it is safe to do so.",
+      "TODO_REVIEW: add counsellor-reviewed checklist."
+    ],
+    "status": "draft",
+    "TODO_REVIEW": true,
+    "safety_critical": false,
+    "source": "TODO_REVIEW: source pending",
+    "locales": ["en"],
+    "drawer": "immediate_safety",
+    "order": 2,
+    "urgent": false
+  }
+]

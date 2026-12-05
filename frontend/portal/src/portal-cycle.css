@@ -1,0 +1,356 @@
+@import '../../../packages/ui/src/tokens.css';
+
+/* Organization Portal styled to match the Cycle Care Calendar Disguise UI/UX */
+.org-portal-shell {
+  --c-bg: #f7f5ee;
+  --c-sidebar: #f3f0e6;
+  --c-card: #ffffff;
+  --c-tile: #f4f1e8;
+  --c-tile-hover: #eae5d8;
+  --c-border: #e5e0d4;
+  --c-text: #1c261e;
+  --c-muted: #6c7268;
+  --c-subtle: #8b897e;
+  --c-primary: #1b4332;
+  --c-primary-hover: #143326;
+  --c-primary-border: #1b4332;
+  --c-primary-text: #ffffff;
+  --c-nav-active-bg: #dfeae2;
+  --c-nav-active-text: #1b4332;
+  --c-error: #9e3b33;
+
+  --bg: #f7f5ee;
+  --surface: #ffffff;
+  --surface-2: #f4f1e8;
+  --border: #e5e0d4;
+  --ink: #1c261e;
+  --text-muted: #6c7268;
+  --primary: #1b4332;
+  --primary-hover: #143326;
+  --on-primary: #ffffff;
+  --sage: #dfeae2;
+  --on-sage: #1b4332;
+
+  min-height: 100vh;
+  background: var(--c-bg);
+  color: var(--c-text);
+  overflow-x: hidden;
+  font-family:
+    Inter,
+    system-ui,
+    -apple-system,
+    sans-serif;
+}
+
+.org-portal-shell,
+.org-portal-shell *,
+.org-portal-shell *::before,
+.org-portal-shell *::after {
+  box-sizing: border-box;
+}
+
+.org-portal-shell label {
+  min-width: 0;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--c-text);
+}
+
+.org-portal-shell button {
+  background: transparent;
+  color: inherit;
+  border-color: var(--c-border);
+  border-radius: 10px;
+}
+
+.org-portal-shell button.org-btn-primary,
+.org-portal-shell button.bg-primary {
+  background: var(--c-primary);
+  color: var(--c-primary-text);
+  border-color: var(--c-primary);
+}
+
+.org-portal-shell button.org-btn-primary:hover:not(:disabled),
+.org-portal-shell button.bg-primary:hover:not(:disabled) {
+  background: var(--c-primary-hover);
+}
+
+.org-portal-shell button.org-pill-tab.active {
+  background: var(--c-primary);
+  color: var(--c-primary-text);
+}
+
+.org-portal-shell button.org-back-pill {
+  background: var(--c-card);
+  color: var(--c-text);
+  border-radius: 999px;
+}
+
+.org-portal-shell input:not([type='checkbox']):not([type='radio']),
+.org-portal-shell select,
+.org-portal-shell textarea {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 10px 12px;
+  background: var(--c-card);
+  color: var(--c-text);
+  border: 1px solid var(--c-border);
+  border-radius: 10px;
+  font: inherit;
+}
+
+.org-portal-shell input:focus,
+.org-portal-shell select:focus,
+.org-portal-shell textarea:focus {
+  outline: 2px solid var(--c-primary);
+  outline-offset: 1px;
+}
+
+.org-portal-layout {
+  display: grid;
+  grid-template-columns: 248px minmax(0, 1fr);
+  min-height: 100vh;
+}
+
+.org-portal-sidebar {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 20px 16px;
+  background: var(--c-sidebar);
+  border-right: 1px solid var(--c-border);
+}
+
+.org-portal-mobilebar {
+  display: none;
+  padding: 14px 16px;
+  background: var(--c-sidebar);
+  border-bottom: 1px solid var(--c-border);
+}
+
+.org-portal-main {
+  min-width: 0;
+  padding: 28px clamp(16px, 3vw, 38px) 48px;
+  max-width: 1120px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.org-portal-card {
+  min-width: 0;
+  overflow: hidden;
+  background: var(--c-card);
+  border: 1px solid var(--c-border);
+  border-radius: 18px;
+  padding: 24px;
+  box-shadow: 0 2px 10px rgba(28, 38, 30, 0.04);
+}
+
+.org-kpi-card {
+  background: var(--c-card);
+  border: 1px solid var(--c-border);
+  border-radius: 14px;
+  padding: 16px 18px;
+}
+
+.org-btn-secondary {
+  min-height: 36px;
+  padding: 6px 12px;
+  border: 1px solid var(--c-border);
+  border-radius: 8px;
+  background: var(--c-tile);
+  color: var(--c-text);
+  font-size: 0.84rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.org-btn-secondary:hover:not(:disabled) {
+  background: var(--c-tile-hover);
+}
+
+.org-pass-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.org-pass-wrap input {
+  padding-right: 44px;
+}
+
+.org-pass-eye {
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 0 !important;
+  background: transparent !important;
+  color: var(--c-muted);
+  cursor: pointer;
+}
+
+.org-pass-eye:hover {
+  color: var(--c-text);
+}
+
+.portal-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  background: var(--c-card);
+  border: 1px solid var(--c-border);
+  border-radius: 16px;
+}
+
+.org-nav-pill {
+  display: flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 12px;
+  border-radius: 10px;
+  color: var(--c-muted);
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.org-nav-pill:hover {
+  color: var(--c-text);
+  background: var(--c-tile);
+}
+
+.org-nav-pill.active {
+  background: var(--c-nav-active-bg);
+  color: var(--c-nav-active-text);
+  font-weight: 600;
+}
+
+.org-back-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 13px;
+  border: 1px solid var(--c-border);
+  border-radius: 999px;
+  background: var(--c-card);
+  color: var(--c-text);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.org-back-pill:hover {
+  background: var(--c-tile);
+}
+
+.org-btn-primary {
+  min-height: 44px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--c-primary);
+  color: var(--c-primary-text);
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.org-btn-primary:hover:not(:disabled) {
+  background: var(--c-primary-hover);
+}
+
+.org-btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.org-pill-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 12px;
+  border: 1px solid var(--c-border);
+  background: var(--c-tile);
+}
+
+.org-pill-tab {
+  min-height: 38px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--c-muted);
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.org-pill-tab.active {
+  background: var(--c-primary);
+  color: var(--c-primary-text);
+}
+
+.org-input {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid var(--c-border);
+  border-radius: 10px;
+  background: var(--c-card);
+  color: var(--c-text);
+  font: inherit;
+}
+
+.org-portal-shell .portal-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--c-card);
+  border: 1px solid var(--c-border);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.org-portal-shell .portal-table th {
+  background: var(--c-sidebar);
+  color: var(--c-muted);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--c-border);
+  text-align: left;
+}
+
+.org-portal-shell .portal-table td {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--c-border);
+  vertical-align: top;
+}
+
+@media (max-width: 900px) {
+  .org-portal-layout {
+    grid-template-columns: 1fr;
+  }
+  .org-portal-sidebar {
+    display: none;
+  }
+  .org-portal-mobilebar {
+    display: grid;
+    gap: 10px;
+  }
+}

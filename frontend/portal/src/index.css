@@ -1,0 +1,87 @@
+@import '../../../packages/ui/src/tokens.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.portal-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.portal-table th,
+.portal-table td {
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  padding: 12px 10px;
+  vertical-align: top;
+}
+
+@media (max-width: 639px) {
+  .portal-table,
+  .portal-table tbody,
+  .portal-table tr,
+  .portal-table td,
+  .portal-table th {
+    display: block;
+    width: 100%;
+  }
+  .portal-table thead {
+    display: none;
+  }
+  .portal-table tr {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    margin-bottom: 12px;
+    padding: 8px;
+  }
+  .portal-table td {
+    border: 0;
+    padding: 6px 4px;
+  }
+  .portal-table td::before {
+    content: attr(data-label);
+    display: block;
+    color: var(--text-muted);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 2px;
+  }
+}
+
+.org-live-chat-log {
+  display: grid;
+  gap: 10px;
+  max-height: 360px;
+  overflow: auto;
+  padding: 4px;
+}
+.org-live-chat-message {
+  max-width: 78%;
+  padding: 11px 13px;
+  border-radius: 14px;
+  background: #eef5eb;
+}
+.org-live-chat-message.incoming {
+  border-left: 4px solid #e07a5f;
+}
+.org-live-chat-message.outgoing {
+  justify-self: end;
+  background: #dfeae2;
+}
+.org-live-chat-message p {
+  margin: 4px 0;
+  white-space: pre-wrap;
+}
+.org-live-chat-message small {
+  color: #6c7268;
+  font-size: 11px;
+}
+.org-live-chat-compose {
+  display: flex;
+  gap: 8px;
+}
+.org-live-chat-compose .org-input {
+  flex: 1;
+}

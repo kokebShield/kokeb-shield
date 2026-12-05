@@ -1,0 +1,28 @@
+[
+  {
+    "id": "scenario-immediate-danger-01",
+    "type": "scenario",
+    "category": "physical",
+    "title": "When you feel in immediate danger",
+    "body": "If someone is hurting or threatening you right now, your safety comes first. You may want to reach out to a trusted person or a support line when it is safe to do so. TODO_REVIEW: immediate danger routing and local emergency guidance to be confirmed by a responder.",
+    "status": "draft",
+    "TODO_REVIEW": true,
+    "safety_critical": true,
+    "source": "TODO_REVIEW: source pending",
+    "locales": ["en"],
+    "drawer": "immediate_safety"
+  },
+  {
+    "id": "scenario-support-seek-02",
+    "type": "scenario",
+    "category": "unknown",
+    "title": "Exploring support options at your own pace",
+    "body": "If you are not in immediate danger and want to understand your choices, you can take your time reading about health care, rights, and support services here.",
+    "status": "draft",
+    "TODO_REVIEW": true,
+    "safety_critical": false,
+    "source": "TODO_REVIEW: source pending",
+    "locales": ["en"],
+    "drawer": "support_options"
+  }
+]

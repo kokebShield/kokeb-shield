@@ -1,0 +1,75 @@
+[
+  {
+    "id": "euphemism-en-01",
+    "phrase": "things got rough at home",
+    "canonical": "physical harm at home",
+    "category": "physical",
+    "language": "en",
+    "status": "draft",
+    "TODO_REVIEW": true
+  },
+  {
+    "id": "euphemism-en-02",
+    "phrase": "he lost his temper",
+    "canonical": "violence or threat",
+    "category": "physical",
+    "language": "en",
+    "status": "draft",
+    "TODO_REVIEW": true
+  },
+  {
+    "id": "euphemism-en-03",
+    "phrase": "forced me",
+    "canonical": "sexual or physical coercion",
+    "category": "sexual",
+    "language": "en",
+    "status": "draft",
+    "TODO_REVIEW": true
+  },
+  {
+    "id": "euphemism-en-04",
+    "phrase": "checks my phone",
+    "canonical": "device monitoring",
+    "category": "tech_facilitated",
+    "tfgbv_subtype": "device_monitoring",
+    "language": "en",
+    "status": "draft",
+    "TODO_REVIEW": true
+  },
+  {
+    "id": "euphemism-en-05",
+    "phrase": "controls all my money",
+    "canonical": "economic control",
+    "category": "economic",
+    "language": "en",
+    "status": "draft",
+    "TODO_REVIEW": true
+  },
+  {
+    "id": "euphemism-am-placeholder-01",
+    "phrase": "TODO_REVIEW: native-speaker euphemism",
+    "canonical": "TODO_REVIEW",
+    "category": "unknown",
+    "language": "am",
+    "status": "draft",
+    "TODO_REVIEW": true
+  },
+  {
+    "id": "euphemism-om-placeholder-01",
+    "phrase": "TODO_REVIEW: native-speaker euphemism",
+    "canonical": "TODO_REVIEW",
+    "category": "unknown",
+    "language": "om",
+    "status": "draft",
+    "TODO_REVIEW": true
+  },
+  {
+    "id": "euphemism-ti-placeholder-01",
+    "phrase": "TODO_REVIEW: native-speaker euphemism",
+    "canonical": "TODO_REVIEW",
+    "category": "unknown",
+    "language": "ti",
+    "status": "draft",
+    "TODO_REVIEW": true
+  }
+]

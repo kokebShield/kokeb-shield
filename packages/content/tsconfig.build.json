@@ -1,0 +1,17 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "outDir": "dist",
+    "rootDir": ".",
+    "types": ["node"]
+  },
+  "include": [
+    "src",
+    "locales/**/*.json",
+    "picture-options.json",
+    "picture-cards.json",
+    "audio-manifest.json",
+    "ussd-menu.json",
+    "women-rights-ethiopia.json"
+  ]
+}

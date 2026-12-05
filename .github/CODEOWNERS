@@ -1,0 +1,58 @@
+# Placeholder handles — replace with GitHub usernames before enforcing branch protection.
+
+# Jemmy: Platform & Backend
+/package.json @jemmy
+/pnpm-workspace.yaml @jemmy
+/pnpm-lock.yaml @jemmy
+/tsconfig.base.json @jemmy
+/tsconfig.tools.json @jemmy
+/docker-compose.yml @jemmy
+/.github/ @jemmy
+/backend/ @jemmy
+/packages/shared/ @jemmy
+/frontend/portal/ @jemmy @sosi
+/frontend/web/src/lib/api.ts @jemmy
+/docs/API.md @jemmy
+/docs/ARCHITECTURE.md @jemmy
+/docs/SETUP.md @jemmy
+/docs/DATA_GOVERNANCE.md @jemmy @elsa
+/docs/BACKEND_HANDOFF.md @jemmy
+/docs/BACKEND_REVIEW_CHECKLIST.md @jemmy @elsa
+/docs/api.http @jemmy
+/scripts/seed.ts @jemmy
+/scripts/expire-passports.ts @jemmy
+/scripts/gen-receipt-keys.ts @jemmy
+/scripts/test-api-golden.ts @jemmy
+
+# Elsa: Security & Client Core
+/frontend/web/src/disguise/ @elsa @sosi
+/frontend/web/src/lib/crypto/ @elsa
+/frontend/web/src/lib/quickExit.ts @elsa
+/frontend/web/src/lib/autoLock.ts @elsa
+/frontend/web/src/lib/lockout.ts @elsa
+/frontend/web/src/lib/wipe.ts @elsa
+/frontend/web/src/lib/qr.ts @elsa @sosi
+/scripts/check-disguise-bundle.ts @elsa @sosi
+/e2e/ @elsa
+/docs/THREAT_MODEL.md @elsa
+/docs/HARM_SCENARIOS.md @elsa
+/docs/SAFETY_SCORECARD.md @elsa
+/docs/DO_NO_HARM_CHECK.md @elsa
+/docs/MERON_TEST.md @elsa
+/docs/KNOWN_LIMITATIONS.md @elsa
+
+# Sosena: AI, Language & Content
+/packages/content/ @sosena
+/packages/nlp/ @sosena
+/backend/src/modules/ai/ @sosena
+/backend/src/lib/llm/ @sosena
+/scripts/gen-synthetic.ts @jemmy @sosena
+/docs/RESPONSIBLE_AI.md @sosena
+/docs/LANGUAGE_SUPPORT.md @sosena
+/docs/DEMO_SCRIPT.md @sosena
+
+# Sosi: Experience & Design
+/packages/ui/ @sosi
+/frontend/web/src/app/ @sosi @elsa
+/scripts/check-palette.ts @sosi @elsa
+/docs/CONTRIBUTING.md @jemmy @elsa @sosena @sosi

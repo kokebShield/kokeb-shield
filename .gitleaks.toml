@@ -1,0 +1,11 @@
+title = "Safe Path gitleaks configuration"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Allow exact placeholder values from .env.example and docs"
+regexes = [
+  '''safepath_dev_local_only''',
+  '''AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=''',
+]

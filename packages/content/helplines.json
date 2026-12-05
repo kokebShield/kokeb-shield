@@ -1,0 +1,36 @@
+[
+  {
+    "id": "helpline-placeholder-01",
+    "type": "helpline",
+    "category": "unknown",
+    "title": "TODO_REVIEW: National Helpline Placeholder 01 (SYNTHETIC)",
+    "body": "You can call a support line to talk with someone in confidence, ask questions, or learn about nearby services. TODO_REVIEW: verified helpline number, operating hours, and languages must be confirmed before launch.",
+    "status": "draft",
+    "TODO_REVIEW": true,
+    "safety_critical": true,
+    "source": "TODO_REVIEW: source pending",
+    "locales": ["en"],
+    "phone": "0900000000",
+    "hours": "TODO_REVIEW: hours pending",
+    "toll_free": false,
+    "region": "Sample Zone",
+    "synthetic": true
+  },
+  {
+    "id": "helpline-placeholder-02",
+    "type": "helpline",
+    "category": "unknown",
+    "title": "TODO_REVIEW: Support Line Placeholder 02 (SYNTHETIC)",
+    "body": "If you prefer to talk to a person about health, shelter, or legal options, a trained listener can help you explore choices at your own pace. TODO_REVIEW: verified helpline number and scope must be confirmed before launch.",
+    "status": "draft",
+    "TODO_REVIEW": true,
+    "safety_critical": true,
+    "source": "TODO_REVIEW: source pending",
+    "locales": ["en"],
+    "phone": "0900000000",
+    "hours": "TODO_REVIEW: hours pending",
+    "toll_free": false,
+    "region": "Sample Zone",
+    "synthetic": true
+  }
+]

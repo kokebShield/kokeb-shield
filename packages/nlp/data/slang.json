@@ -1,0 +1,59 @@
+[
+  {
+    "id": "slang-en-01",
+    "term": "stalkerware",
+    "canonical": "phone tracking",
+    "category": "tech_facilitated",
+    "tfgbv_subtype": "device_monitoring",
+    "language": "en",
+    "status": "draft",
+    "TODO_REVIEW": true
+  },
+  {
+    "id": "slang-en-02",
+    "term": "doxxed",
+    "canonical": "shared private info online",
+    "category": "tech_facilitated",
+    "tfgbv_subtype": "doxxing",
+    "language": "en",
+    "status": "draft",
+    "TODO_REVIEW": true
+  },
+  {
+    "id": "slang-en-03",
+    "term": "catfished",
+    "canonical": "fake online profile",
+    "category": "tech_facilitated",
+    "tfgbv_subtype": "impersonation",
+    "language": "en",
+    "status": "draft",
+    "TODO_REVIEW": true
+  },
+  {
+    "id": "slang-am-placeholder-01",
+    "term": "TODO_REVIEW: native-speaker slang term",
+    "canonical": "TODO_REVIEW",
+    "category": "unknown",
+    "language": "am",
+    "status": "draft",
+    "TODO_REVIEW": true
+  },
+  {
+    "id": "slang-om-placeholder-01",
+    "term": "TODO_REVIEW: native-speaker slang term",
+    "canonical": "TODO_REVIEW",
+    "category": "unknown",
+    "language": "om",
+    "status": "draft",
+    "TODO_REVIEW": true
+  },
+  {
+    "id": "slang-ti-placeholder-01",
+    "term": "TODO_REVIEW: native-speaker slang term",
+    "canonical": "TODO_REVIEW",
+    "category": "unknown",
+    "language": "ti",
+    "status": "draft",
+    "TODO_REVIEW": true
+  }
+]

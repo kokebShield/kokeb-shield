@@ -1,0 +1,1525 @@
+{
+  "meta": {
+    "name": "Rights of Women in Ethiopia — content pack",
+    "event": "BRUH-Enat Women's Tech Innovation Hackathon 2026",
+    "version": "0.1.0",
+    "date": "2026-12-04",
+    "languages": ["en", "am", "om", "ti"],
+    "language_names": { "en": "English", "am": "አማርኛ", "om": "Afaan Oromoo", "ti": "ትግርኛ" },
+    "review_status": {
+      "en": { "status": "compiled_from_cited_sources", "reviewer": null, "reviewed_on": null },
+      "am": {
+        "status": "draft_needs_native_and_legal_review",
+        "reviewer": null,
+        "reviewed_on": null
+      },
+      "om": {
+        "status": "draft_needs_native_and_legal_review",
+        "reviewer": null,
+        "reviewed_on": null
+      },
+      "ti": {
+        "status": "draft_needs_native_and_legal_review",
+        "reviewer": null,
+        "reviewed_on": null
+      }
+    },
+    "origin_values": {
+      "pdf": "text taken from the four attached PDFs (the Amharic/Oromo/Tigrinya PDFs were themselves unreviewed drafts)",
+      "new_draft": "added in this pack; English from the master PDF, other languages are first drafts that MUST be reviewed"
+    },
+    "rule": "Show a right, link it to its source, hand over to a person. Never give a legal verdict."
+  },
+
+  "ui": {
+    "app_title": {
+      "en": "Rights of Women in Ethiopia",
+      "am": "የሴቶች መብቶች በኢትዮጵያ",
+      "om": "Mirgoota Dubartootaa Itoophiyaa Keessatti",
+      "ti": "መሰላት ደቂ ኣንስትዮ ኣብ ኢትዮጵያ"
+    },
+    "disclaimer": {
+      "en": "Note: This is a draft. It has not yet been reviewed by a speaker of the language or a legal professional; have it reviewed before use. This is public legal information, not legal advice.",
+      "am": "ማስታወሻ፦ ይህ ረቂቅ ትርጉም ነው። በአማርኛ ተናጋሪ ባለሙያ እና በሕግ ባለሙያ (ለምሳሌ ከኢትዮጵያ ሴት የሕግ ባለሙያዎች ማኅበር) ገና አልተገመገመም፤ ከመጠቀምዎ በፊት ያስገምግሙ። ይህ የሕግ መረጃ ነው እንጂ የሕግ ምክር አይደለም።",
+      "om": "Beeksisa: Hiikni kun qophaa'aa (yaalii jalqabaati). Namni Afaan Oromoo beekuu fi ogeessi seeraa hin sakatta'in; osoo hin fayyadamin sakatta'isiisaa. Kun odeeffannoo seeraati malee gorsa seeraa miti.",
+      "ti": "ተጠንቀቑ፦ እዚ ቅድመ ትርጉም እዩ። ብትግርኛ ተዛራቢ ክኢላን ብሕጊ ክኢላን ገና ኣይተገምገመን፤ ቅድሚ ምጥቃምኩም ኣገምግምዎ። እዚ ሕጋዊ ሓበሬታ እዩ እምበር ሕጋዊ ምኽሪ ኣይኮነን።"
+    },
+    "help_line": {
+      "en": "For help: national violence hotline 7711 (toll-free); Police 991.",
+      "am": "እርዳታ ለማግኘት፦ ብሔራዊ የጥቃት ስልክ መስመር 7711 (ነፃ)፤ ፖሊስ 991።",
+      "om": "Gargaarsaaf: Lakkoofsa bilbilaa biyyaalessaa miidhaaf (bilisa) 7711; Poolisii 991.",
+      "ti": "ንሓገዝ፦ ሃገራዊ ስልኪ መስመር ጥቃት 7711 (ነጻ)፤ ፖሊስ 991።"
+    },
+    "labels": {
+      "right": { "en": "Right", "am": "መብት", "om": "Mirga", "ti": "መሰል" },
+      "what_it_means": {
+        "en": "What it means",
+        "am": "ምን ማለት ነው",
+        "om": "Maal jechuudha",
+        "ti": "እንታይ ማለት እዩ"
+      },
+      "source": { "en": "Source", "am": "ምንጭ", "om": "Madda", "ti": "ምንጪ" },
+      "article_abbr": { "en": "Art.", "am": "አንቀጽ", "om": "Keewwata", "ti": "ዓንቀጽ" },
+      "limits": {
+        "en": "Limits and gaps",
+        "am": "ገደቦችና ክፍተቶች",
+        "om": "Daangaa fi hanqinaalee",
+        "ti": "ገደባትን ጉድለታትን"
+      },
+      "next_step": {
+        "en": "What you can do next",
+        "am": "ቀጥሎ ምን ማድረግ ይችላሉ",
+        "om": "Itti aanee maal gochuu dandeessu",
+        "ti": "ደሓር እንታይ ክትገብሩ ትኽእሉ"
+      },
+      "myth": { "en": "Myth", "am": "የተሳሳተ እምነት", "om": "Soba", "ti": "ጌጋ እምነት" },
+      "fact": { "en": "Fact", "am": "እውነታ", "om": "Dhugaa", "ti": "ሓቂ" },
+      "last_verified": {
+        "en": "Last verified",
+        "am": "መጨረሻ የተረጋገጠበት",
+        "om": "Yeroo dhumaa mirkanaa'e",
+        "ti": "ናይ መወዳእታ ዝተረጋገጸሉ"
+      },
+      "quick_exit": {
+        "en": "Quick exit",
+        "am": "ፈጥነው ውጡ",
+        "om": "Battalumatti ba'i",
+        "ti": "ቅልጡፍ ወጽእ"
+      },
+      "free": { "en": "toll-free", "am": "ነፃ", "om": "bilisa", "ti": "ነጻ" }
+    }
+  },
+
+  "laws": {
+    "constitution": {
+      "en": "Constitution of the FDRE (1995)",
+      "am": "የኢትዮጵያ ፌዴራላዊ ዴሞክራሲያዊ ሪፐብሊክ ሕገ መንግሥት (1995)",
+      "om": "Heera Mootummaa FDRI (1995)",
+      "ti": "ሕገ መንግስቲ ኢትዮጵያ (1995)"
+    },
+    "family_code": {
+      "en": "Revised Family Code, Proc. 213/2000",
+      "am": "የተሻሻለው የቤተሰብ ሕግ (አዋጅ 213/2000)",
+      "om": "Seera Maatii Foyyaa'e (Labsii 213/2000)",
+      "ti": "ዝተመሓየሸ ሕጊ ስድራቤት (ኣዋጅ 213/2000)"
+    },
+    "criminal_code": {
+      "en": "Criminal Code (2004)",
+      "am": "የወንጀል ሕግ (2004)",
+      "om": "Seera Yakkaa (2004)",
+      "ti": "ገበናዊ ሕጊ (2004)"
+    },
+    "labour": {
+      "en": "Labour Proclamation 1156/2019 (= 1156/2011 in the Ethiopian calendar)",
+      "am": "የሠራተኛ አዋጅ ቁጥር 1156/2011",
+      "om": "Labsii Hojii 1156/2011",
+      "ti": "ኣዋጅ ስራሕ ቁጽሪ 1156/2011"
+    },
+    "rural_land": {
+      "en": "Rural Land Administration and Use Proclamations (456/1997; 1324/2024)",
+      "am": "የገጠር መሬት አዋጆች (456/1997፤ 1324/2024)",
+      "om": "Labsiiwwan Lafa Baadiyyaa (456/1997; 1324/2024)",
+      "ti": "ኣዋጃት መሬት ገጠር (456/1997፤ 1324/2024)"
+    },
+    "rural_land_110": {
+      "en": "Rural land Proclamation 110/2007 (as cited by IGAD)",
+      "am": "የገጠር መሬት አዋጅ 110/2007 (IGAD እንደጠቀሰው)",
+      "om": "Labsii Lafa Baadiyyaa 110/2007 (IGAD akka eeretti)",
+      "ti": "ኣዋጅ መሬት ገጠር 110/2007 (IGAD ከም ዝጠቐሶ)"
+    },
+    "hate_speech": {
+      "en": "Hate Speech and Disinformation Proclamation 1185/2020 (= 1185/2012 EC)",
+      "am": "የጥላቻ ንግግርና የሐሰት መረጃ አዋጅ ቁጥር 1185/2012",
+      "om": "Labsii 1185/2012",
+      "ti": "ኣዋጅ 1185/2012"
+    },
+    "data_protection": {
+      "en": "Personal Data Protection Proclamation 1321/2024",
+      "am": "የግል መረጃ ጥበቃ አዋጅ 1321/2024",
+      "om": "Labsii Eegumsa Ragaa Dhuunfaa 1321/2024",
+      "ti": "ኣዋጅ ሓለዋ ውልቃዊ ዳታ 1321/2024"
+    },
+    "computer_crime": {
+      "en": "Computer Crime Proclamation 958/2016",
+      "am": "የኮምፒውተር ወንጀል አዋጅ ቁጥር 958/2016",
+      "om": "Labsii Yakkoota Kompiitaraa 958/2016",
+      "ti": "ኣዋጅ ገበናት ኮምፒተር 958/2016"
+    },
+    "un_women": {
+      "en": "UN Women Ethiopia Country Gender Equality Profile (2024)",
+      "am": "የተባበሩት መንግሥታት ሴቶች ድርጅት",
+      "om": "UN Women",
+      "ti": "UN Women"
+    },
+    "acaps": {
+      "en": "ACAPS GBV secondary data review (2025)",
+      "am": "ACAPS",
+      "om": "ACAPS",
+      "ti": "ACAPS"
+    },
+    "equality_now": {
+      "en": "Equality Now (2024), Family laws and protection from violence: Ethiopia",
+      "am": "Equality Now",
+      "om": "Equality Now",
+      "ti": "Equality Now"
+    },
+    "wbl": {
+      "en": "World Bank, Women, Business and the Law: Ethiopia (2024)",
+      "am": "የዓለም ባንክ WBL",
+      "om": "Baankii Addunyaa WBL",
+      "ti": "ባንክ ዓለም WBL"
+    },
+    "ewla_unfpa": {
+      "en": "EWLA and UNFPA Ethiopia (hotline 7711)",
+      "am": "EWLA እና UNFPA ኢትዮጵያ",
+      "om": "EWLA fi UNFPA Itoophiyaa",
+      "ti": "EWLA ከምኡውን UNFPA ኢትዮጵያ"
+    },
+    "apc": {
+      "en": "APC legal analysis",
+      "am": "APC የሕግ ትንተና",
+      "om": "APC xiinxala seeraa",
+      "ti": "APC ሕጋዊ ትንተና"
+    },
+    "training_deck": {
+      "en": "Safe by Design training deck (2026), slide 19",
+      "am": "Safe by Design የሥልጠና ስላይድ 19",
+      "om": "Safe by Design leenjii, slaayidii 19",
+      "ti": "Safe by Design ስልጠና፣ ስላይድ 19"
+    },
+    "bmc_hawassa": {
+      "en": "Hawassa study (BMC Public Health 2025)",
+      "am": "የሃዋሳ ጥናት (BMC Public Health 2025)",
+      "om": "Qorannoo Hawaasaa (BMC Public Health 2025)",
+      "ti": "መጽናዕቲ ሃዋሳ (BMC Public Health 2025)"
+    }
+  },
+
+  "situations": [
+    {
+      "id": "S1",
+      "t": {
+        "en": "Someone hurts me",
+        "am": "አንድ ሰው እየጎዳኝ ነው",
+        "om": "Namni na miidhaa jira",
+        "ti": "ሓደ ሰብ ይጎድአኒ ኣሎ"
+      },
+      "rights": ["R01", "R41", "R44", "R05", "R06", "R02"],
+      "limits": ["G1", "G2", "G4", "G6"],
+      "steps": ["N1", "N2", "N3", "N4"],
+      "safety": true
+    },
+    {
+      "id": "S2",
+      "t": {
+        "en": "I want to leave my marriage",
+        "am": "ከጋብቻዬ መውጣት እፈልጋለሁ",
+        "om": "Gaa'ila koo keessaa ba'uu barbaada",
+        "ti": "ካብ መርዓይ ክወጽእ ደልየ"
+      },
+      "rights": ["R22", "R29", "R30", "R31", "R32", "R33", "R26", "R28"],
+      "limits": ["G5", "G6"],
+      "steps": ["N1", "N4", "N5"],
+      "safety": true
+    },
+    {
+      "id": "S3",
+      "t": {
+        "en": "My money, property and land",
+        "am": "ገንዘቤ፣ ንብረቴና መሬቴ",
+        "om": "Maallaqa, qabeenya fi lafa koo",
+        "ti": "ገንዘበይ፣ ንብረተይን መሬተይን"
+      },
+      "rights": ["R16", "R26", "R28", "R34", "R35", "R36", "R37", "R31"],
+      "limits": ["G5", "G6"],
+      "steps": ["N1", "N4", "N5"]
+    },
+    {
+      "id": "S4",
+      "t": {
+        "en": "I am pregnant and at work",
+        "am": "እርጉዝ ነኝ፤ እሠራለሁም",
+        "om": "Ulfaa dha; hojjedhas",
+        "ti": "ጥንሲ ኣለኒ፤ እሰርሕ እውን"
+      },
+      "rights": ["R38", "R39", "R40", "R37", "R18"],
+      "limits": ["G6"],
+      "steps": ["N1", "N4"]
+    },
+    {
+      "id": "S5",
+      "t": {
+        "en": "Someone abuses me online",
+        "am": "አንድ ሰው በመስመር ላይ እየበደለኝ ነው",
+        "om": "Namni toora interneetii irratti na miidhaa jira",
+        "ti": "ሓደ ሰብ ኣብ መስመር የጉድአኒ ኣሎ"
+      },
+      "rights": ["R47", "R04", "R48", "R49"],
+      "limits": ["G6"],
+      "steps": ["N1", "N2", "N4"],
+      "safety": true
+    },
+    {
+      "id": "S6",
+      "t": {
+        "en": "Forced or early marriage, cutting, trafficking",
+        "am": "ያለ ዕድሜ ወይም በግዳጅ ጋብቻ፣ ግርዛት፣ ማዘዋወር",
+        "om": "Gaa'ila dirqamaa ykn umurii dura, qeensa, daldala namootaa",
+        "ti": "ቅድሚ ዕድመ ወይ ግዱድ መርዓ፣ ግርዛት፣ ንግዲ ሰባት"
+      },
+      "rights": ["R23", "R24", "R25", "R42", "R43", "R46", "R45", "R07"],
+      "limits": ["G3", "G5"],
+      "steps": ["N1", "N2", "N3", "N4"],
+      "safety": true
+    },
+    {
+      "id": "S7",
+      "t": {
+        "en": "I am arrested or accused",
+        "am": "ተይዣለሁ ወይም ተከሰስኩ",
+        "om": "Qabameera ykn himatameera",
+        "ti": "ተታሒዘ ወይ ተኸሲሰ"
+      },
+      "rights": ["R08", "R09", "R06", "R02"],
+      "limits": [],
+      "steps": ["N4", "N5"]
+    },
+    {
+      "id": "S8",
+      "t": {
+        "en": "My basic rights as a person",
+        "am": "መሠረታዊ መብቶቼ",
+        "om": "Mirgoota bu'uuraa koo",
+        "ti": "መሰረታውያን መሰላተይ"
+      },
+      "rights": [
+        "R01",
+        "R02",
+        "R03",
+        "R04",
+        "R10",
+        "R11",
+        "R12",
+        "R13",
+        "R14",
+        "R15",
+        "R16",
+        "R17",
+        "R18",
+        "R19",
+        "R20",
+        "R21"
+      ],
+      "limits": ["G6"],
+      "steps": ["N4"]
+    }
+  ],
+
+  "next_steps": {
+    "N1": {
+      "kind": "call",
+      "number": "7711",
+      "t": {
+        "en": "Call the national violence hotline 7711 (toll-free). EWLA gives free legal aid through it.",
+        "am": "ብሔራዊውን የጥቃት ስልክ መስመር 7711 (ነፃ) ይደውሉ። EWLA በዚህ መስመር ነፃ የሕግ እርዳታ ይሰጣል።",
+        "om": "Lakkoofsa bilbilaa biyyaalessaa miidhaaf 7711 (bilisa) bilbilaa. EWLA karaa kanaan gargaarsa seeraa bilisaa kenna.",
+        "ti": "ሃገራዊ ስልኪ መስመር ጥቃት 7711 (ነጻ) ደውሉ። EWLA ብዚ መስመር ነጻ ሕጋዊ ሓገዝ ይህብ።"
+      },
+      "src": ["ewla_unfpa"]
+    },
+    "N2": {
+      "kind": "call",
+      "number": "991",
+      "t": {
+        "en": "In danger now? Call the Police on 991.",
+        "am": "አሁን አደጋ ላይ ነዎት? ፖሊስን በ991 ያነጋግሩ።",
+        "om": "Amma balaa keessa jirtaa? Poolisii 991 bilbilaa.",
+        "ti": "ሕጂ ኣብ ሓደጋ ዲኹም ዘለኹም? ንፖሊስ ብ991 ደውሉ።"
+      },
+      "src": ["ewla_unfpa"]
+    },
+    "N3": {
+      "kind": "place",
+      "lookup": "one_stop_centres",
+      "t": {
+        "en": "Go to a verified one-stop centre (see the list with its 'last verified' date).",
+        "am": "ወደ ተረጋገጠ አንድ-ማቆሚያ ማዕከል ይሂዱ (ከ'መጨረሻ የተረጋገጠበት' ቀን ጋር ያለውን ዝርዝር ይመልከቱ)።",
+        "om": "Wiirtuu tajaajila tokkoo mirkanaa'e deemaa (tarreeffama guyyaa 'yeroo dhumaa mirkanaa'e' waliin ilaalaa).",
+        "ti": "ናብ ዝተረጋገጸ ሓደ-መዕለቢ ማእከል ኪዱ (ምስ 'ናይ መወዳእታ ዝተረጋገጸሉ' ዕለት ዘሎ ዝርዝር ርእዩ)።"
+      }
+    },
+    "N4": {
+      "kind": "advice",
+      "t": {
+        "en": "Talk to a legal professional (for example EWLA) before acting. This guide is information, not legal advice.",
+        "am": "ከመወሰንዎ በፊት የሕግ ባለሙያ (ለምሳሌ EWLA) ያማክሩ። ይህ መመሪያ መረጃ ነው እንጂ የሕግ ምክር አይደለም።",
+        "om": "Osoo hin murteessin ogeessa seeraa (fkn EWLA) mari'adhaa. Qajeelfamni kun odeeffannoo malee gorsa seeraa miti.",
+        "ti": "ቅድሚ ውሳኔ ምስ ክኢላ ሕጊ (ንኣብነት EWLA) ተሰናኣዩ። እዚ መምርሒ ሓበሬታ እዩ እምበር ሕጋዊ ምኽሪ ኣይኮነን።"
+      }
+    },
+    "N5": {
+      "kind": "advice",
+      "t": {
+        "en": "Keep papers that show ownership or your marriage and income (registration, certificates, pay slips) in a safe place with a person you trust.",
+        "am": "ባለቤትነትን ጋብቻን እና ገቢን የሚያሳዩ ወረቀቶች (ምዝገባ፣ የምስክር ወረቀት፣ የደመወዝ ደረሰኝ) ከሚያምኑት ሰው ጋር ደህንነቱ በተጠበቀ ቦታ ያስቀምጡ።",
+        "om": "Waraqaawwan abbummaa, gaa'ila fi galii agarsiisan (galmee, ragaa, waraqaa mindaa) bakka nageenya qabu nama amantan biratti kaa'aa.",
+        "ti": "ዋንነትን መርዓን እቶትን ዘርእዩ ወረቐት (ምዝገባ፣ ምስክር ወረቐት፣ ናይ ደሞዝ ደረሰኝ) ምስ እትኣምንዎ ሰብ ኣብ ውሑስ ቦታ ሕለዉ።"
+      }
+    }
+  },
+
+  "one_stop_centres": [],
+  "one_stop_centres_note": "EMPTY ON PURPOSE. Add only verified centres: {name, city, subcity_or_woreda, address, phone, hours, last_verified (YYYY-MM-DD), verified_by}. Never ship unverified contacts.",
+
+  "rights": [
+    {
+      "id": "R01",
+      "origin": "pdf",
+      "sit": ["S1", "S8"],
+      "t": {
+        "en": "Life and safety of the body",
+        "am": "ሕይወት እና የአካል ደህንነት",
+        "om": "Jireenya fi nageenya qaamaa",
+        "ti": "ህይወትን ድሕንነት ኣካልን"
+      },
+      "d": {
+        "en": "Everyone has the right to life, security of person and liberty, and to protection against bodily harm.",
+        "am": "ማንኛውም ሰው የመኖር፣ የአካል ደህንነቱ የመጠበቅ እና የነፃነት መብት አለው። ማንኛውም ሰው ከአካል ጉዳት የመጠበቅ መብት አለው።",
+        "om": "Namni hundi mirga jiraachuu, nageenya qaamaa fi bilisummaa qaba. Namni hundi miidhaa qaamaa irraa eegamuuf mirga qaba.",
+        "ti": "ኩሉ ሰብ ናይ ምንባር፣ ናይ ድሕንነት ኣካሉን ናይ ናጽነትን መሰል ኣለዎ። ኩሉ ሰብ ካብ ጉድኣት ኣካል ናይ ምሕላው መሰል ኣለዎ።"
+      },
+      "src": [["constitution", "14-16"]]
+    },
+    {
+      "id": "R02",
+      "origin": "pdf",
+      "sit": ["S1", "S7", "S8"],
+      "t": { "en": "Equality", "am": "እኩልነት", "om": "Wal-qixxummaa", "ti": "ማዕረነት" },
+      "d": {
+        "en": "Women have equal rights with men in all the rights and protections in the Constitution. Everyone is equal before the law without discrimination, including on grounds of sex.",
+        "am": "ሴቶች ከሕገ መንግሥቱ በተሰጡ መብቶችና ጥበቃዎች ሁሉ ከወንዶች እኩል የመጠቀም መብት አላቸው። ሁሉም ሰው ያለ ምንም መድልዎ በሕግ ፊት እኩል ነው።",
+        "om": "Dubartoonni mirgoota fi eegumsa Heera Mootummaa keessatti kennaman hunda irratti dhiirota waliin wal-qixa fayyadamuuf mirga qabu. Namni hundi garaagarummaa tokko malee seera duratti wal-qixa dha.",
+        "ti": "ደቂ ኣንስትዮ ኣብ ሕገ መንግስቲ ዝተዋህቡ መሰላትን ሓለዋታትን ኩሉ ምስ ደቂ ተባዕትዮ ማዕረ ናይ ምጥቃም መሰል ኣለወን። ኩሉ ሰብ ብዘይ ዝኾነ ኣድልዎ ኣብ ቅድሚ ሕጊ ማዕረ እዩ።"
+      },
+      "src": [["constitution", "25; 35(1)"]]
+    },
+    {
+      "id": "R03",
+      "origin": "pdf",
+      "sit": ["S8"],
+      "t": {
+        "en": "Dignity and good name",
+        "am": "ክብር እና መልካም ስም",
+        "om": "Ulfina fi maqaa gaarii",
+        "ti": "ክብርን ጽቡቕ ስምን"
+      },
+      "d": {
+        "en": "Everyone has the right to respect for their human dignity, reputation and honour.",
+        "am": "እያንዳንዱ ሰው የሰውነት ክብሩ፣ መልካም ስሙ እና ዝናው የመከበር መብት አለው።",
+        "om": "Namni hundi ulfina namummaa isaa, maqaa gaarii fi kabaja isaa eegsifachuuf mirga qaba.",
+        "ti": "ነፍሲ ወከፍ ሰብ ክብሪ ሰብነቱን ጽቡቕ ስሙን ዝናሑን ናይ ምኽባር መሰል ኣለዎ።"
+      },
+      "src": [["constitution", "24"]]
+    },
+    {
+      "id": "R04",
+      "origin": "pdf",
+      "sit": ["S5", "S8"],
+      "t": {
+        "en": "Privacy (including phone and online)",
+        "am": "ግላዊነት",
+        "om": "Dhuunfaa (privacy)",
+        "ti": "ብሕታውነት"
+      },
+      "d": {
+        "en": "Everyone has the right to privacy of their person, home, property, private life and letters, including communication by telephone, telecommunications and electronic devices. Restrictions are allowed only under specific laws.",
+        "am": "ማንኛውም ሰው የግል ሕይወቱ፣ ደብዳቤዎቹ እና በስልክ፣ በቴሌኮሚዩኒኬሽን እና በኤሌክትሮኒክ መሣሪያዎች የሚያደርገው ግንኙነት የመከበር መብት አለው።",
+        "om": "Namni hundi jireenya dhuunfaa isaa, xalayaa isaa, fi quunnamtii bilbilaan, tele-quunnamtiin fi meeshaalee elektirooniksiitiin godhu eegsifachuuf mirga qaba.",
+        "ti": "ዝኾነ ሰብ ብሕታዊ ህይወቱን ደብዳቤታቱን ብስልኪ፣ ብተሌኮሙኒኬሽንን ብኤለክትሮኒካዊ መሳርሒታትን ዝገብሮ ርክብን ናይ ምኽባር መሰል ኣለዎ።"
+      },
+      "src": [["constitution", "26"]]
+    },
+    {
+      "id": "R05",
+      "origin": "pdf",
+      "sit": ["S1"],
+      "t": {
+        "en": "Freedom from harmful customs",
+        "am": "ጎጂ ልማዶችን የማስወገድ መብት",
+        "om": "Aadaa miidhaa dhabamsiisuu",
+        "ti": "ጎድኣዊ ልምድታት ምውጋድ"
+      },
+      "d": {
+        "en": "The State must enforce women's right to eliminate the influence of harmful customs. Laws, customs and practices that oppress women or cause them bodily or mental harm are prohibited.",
+        "am": "መንግሥት ሴቶች ጎጂ ልማዳዊ ድርጊቶችን ተጽዕኖ የማስወገድ መብታቸውን ማስከበር አለበት። በሴቶች ላይ የአካል ወይም የአእምሮ ጉዳት የሚያደርሱ ሕጎች፣ ልማዶችና ድርጊቶች የተከለከሉ ናቸው።",
+        "om": "Mootummaan mirga dubartoonni dhiibbaa aadaa miidhaa irraa of baraaruuf qaban eegsisuu qaba. Seerotni, aadaaleen fi gochaaleen dubartoota irratti miidhaa qaamaa ykn sammuu geessisan dhoorkamaniiru.",
+        "ti": "መንግስቲ ደቂ ኣንስትዮ ካብ ጎድኣዊ ባህላዊ ተግባራት ናይ ምዕቃብ መሰለን የማልእ። ኣብ ደቂ ኣንስትዮ ጉድኣት ኣካል ወይ ኣእምሮ ዘምጽኡ ሕግታት፣ ልምድታትን ተግባራትን ክልኩላት እዮም።"
+      },
+      "src": [["constitution", "35(4)"]]
+    },
+    {
+      "id": "R06",
+      "origin": "pdf",
+      "sit": ["S1", "S7"],
+      "t": {
+        "en": "Right to access justice",
+        "am": "ፍትሕ የማግኘት መብት",
+        "om": "Mirga haqa argachuu",
+        "ti": "ፍትሒ ናይ ምርካብ መሰል"
+      },
+      "d": {
+        "en": "Everyone has the right to bring a matter to a court and to get a decision. Groups and associations may also bring cases on behalf of their members.",
+        "am": "ማንኛውም ሰው ጉዳዩን ለፍርድ ቤት የማቅረብ እና ውሳኔ የማግኘት መብት አለው። ቡድኖችና ማኅበራትም በአባሎቻቸው ስም ጉዳይ ማቅረብ ይችላሉ።",
+        "om": "Namni hundi dhimma isaa mana murtiitti dhiheessuu fi murtii argachuuf mirga qaba. Garee fi waldaaleenis miseensota isaanii bakka bu'uun dhimma dhiheessuu ni danda'u.",
+        "ti": "ዝኾነ ሰብ ጕዳዩ ናብ ቤት ፍርዲ ናይ ምቕራብን ውሳኔ ናይ ምርካብን መሰል ኣለዎ። ጉጅለታትን ማሕበራትን እውን ብስም ኣባላቶም ጕዳይ ክቕርቡ ይኽእሉ።"
+      },
+      "src": [["constitution", "37"]]
+    },
+    {
+      "id": "R07",
+      "origin": "new_draft",
+      "sit": ["S6"],
+      "t": {
+        "en": "Freedom from slavery, trafficking and forced labour",
+        "am": "ከባርነት፣ ከሰዎች ንግድ እና ከግዳጅ ሥራ ነፃ መሆን",
+        "om": "Gabrummaa, daldala namootaa fi hojii humnaan hojjechiisuu irraa bilisa ta'uu",
+        "ti": "ካብ ባርነት፣ ንግዲ ሰባትን ግዱድ ስራሕን ናጻ ምዃን"
+      },
+      "d": {
+        "en": "No one may be held in slavery or servitude. Trafficking in human beings for any purpose is prohibited. Forced labour is prohibited.",
+        "am": "ማንም ሰው በባርነት ወይም በሎሌነት ሊያዝ አይችልም። ለማንኛውም ዓላማ ሰዎችን ማዘዋወር የተከለከለ ነው። የግዳጅ ሥራ የተከለከለ ነው።",
+        "om": "Namni tokko iyyuu garbummaa ykn gabrummaa keessa kaa'amuu hin danda'u. Daldalli namootaa kaayyoo kamiifiyyuu dhoorkamaadha. Hojiin humnaan hojjechiisuu dhoorkamaadha.",
+        "ti": "ዝኾነ ሰብ ብባርነት ወይ ብግዞት ኣገልጋሊነት ክሕዝ ኣይክእልን። ንዝኾነ ዕላማ ንግዲ ሰባት ክልኩል እዩ። ግዱድ ስራሕ ክልኩል እዩ።"
+      },
+      "src": [["constitution", "18"]]
+    },
+    {
+      "id": "R08",
+      "origin": "new_draft",
+      "sit": ["S7"],
+      "t": {
+        "en": "Rights if you are arrested",
+        "am": "ሲታሰሩ ያሉ መብቶች",
+        "om": "Mirgoota yeroo qabamanii",
+        "ti": "ምስ ዝተታሕዙ ዘለዉ መሰላት"
+      },
+      "d": {
+        "en": "A person who is arrested has the right to be told the reasons in a language they understand, to remain silent, to be brought before a court within 48 hours, and to apply for bail.",
+        "am": "ማንኛውም የተያዘ ሰው ምክንያቱን በሚገባው ቋንቋ የማወቅ፣ ዝም የማለት፣ በ48 ሰዓት ውስጥ ፍርድ ቤት የመቅረብ እና የዋስትና መብት አለው።",
+        "om": "Namni qabame sababa qabameef afaan hubatutti beekuuf, callisuuf, sa'aatii 48 keessatti mana murtiitti dhiyaachuuf fi wabii gaafachuuf mirga qaba.",
+        "ti": "ዝተታሕዘ ሰብ ምኽንያት ምትሓዙ ብዝርድኦ ቋንቋ ናይ ምፍላጥ፣ ህዳእ ናይ ምባል፣ ኣብ ውሽጢ 48 ሰዓት ናብ ቤት ፍርዲ ናይ ምቕራብን ዋስ ናይ ምሕታትን መሰል ኣለዎ።"
+      },
+      "src": [["constitution", "19"]]
+    },
+    {
+      "id": "R09",
+      "origin": "new_draft",
+      "sit": ["S7"],
+      "t": {
+        "en": "Rights if you are accused",
+        "am": "ሲከሰሱ ያሉ መብቶች",
+        "om": "Mirgoota yeroo himatamanii",
+        "ti": "ምስ ዝተኸሰሱ ዘለዉ መሰላት"
+      },
+      "d": {
+        "en": "A person accused of a crime has the right to a public trial, to be presumed innocent, to legal counsel (at state expense if they cannot pay and injustice would result) and to an interpreter.",
+        "am": "ክስ የቀረበበት ሰው በግልጽ ችሎት የመዳኘት፣ ጥፋተኛ እስካልተባለ ንጹሕ የመባል፣ የሕግ ጠበቃ (መክፈል ባይችልና ፍትሕ ሊጓደል ቢችል በመንግሥት ወጪ) እና አስተርጓሚ የማግኘት መብት አለው።",
+        "om": "Namni yakkaan himatame ifatti mana murtii duratti dhiyaachuu, hanga yakkamaa jedhamutti qulqulluu ta'ee fudhatamuu, ogeessa seeraa (yoo kaffaluu hin dandeenye fi haqni dhabamuu yoo danda'e baasii mootummaatiin) fi hiikkaa argachuuf mirga qaba.",
+        "ti": "ብገበን ዝተኸሰሰ ሰብ ኣብ ክፉት ችሎት ናይ ምድያን፣ ገበነኛ ክሳብ ዝተባህለ ዘይገበነኛ ኮይኑ ናይ ምቑጻር፣ ጠበቓ (ክኸፍል እንተዘይኪኢሉን ፍትሒ ክጎድል እንተኾይኑ ብወጻኢ መንግስቲ) ከምኡውን ተርጓሚ ናይ ምርካብ መሰል ኣለዎ።"
+      },
+      "src": [["constitution", "20"]]
+    },
+    {
+      "id": "R10",
+      "origin": "new_draft",
+      "sit": ["S8"],
+      "t": {
+        "en": "Freedom of thought, conscience and religion",
+        "am": "የሐሳብ፣ የኅሊና እና የሃይማኖት ነፃነት",
+        "om": "Bilisummaa yaadaa, qalbii fi amantii",
+        "ti": "ናጽነት ሓሳብ፣ ሕልናን ሃይማኖትን"
+      },
+      "d": {
+        "en": "Everyone is free to hold or adopt a belief of their choice. No one can be coerced.",
+        "am": "ማንኛውም ሰው የመረጠውን እምነት የመያዝ ወይም የመቀበል ነፃነት አለው፤ ማንም ሊያስገድደው አይችልም።",
+        "om": "Namni hundi amantii ykn yaada filateetti qabachuu ykn fudhachuuf bilisa; namni tokko iyyuu isa dirqisiisuu hin danda'u.",
+        "ti": "ኩሉ ሰብ ዝመረጾ እምነት ናይ ምሓዝ ወይ ናይ ምቕባል ናጽነት ኣለዎ፤ ዝኾነ ሰብ ክግድዶ ኣይክእልን።"
+      },
+      "src": [["constitution", "27"]]
+    },
+    {
+      "id": "R11",
+      "origin": "new_draft",
+      "sit": ["S8"],
+      "t": {
+        "en": "Freedom of expression",
+        "am": "የመናገርና የመግለጽ ነፃነት",
+        "om": "Bilisummaa ibsa yaadaa",
+        "ti": "ናጽነት ምግላጽ ሓሳብ"
+      },
+      "d": {
+        "en": "Everyone has the freedom to seek, receive and share information and ideas through any media.",
+        "am": "ማንኛውም ሰው በማንኛውም መንገድ መረጃና ሐሳብ የመፈለግ፣ የመቀበልና የማስተላለፍ ነፃነት አለው።",
+        "om": "Namni hundi karaa kamiinuu odeeffannoo fi yaada barbaaduu, fudhachuu fi dabarsuuf bilisa.",
+        "ti": "ኩሉ ሰብ ብዝኾነ መገዲ ሓበሬታን ሓሳብን ናይ ምድላይ፣ ምቕባልን ምዝርጋሕን ናጽነት ኣለዎ።"
+      },
+      "src": [["constitution", "29"]]
+    },
+    {
+      "id": "R12",
+      "origin": "new_draft",
+      "sit": ["S8"],
+      "t": {
+        "en": "Freedom of assembly and association",
+        "am": "የመሰብሰብና የመደራጀት ነፃነት",
+        "om": "Bilisummaa walitti qabamuu fi gurmaa'uu",
+        "ti": "ናጽነት ምእካብን ምውዳብን"
+      },
+      "d": {
+        "en": "Everyone may assemble peacefully, demonstrate and petition, and may form associations.",
+        "am": "ማንኛውም ሰው በሰላማዊ መንገድ የመሰብሰብ፣ ሠልፍ የማድረግ፣ አቤቱታ የማቅረብ እንዲሁም የመደራጀት ነፃነት አለው።",
+        "om": "Namni hundi nagaan walitti qabamuu, agarsiisa gochuu, iyyata dhiheessuu fi gurmaa'uuf bilisa.",
+        "ti": "ኩሉ ሰብ ብሰላማዊ መገዲ ናይ ምእካብ፣ ሰልፊ ናይ ምግባር፣ ጥርዓን ናይ ምቕራብን ናይ ምውዳብን ናጽነት ኣለዎ።"
+      },
+      "src": [["constitution", "30-31"]]
+    },
+    {
+      "id": "R13",
+      "origin": "new_draft",
+      "sit": ["S8"],
+      "t": {
+        "en": "Freedom of movement and residence",
+        "am": "የመኖሪያና የመዘዋወር ነፃነት",
+        "om": "Bilisummaa socho'uu fi jireenyaa",
+        "ti": "ናጽነት ምንቅስቓስን መንበሪን"
+      },
+      "d": {
+        "en": "Everyone may choose where to live and move freely in Ethiopia.",
+        "am": "ማንኛውም ሰው የሚኖርበትን ቦታ የመምረጥና በኢትዮጵያ ውስጥ በነፃነት የመንቀሳቀስ መብት አለው።",
+        "om": "Namni hundi bakka jiraatu filachuu fi Itoophiyaa keessatti bilisaan socho'uuf mirga qaba.",
+        "ti": "ኩሉ ሰብ ዝነብረሉ ቦታ ናይ ምምራጽን ኣብ ኢትዮጵያ ብናጽነት ናይ ምንቅስቓስን መሰል ኣለዎ።"
+      },
+      "src": [["constitution", "32"]]
+    },
+    {
+      "id": "R14",
+      "origin": "new_draft",
+      "sit": ["S8"],
+      "t": { "en": "Nationality", "am": "ዜግነት", "om": "Lammummaa", "ti": "ዜግነት" },
+      "d": {
+        "en": "Marriage to a foreign national does not remove your Ethiopian nationality.",
+        "am": "ከውጭ አገር ዜጋ ጋር ጋብቻ መፈጸም የኢትዮጵያ ዜግነትን አያስቀርም።",
+        "om": "Lammii biyya alaa fuudhuun ykn heerumuun lammummaa Itoophiyaa hin dhabsiisu.",
+        "ti": "ምስ ወጻኢ ሃገር ዜጋ ምምርዓው ዜግነት ኢትዮጵያ ኣይሰርዝን።"
+      },
+      "src": [["constitution", "33"]]
+    },
+    {
+      "id": "R15",
+      "origin": "new_draft",
+      "sit": ["S8"],
+      "t": {
+        "en": "Right to vote and be elected",
+        "am": "የመምረጥና የመመረጥ መብት",
+        "om": "Mirga filachuu fi filatamuu",
+        "ti": "መሰል ድምጺ ምሃብን ምምራጽን"
+      },
+      "d": {
+        "en": "From age 18, without discrimination based on sex.",
+        "am": "ከ18 ዓመት ጀምሮ፣ በፆታ ምክንያት ያለ መድልዎ፣ የመምረጥና የመመረጥ መብት አለ።",
+        "om": "Umurii waggaa 18 irraa eegalee, sababa saalaan garaagarummaa malee, filachuu fi filatamuuf mirga jira.",
+        "ti": "ካብ 18 ዓመት ጀሚሩ ብሰንኪ ጾታ ብዘይ ኣድልዎ ድምጺ ናይ ምሃብን ዝተመርጸ ናይ ምዃንን መሰል ኣሎ።"
+      },
+      "src": [["constitution", "38"]]
+    },
+    {
+      "id": "R16",
+      "origin": "new_draft",
+      "sit": ["S3", "S8"],
+      "t": {
+        "en": "Right to property",
+        "am": "የንብረት መብት",
+        "om": "Mirga qabeenyaa",
+        "ti": "መሰል ንብረት"
+      },
+      "d": {
+        "en": "Everyone has the right to own private property and the immovable property they build.",
+        "am": "ማንኛውም ሰው የግል ንብረት የማፍራትና የገነባውን የማይንቀሳቀስ ንብረት የመያዝ መብት አለው።",
+        "om": "Namni hundi qabeenya dhuunfaa horachuu fi qabeenya hin socho'ne ofii ijaaree qabachuuf mirga qaba.",
+        "ti": "ኩሉ ሰብ ናይ ውልቀ ንብረት ናይ ምትእኽታብን ዝሃነጾ ዘይንቀሳቐስ ንብረት ናይ ምውናንን መሰል ኣለዎ።"
+      },
+      "src": [["constitution", "40"]]
+    },
+    {
+      "id": "R17",
+      "origin": "new_draft",
+      "sit": ["S8"],
+      "t": {
+        "en": "Choice of work and social services",
+        "am": "የሥራ ምርጫና ማኅበራዊ አገልግሎት",
+        "om": "Filannoo hojii fi tajaajila hawaasummaa",
+        "ti": "ምርጫ ስራሕን ማሕበራዊ ኣገልግሎትን"
+      },
+      "d": {
+        "en": "Everyone may choose their occupation and has equal access to publicly funded social services.",
+        "am": "ማንኛውም ሰው የሥራ መስኩን የመምረጥ እና በመንግሥት ወጪ ከሚሰጡ ማኅበራዊ አገልግሎቶች እኩል የመጠቀም መብት አለው።",
+        "om": "Namni hundi hojii isaa filachuu fi tajaajila hawaasaa baasii mootummaatiin kennamu wal-qixa argachuuf mirga qaba.",
+        "ti": "ኩሉ ሰብ ዝመረጾ ስራሕ ናይ ምስራሕን ብወጻኢ መንግስቲ ካብ ዝወሃቡ ማሕበራዊ ኣገልግሎታት ማዕረ ናይ ምጥቃምን መሰል ኣለዎ።"
+      },
+      "src": [["constitution", "41"]]
+    },
+    {
+      "id": "R18",
+      "origin": "new_draft",
+      "sit": ["S4", "S8"],
+      "t": {
+        "en": "Labour rights",
+        "am": "የሠራተኛ መብቶች",
+        "om": "Mirgoota hojjetaa",
+        "ti": "መሰላት ሰራሕተኛ"
+      },
+      "d": {
+        "en": "The right to form unions, to strike, to limits on working hours, and to a safe workplace.",
+        "am": "የሠራተኛ ማኅበር የማቋቋም፣ የሥራ ማቆም፣ የሥራ ሰዓት ገደብ እና ደህንነቱ የተጠበቀ የሥራ ቦታ የማግኘት መብት።",
+        "om": "Gamtaa hojjetootaa ijaaruu, hojii dhaabuu, daangaa sa'aatii hojii fi bakka hojii nageenya qabu argachuuf mirga.",
+        "ti": "ማሕበር ሰራሕተኛ ናይ ምምስራት፣ ስራሕ ናይ ምቁራጽ፣ ገደብ ሰዓታት ስራሕን ድሕንነቱ ዝተሓለወ ቦታ ስራሕን ናይ ምርካብ መሰል።"
+      },
+      "src": [["constitution", "42"]]
+    },
+    {
+      "id": "R19",
+      "origin": "new_draft",
+      "sit": ["S8"],
+      "t": {
+        "en": "Clean and healthy environment",
+        "am": "ንጹሕና ጤናማ አካባቢ",
+        "om": "Naannoo qulqulluu fi fayyaa qabu",
+        "ti": "ንጹህን ጥዕናዊ ከባቢ"
+      },
+      "d": {
+        "en": "Everyone has the right to a clean and healthy environment.",
+        "am": "ማንኛውም ሰው ንጹሕና ጤናማ አካባቢ የማግኘት መብት አለው።",
+        "om": "Namni hundi naannoo qulqulluu fi fayyaa qabu argachuuf mirga qaba.",
+        "ti": "ኩሉ ሰብ ንጹህን ጥዕናዊ ከባቢ ናይ ምርካብ መሰል ኣለዎ።"
+      },
+      "src": [["constitution", "44"]]
+    },
+    {
+      "id": "R20",
+      "origin": "new_draft",
+      "sit": ["S8"],
+      "t": {
+        "en": "Affirmative measures for women",
+        "am": "ለሴቶች አዎንታዊ እርምጃ",
+        "om": "Tarkaanfii deeggarsaa dubartootaaf",
+        "ti": "ኣዎንታዊ ስጉምቲ ንደቂ ኣንስትዮ"
+      },
+      "d": {
+        "en": "Because of the historical legacy of inequality, women are entitled to affirmative measures so they can compete and take part equally in political, social and economic life.",
+        "am": "በታሪክ የነበረውን የእኩልነት ጉድለት ለማስተካከል ሴቶች በፖለቲካ፣ በማኅበራዊና በኢኮኖሚ ሕይወት እኩል ለመወዳደርና ለመሳተፍ የሚያስችል አዎንታዊ እርምጃ የማግኘት መብት አላቸው።",
+        "om": "Sababa seenaa wal-qixxummaa dhabuu irraa kan ka'e, dubartoonni siyaasa, hawaasummaa fi dinagdee keessatti wal-qixa dorgomuu fi hirmaachuuf tarkaanfii deeggarsaa argachuuf mirga qabu.",
+        "ti": "ብሰንኪ ታሪኽ ዝነበረ ዘይማዕርነት ደቂ ኣንስትዮ ኣብ ፖለቲካዊ፣ ማሕበራዊን ቁጠባዊን ህይወት ማዕረ ንምውዳብን ንምስታፍን ኣዎንታዊ ስጉምቲ ናይ ምርካብ መሰል ኣለወን።"
+      },
+      "src": [["constitution", "35(3)"]]
+    },
+    {
+      "id": "R21",
+      "origin": "new_draft",
+      "sit": ["S8"],
+      "t": {
+        "en": "Consultation in development policy",
+        "am": "በልማት ፖሊሲ የመመካከር መብት",
+        "om": "Imaammata misoomaa irratti mari'achuu",
+        "ti": "ምዝታይ ኣብ ፖሊሲ ዕብየት"
+      },
+      "d": {
+        "en": "Women have the right to full consultation when national policies and projects are designed, especially those that affect them.",
+        "am": "ሴቶች በተለይ እነርሱን በሚመለከቱ ብሔራዊ ፖሊሲዎችና ፕሮጀክቶች ዝግጅት ሙሉ ምክክር የማግኘት መብት አላቸው።",
+        "om": "Dubartoonni imaammata fi pirojektoota biyyaalessaa, keessumaa isaan ilaalan, qopheessuu irratti guutummaatti mari'achuuf mirga qabu.",
+        "ti": "ደቂ ኣንስትዮ ብፍላይ ንዕኣተን ዝምልከቱ ሃገራዊ ፖሊሲታትን ፕሮጀክታትን ኣብ ምድላው ምሉእ ምዝታይ ናይ ምርካብ መሰል ኣለወን።"
+      },
+      "src": [["constitution", "35(6)"]]
+    },
+    {
+      "id": "R22",
+      "origin": "pdf",
+      "sit": ["S2"],
+      "t": {
+        "en": "Equality in marriage",
+        "am": "በጋብቻ ውስጥ እኩልነት",
+        "om": "Gaa'ila keessatti wal-qixxummaa",
+        "ti": "ኣብ መርዓ ማዕረነት"
+      },
+      "d": {
+        "en": "Spouses have equal rights in managing the family and must cooperate. They have equal rights when entering marriage, during marriage and at divorce.",
+        "am": "ባለትዳሮች ቤተሰብን በማስተዳደር እኩል መብት አላቸው። ጋብቻ ሲገቡ፣ በጋብቻ ጊዜ እና ሲፋቱ እኩል መብት አላቸው።",
+        "om": "Hiriyyoonni gaa'ilaa maatii bulchuu irratti mirga wal-qixa qabu. Gaa'ila yeroo seenan, yeroo gaa'ila keessa jiranii fi yeroo hiikkatan mirga wal-qixa qabu.",
+        "ti": "ሰብ መርዓ ንስድራቤት ብምምሕዳር ማዕረ መሰል ኣለዎም። ናብ መርዓ ክኣትዉ እዋን፣ ኣብ መርዓ እዋንን ክፈትሑ እዋንን ማዕረ መሰል ኣለዎም።"
+      },
+      "src": [
+        ["constitution", "34-35"],
+        ["family_code", "50"]
+      ]
+    },
+    {
+      "id": "R23",
+      "origin": "pdf",
+      "sit": ["S6"],
+      "t": {
+        "en": "Marriage only by free and full consent",
+        "am": "ጋብቻ በነፃ ፈቃድ ብቻ",
+        "om": "Gaa'ila fedhii bilisaan qofa",
+        "ti": "መርዓ ብናጻ ፍቓድ ጥራይ"
+      },
+      "d": {
+        "en": "A marriage is valid only with the free and full consent of both parties. Consent obtained by force makes the marriage invalid. No one can be married without her own free and full consent.",
+        "am": "ጋብቻ የሚፈጸመው በሁለቱም ወገኖች ነፃና ሙሉ ፈቃድ ብቻ ነው። በኃይል የተገኘ ፈቃድ ጋብቻን ዋጋ ቢስ ያደርገዋል።",
+        "om": "Gaa'illi kan raawwatamu fedhii bilisaa fi guutuu gareewwan lamaan qofaani. Fedhiin humnaan argame gaa'ila fudhatama dhabsiisa.",
+        "ti": "መርዓ ዝፍጸም ብናጻን ምሉእን ፍቓድ ክልቲኦም ወገናት ጥራይ እዩ። ብሓይሊ ዝተረኽበ ፍቓድ መርዓ ዋጋ ኣልቦ የድርጎ።"
+      },
+      "src": [
+        ["constitution", "34(2)"],
+        ["family_code", "6; 14"]
+      ]
+    },
+    {
+      "id": "R24",
+      "origin": "pdf",
+      "sit": ["S6"],
+      "t": {
+        "en": "Minimum age for marriage",
+        "am": "ዝቅተኛው የጋብቻ ዕድሜ",
+        "om": "Umurii gaa'ilaa",
+        "ti": "ዝተሓተ ዕድመ መርዓ"
+      },
+      "d": {
+        "en": "Neither a man nor a woman under 18 may marry. The Minister of Justice may grant a dispensation of up to two years for serious cause.",
+        "am": "ወንድም ሴትም 18 ዓመት ሳይሞላቸው ማግባት አይችሉም። የፍትሕ ሚኒስትር በከባድ ምክንያት እስከ ሁለት ዓመት ድረስ ሊፈቅድ ይችላል።",
+        "om": "Dhiironnis dubartoonnis umurii waggaa 18 osoo hin guunne gaa'ila raawwachuu hin danda'an. Ministirri Haqaa sababa cimaadhaaf hanga waggaa lamaatti hayyamuu danda'a.",
+        "ti": "ተባዕታይ ወይ ኣንስተይቲ 18 ዓመት ከይመልኡ ክምርዓዉ ኣይክእሉን። ሚኒስተር ፍትሒ ብከቢድ ምኽንያት ክሳብ ክልተ ዓመት ክፈቅድ ይኽእል።"
+      },
+      "src": [["family_code", "7"]],
+      "limits": ["G3"]
+    },
+    {
+      "id": "R25",
+      "origin": "new_draft",
+      "sit": ["S6"],
+      "t": {
+        "en": "Asking a court to end an invalid marriage",
+        "am": "ልክ ያልሆነ ጋብቻን በፍርድ ቤት ማስፈረስ",
+        "om": "Gaa'ila seera hin guunne mana murtiitiin diiguu",
+        "ti": "ዘይሕጋዊ መርዓ ብቤት ፍርዲ ምፍራስ"
+      },
+      "d": {
+        "en": "A marriage under 18 can be dissolved at the request of any interested person or the public prosecutor. A person married under violence can apply within six months after the violence ends, and no later than two years after the marriage.",
+        "am": "ከ18 ዓመት በታች የተፈጸመ ጋብቻ በማንኛውም ባለጉዳይ ወይም በዐቃቤ ሕግ ጥያቄ ሊፈርስ ይችላል። በኃይል የተጋባ ሰው ኃይሉ ከቆመ በኋላ በስድስት ወር ውስጥ፣ ከጋብቻው በኋላ ግን ከሁለት ዓመት ባልበለጠ ጊዜ ውስጥ ማመልከት ይችላል።",
+        "om": "Gaa'illi umurii 18 gadi raawwatame gaaffii nama dhimmi ilaaluun ykn abbaa alangaatiin diigamuu danda'a. Namni humnaan gaa'ila seenne erga humni dhaabbatee booda ji'a jaha keessatti, garuu gaa'ila booda waggaa lamaa hin caalle keessatti iyyachuu danda'a.",
+        "ti": "ካብ 18 ዓመት ትሕቲ ዝተፈጸመ መርዓ ብዝኾነ ተሓላቒ ወይ ብዐቃቢ ሕጊ ሕቶ ክፈርስ ይኽእል። ብሓይሊ ዝተመርዓወ ሰብ ሓይሊ ድሕሪ ዝውገደ ኣብ ውሽጢ ሽዱሽተ ወርሒ፣ ድሕሪ መርዓ ግን ካብ ክልተ ዓመት ዘይበዝሐ እዋን ክሓትት ይኽእል።"
+      },
+      "src": [["family_code", "31; 35"]]
+    },
+    {
+      "id": "R26",
+      "origin": "pdf",
+      "sit": ["S2", "S3"],
+      "t": { "en": "Common property", "am": "የጋራ ንብረት", "om": "Qabeenya waloo", "ti": "ሓባራዊ ንብረት" },
+      "d": {
+        "en": "Income and property acquired during marriage are common property, even if registered in one spouse's name, unless that spouse proves sole ownership. Common property is managed jointly; both spouses must agree to sell, mortgage or give away common immovable property.",
+        "am": "በጋብቻ ጊዜ የተገኘ ገቢና ንብረት የጋራ ንብረት ነው፤ በአንዱ ስም ቢመዘገብም እንኳ። የጋራ ቋሚ ንብረትን ለመሸጥ ወይም ለማስያዝ የሁለቱም ስምምነት ያስፈልጋል።",
+        "om": "Galiin fi qabeenyi yeroo gaa'ilaa argame qabeenya waloo dha; maqaa nama tokkootiin galmaa'ee illee. Qabeenya waloo kan hin socho'in gurguruuf ykn qabsiisuuf waliigaltee lamaanii barbaachisa.",
+        "ti": "ኣብ እዋን መርዓ ዝተረኽበ እቶትን ንብረትን ሓባራዊ ንብረት እዩ፤ ብስም ሓደ እኳ እንተተመዝገበ። ሓባራዊ ዘይንቀሳቐስ ንብረት ንምሻጥ ወይ ንምስዕዓር ስምምዕ ክልቲኦም የድልዮ።"
+      },
+      "src": [["family_code", "62-63; 66-68"]]
+    },
+    {
+      "id": "R28",
+      "origin": "new_draft",
+      "sit": ["S2", "S3"],
+      "t": {
+        "en": "Your own earnings and personal property",
+        "am": "የግል ንብረትና ገቢ",
+        "om": "Qabeenya dhuunfaa fi galii ofii",
+        "ti": "ውልቃዊ ንብረትን እቶትን"
+      },
+      "d": {
+        "en": "Each spouse keeps and manages property they owned before marriage or received by inheritance or gift, and receives their own earnings.",
+        "am": "ባለትዳሮች ከጋብቻ በፊት የነበራቸውን ወይም በውርስ ወይም በስጦታ ያገኙትን ንብረት ይይዛሉ ያስተዳድራሉ፤ የራሳቸውን ገቢም ይቀበላሉ።",
+        "om": "Hiriyyoonni gaa'ilaa qabeenya gaa'ila dura qaban ykn dhaalmaan ykn kennaan argatan ofuma qabatu, bulchu; galii isaanii mataa isaanii illee fudhatu.",
+        "ti": "ሰብ መርዓ ቅድሚ መርዓ ዝነበሮም ወይ ብርስቲ ወይ ብህያብ ዝረኸቡ ንብረት ይሕዙ ይመሓደሩ፤ ናይ ገዛእ ርእሶም እቶት እውን ይወስዱ።"
+      },
+      "src": [["family_code", "57; 59; 64"]]
+    },
+    {
+      "id": "R29",
+      "origin": "pdf",
+      "sit": ["S2"],
+      "t": {
+        "en": "Asking for a divorce",
+        "am": "ፍቺ መጠየቅ",
+        "om": "Hiikkaa gaafachuu",
+        "ti": "ፍትሒ ምሕታት"
+      },
+      "d": {
+        "en": "Either spouse, or both, may ask a court for a divorce. No reason is required for divorce by mutual consent.",
+        "am": "ማንኛውም ባለትዳር ወይም ሁለቱም ለፍርድ ቤት ፍቺ ሊጠይቁ ይችላሉ።",
+        "om": "Hiriyyaan gaa'ilaa kamiyyuu ykn lamaan isaanii mana murtiitti hiikkaa gaafachuu danda'u.",
+        "ti": "ዝኾነ መርዓ ዝገበረ ወይ ክልቲኦም ንቤት ፍርዲ ፍትሒ ክሓቱ ይኽእሉ።"
+      },
+      "src": [["family_code", "76-77; 81"]]
+    },
+    {
+      "id": "R30",
+      "origin": "pdf",
+      "sit": ["S2"],
+      "t": {
+        "en": "Court orders from the day you file",
+        "am": "ከማመልከቻ ቀን ጀምሮ የሚሰጡ ትእዛዞች",
+        "om": "Ajajoota guyyaa gaaffii dhiheessan irraa eegalee",
+        "ti": "ካብ ዝሓተትሉ መዓልቲ ዝጅምሩ ትእዛዛት"
+      },
+      "d": {
+        "en": "From the time a divorce petition is filed, the court gives orders on spousal maintenance, child custody and maintenance, and management of property.",
+        "am": "ጥያቄው ከቀረበበት ጊዜ ጀምሮ ፍርድ ቤቱ ስለ ቀለብ፣ ስለ ልጆች ጥበቃ እና ስለ ንብረት አስተዳደር ትእዛዝ ይሰጣል።",
+        "om": "Gaaffiin dhiyaate irraa jalqabee mana murtichi deeggarsa jiraachisaa, eegumsa ijoollee fi bulchiinsa qabeenyaa irratti ajaja kenna.",
+        "ti": "ሕቶ ካብ ዝቐረበሉ እዋን ጀሚሩ ቤት ፍርዲ ብዛዕባ ቀለብ፣ ሓለዋ ቆልዑን ምሕደራ ንብረትን ትእዛዝ ይህብ።"
+      },
+      "src": [["family_code", "82(5)"]]
+    },
+    {
+      "id": "R31",
+      "origin": "pdf",
+      "sit": ["S2", "S3"],
+      "t": {
+        "en": "Equal division of common property",
+        "am": "የጋራ ንብረት እኩል መከፋፈል",
+        "om": "Qabeenya waloo wal-qixa qoodachuu",
+        "ti": "ሓባራዊ ንብረት ማዕረ ምክፍፋል"
+      },
+      "d": {
+        "en": "Common property is divided equally on divorce.",
+        "am": "የጋራ ንብረት እኩል ይከፈላል።",
+        "om": "Qabeenyi waloo wal-qixa qoodama.",
+        "ti": "ሓባራዊ ንብረት ማዕረ ይካፈል።"
+      },
+      "src": [["family_code", "90"]]
+    },
+    {
+      "id": "R32",
+      "origin": "new_draft",
+      "sit": ["S2"],
+      "t": { "en": "Compensation", "am": "ካሳ", "om": "Kaffaltii miidhaa", "ti": "ካሕሳ" },
+      "d": {
+        "en": "If the divorce is caused by one spouse and justice requires, the court may order that spouse to compensate the other.",
+        "am": "ፍቺው በአንዱ ባለትዳር ጥፋት ከሆነና ፍትሕ ቢጠይቅ ፍርድ ቤቱ ያንን ባለትዳር ለሌላው ካሳ እንዲከፍል ሊያዝ ይችላል።",
+        "om": "Hiikkaan gaa'ilaa hiriyyaa tokkoo irraa yoo ta'e fi haqni yoo barbaade, mana murtichi hiriyyaa sana hiriyyaa isaatiif kaffaltii miidhaa akka kaffaluuf ajajuu danda'a.",
+        "ti": "ምፍታሕ መርዓ ብሓደ ተመርዓዋይ ጌጋ እንተኾነን ፍትሒ እንተጠዪቑን፣ ቤት ፍርዲ ነቲ ወገን ንኻልኣይ ካሕሳ ክኸፍል ከዘዝ ይኽእል።"
+      },
+      "src": [["family_code", "84"]]
+    },
+    {
+      "id": "R33",
+      "origin": "new_draft",
+      "sit": ["S2"],
+      "t": {
+        "en": "Sharing household costs by your means",
+        "am": "ለቤተሰብ ወጪ መዋጮ",
+        "om": "Baasii maatii dandeettii keessaniin gumaachuu",
+        "ti": "ኣስተዋጽኦ ንወጻኢ ስድራቤት"
+      },
+      "d": {
+        "en": "Spouses contribute to household expenses according to their means.",
+        "am": "ባለትዳሮች ለቤተሰብ ወጪ እንደ አቅማቸው ይዋጣሉ።",
+        "om": "Hiriyyoonni gaa'ilaa baasii maatiif akka dandeettii isaaniitti gumaachu.",
+        "ti": "ሰብ መርዓ ንወጻኢ ስድራቤት ብዓቕሞም የስተዋጽኡ።"
+      },
+      "src": [["family_code", "72"]]
+    },
+    {
+      "id": "R34",
+      "origin": "pdf",
+      "sit": ["S3"],
+      "t": {
+        "en": "Property, land and inheritance",
+        "am": "ንብረት፣ መሬት እና ውርስ",
+        "om": "Qabeenya, lafa fi dhaalmaa",
+        "ti": "ንብረት፣ መሬትን ርስትን"
+      },
+      "d": {
+        "en": "Women have the right to acquire, administer, control, use and transfer property. They have equal rights with men over the use and administration of land and in inheritance.",
+        "am": "ሴቶች ንብረት የማፍራት፣ የማስተዳደር፣ የመቆጣጠር፣ የመጠቀም እና የማስተላለፍ መብት አላቸው። በመሬት አጠቃቀምና አስተዳደር እንዲሁም በውርስ ከወንዶች ጋር እኩል ናቸው።",
+        "om": "Dubartoonni qabeenya horachuu, bulchuu, to'achuu, fayyadamuu fi dabarsuuf mirga qabu. Lafa fayyadamuu fi bulchuu irrattis dhaalmaa irrattis dhiirota waliin wal-qixa.",
+        "ti": "ደቂ ኣንስትዮ ንብረት ናይ ምምራት፣ ምምሕዳር፣ ምቁጽጻር፣ ምጥቃምን ምሰጋገርን መሰል ኣለወን። ኣብ ኣጠቓቕማን ምምሕዳርን መሬት ከምኡውን ኣብ ርስቲ ምስ ደቂ ተባዕትዮ ማዕረ እየን።"
+      },
+      "src": [
+        ["constitution", "35(7)"],
+        ["rural_land", ""]
+      ]
+    },
+    {
+      "id": "R35",
+      "origin": "pdf",
+      "sit": ["S3"],
+      "t": {
+        "en": "Rural land held jointly by spouses",
+        "am": "በባልና ሚስት የተያዘ የገጠር መሬት",
+        "om": "Lafa baadiyyaa abbaa warraa fi haadha warraan waloon qabame",
+        "ti": "ሓባራዊ ሒዝ መሬት ገጠር"
+      },
+      "d": {
+        "en": "Where land is held by husband and wife, the holding certificate is prepared in the names of all joint holders (both spouses).",
+        "am": "ባልና ሚስት በጋራ የያዙት የገጠር መሬት የይዞታ ማረጋገጫ በሁለቱም ስም ይዘጋጃል።",
+        "om": "Lafti baadiyyaa abbaa warraa fi haadha warraan waloon qabame, ragaan abbummaa maqaa lamaaniin qophaa'a.",
+        "ti": "ሓዳር ዝሓዘቶ ሓባራዊ መሬት ገጠር መረጋገጺ ዋንነት ብስም ክልቲኦም ይዳሎ።"
+      },
+      "src": [["rural_land", ""]]
+    },
+    {
+      "id": "R36",
+      "origin": "new_draft",
+      "sit": ["S3"],
+      "t": {
+        "en": "Women's equal right to rural land",
+        "am": "የሴቶች የገጠር መሬት መብት",
+        "om": "Mirga dubartootaa lafa baadiyyaa",
+        "ti": "መሰል ደቂ ኣንስትዮ መሬት ገጠር"
+      },
+      "d": {
+        "en": "The proclamation recognises women's right to acquire rural land free of charge and to use it equally with men.",
+        "am": "ሴቶች የገጠር መሬትን በነፃ የማግኘትና ከወንዶች እኩል የመጠቀም መብት በአዋጅ እውቅና አግኝቷል።",
+        "om": "Labsichi mirga dubartoonni lafa baadiyyaa bilisaan argachuu fi dhiirota waliin wal-qixa itti fayyadamuu qaban beekamtii kenneera.",
+        "ti": "እቲ ኣዋጅ ደቂ ኣንስትዮ መሬት ገጠር ብዘይ ክፍሊት ናይ ምርካብን ምስ ተባዕትዮ ማዕረ ናይ ምጥቃምን መሰል ይኣምን።"
+      },
+      "src": [["rural_land_110", ""]]
+    },
+    {
+      "id": "R37",
+      "origin": "pdf",
+      "sit": ["S3", "S4"],
+      "t": {
+        "en": "Equality at work and equal pay",
+        "am": "በሥራ ላይ እኩልነት",
+        "om": "Hojii irratti wal-qixxummaa",
+        "ti": "ኣብ ስራሕ ማዕረነት"
+      },
+      "d": {
+        "en": "Women have equality in employment, promotion, pay and transfer of pension entitlements, and the right to equal pay for equal work.",
+        "am": "ሴቶች በቅጥር፣ በደረጃ እድገት፣ በደመወዝ እና በጡረታ ጥቅም ዝውውር እኩልነት አላቸው። ለእኩል ሥራ እኩል ክፍያ የማግኘት መብት አላቸው።",
+        "om": "Dubartoonni qacarrii, ol-guddina sadarkaa, mindaa fi dabarsa fayyaa penshinii irratti wal-qixxummaa qabu. Hojii wal-qixaaf kaffaltii wal-qixa argachuuf mirga qabu.",
+        "ti": "ደቂ ኣንስትዮ ኣብ ቅጥሪ፣ ደረጃ ዕብየት፣ ደሞዝን ምሰጋገር ጥቕሚ ጉልባብን ማዕረነት ኣለወን። ንማዕረ ስራሕ ማዕረ ክፍሊት ናይ ምርካብ መሰል ኣለወን።"
+      },
+      "src": [["constitution", "35(8); 42(1)(d)"]]
+    },
+    {
+      "id": "R38",
+      "origin": "pdf",
+      "sit": ["S4"],
+      "t": {
+        "en": "Maternity leave with full pay",
+        "am": "የወሊድ ፈቃድ ከሙሉ ክፍያ ጋር",
+        "om": "Eeyyama da'umsaa mindaa guutuun",
+        "ti": "ናይ ወሊድ ፍቓድ ምስ ምሉእ ክፍሊት"
+      },
+      "d": {
+        "en": "Women have the right to maternity leave with full pay. The duration is set by law and may include prenatal leave with full pay.",
+        "am": "ሴቶች ሙሉ ክፍያ ያለው የወሊድ ፈቃድ የማግኘት መብት አላቸው።",
+        "om": "Dubartoonni eeyyama da'umsaa mindaa guutuun argachuuf mirga qabu.",
+        "ti": "ደቂ ኣንስትዮ ምሉእ ክፍሊት ዘለዎ ናይ ወሊድ ፍቓድ ናይ ምርካብ መሰል ኣለወን።"
+      },
+      "src": [["constitution", "35(5)"]]
+    },
+    {
+      "id": "R39",
+      "origin": "pdf",
+      "sit": ["S4"],
+      "t": {
+        "en": "No dismissal during pregnancy",
+        "am": "በእርግዝና ጊዜ ከሥራ አለመሰናበት",
+        "om": "Yeroo ulfaa hojii irraa dhorkamuu",
+        "ti": "ኣብ እዋን ጥንሲ ካብ ስራሕ ዘይምስናብ"
+      },
+      "d": {
+        "en": "An employer may not end a woman's contract during pregnancy and until four months after confinement.",
+        "am": "አሠሪ ሴትን በእርግዝና ጊዜ እና ከወለደች በኋላ እስከ አራት ወር ድረስ ከሥራ ማሰናበት አይችልም።",
+        "om": "Hojjachiisaan yeroo ulfaa fi erga da'anii booda hanga ji'a afurii dubartii hojii irraa ittisuu hin danda'u.",
+        "ti": "ኣሰራሒ ሰበይቲ ኣብ እዋን ጥንስን ድሕሪ ምውላድን ክሳብ ኣርባዕተ ወርሒ ካብ ስራሕ ከሰናብታ ኣይክእልን።"
+      },
+      "src": [
+        ["labour", "87(6)"],
+        ["wbl", "2024"]
+      ]
+    },
+    {
+      "id": "R40",
+      "origin": "pdf",
+      "sit": ["S4"],
+      "t": {
+        "en": "Family planning and health",
+        "am": "የቤተሰብ ዕቅድ እና ጤና",
+        "om": "Karoora maatii fi fayyaa",
+        "ti": "ምምሕዳር ስድራቤትን ጥዕናን"
+      },
+      "d": {
+        "en": "Women have the right to family planning education, information and capacity, to prevent harm from pregnancy and childbirth and to protect their health.",
+        "am": "ሴቶች ከእርግዝናና ከወሊድ የሚመጣ ጉዳትን ለመከላከልና ጤናቸውን ለመጠበቅ የቤተሰብ ዕቅድ ትምህርት፣ መረጃ እና አቅም የማግኘት መብት አላቸው።",
+        "om": "Dubartoonni miidhaa ulfaa fi da'umsaa irraa of eegachuuf fi fayyaa isaanii eegachuuf barnoota karoora maatii, odeeffannoo fi dandeettii argachuuf mirga qabu.",
+        "ti": "ደቂ ኣንስትዮ ካብ ጥንስን ምውላድን ዝመጽእ ጉድኣት ንምክልኻልን ጥዕናአን ንምሕላውን ትምህርቲ ምምሕዳር ስድራቤት፣ ሓበሬታን ዓቕምን ናይ ምርካብ መሰል ኣለወን።"
+      },
+      "src": [["constitution", "35(9)"]]
+    },
+    {
+      "id": "R41",
+      "origin": "pdf",
+      "sit": ["S1"],
+      "t": {
+        "en": "Violence inside marriage or living together is a crime",
+        "am": "በጋብቻ ወይም በጋራ መኖር ውስጥ የሚፈጸም ጥቃት ወንጀል ነው",
+        "om": "Miidhaan gaa'ila ykn waliin jiraachuu keessatti raawwatamu yakka",
+        "ti": "ኣብ መርዓ ወይ ሓባራዊ ህይወት ዝፍጸም ጥቃት ገበን እዩ"
+      },
+      "d": {
+        "en": "Physical violence within marriage or cohabitation is a crime under the Criminal Code.",
+        "am": "በጋብቻ ወይም በጋራ መኖር ውስጥ የሚፈጸም አካላዊ ጥቃት በወንጀል ሕጉ ወንጀል ነው።",
+        "om": "Miidhaan qaamaa gaa'ila ykn waliin jiraachuu keessatti raawwatamu yakka dha.",
+        "ti": "ኣብ መርዓ ወይ ሓባራዊ ህይወት ዝፍጸም ኣካላዊ ጥቃት ገበን እዩ።"
+      },
+      "src": [["criminal_code", "564"]],
+      "limits": ["G2", "G4"]
+    },
+    {
+      "id": "R42",
+      "origin": "pdf",
+      "sit": ["S6"],
+      "t": {
+        "en": "Female genital mutilation/cutting is a crime",
+        "am": "የሴት ልጅ ግርዛት ወንጀል ነው",
+        "om": "Qeensa durboota (FGM) yakka",
+        "ti": "ግርዛት ደቂ ኣንስትዮ ገበን እዩ"
+      },
+      "d": {
+        "en": "Female genital mutilation/cutting is a crime under the Criminal Code.",
+        "am": "የሴት ልጅ ግርዛት በወንጀል ሕጉ ወንጀል ነው።",
+        "om": "Qeensi durboota (FGM) yakka dha.",
+        "ti": "ግርዛት ደቂ ኣንስትዮ ገበን እዩ።"
+      },
+      "src": [["criminal_code", "565-566"]]
+    },
+    {
+      "id": "R43",
+      "origin": "pdf",
+      "sit": ["S6"],
+      "t": {
+        "en": "Trafficking in women is a crime",
+        "am": "ሴቶችን ማዘዋወር ወንጀል ነው",
+        "om": "Daldala dubartootaa yakka",
+        "ti": "ንግዲ ደቂ ኣንስትዮ ገበን እዩ"
+      },
+      "d": {
+        "en": "Trafficking in women is a crime under the Criminal Code.",
+        "am": "ሴቶችን ማዘዋወር በወንጀል ሕጉ ወንጀል ነው።",
+        "om": "Daldalli dubartootaa yakka dha.",
+        "ti": "ንግዲ ደቂ ኣንስትዮ ገበን እዩ።"
+      },
+      "src": [["criminal_code", "597"]]
+    },
+    {
+      "id": "R44",
+      "origin": "pdf",
+      "sit": ["S1"],
+      "t": {
+        "en": "Rape is a crime",
+        "am": "አስገድዶ መድፈር ወንጀል ነው",
+        "om": "Humnaan wal-qunnamsiisuun yakka",
+        "ti": "ብሓይሊ ምድፋር ገበን እዩ"
+      },
+      "d": {
+        "en": "Rape is a crime under the Criminal Code. (See the known gap on rape inside marriage.)",
+        "am": "አስገድዶ መድፈር በወንጀል ሕጉ ወንጀል ነው። (በጋብቻ ውስጥ የሚፈጸም አስገድዶ መድፈርን በተመለከተ ያለውን ክፍተት ይመልከቱ።)",
+        "om": "Humnaan dirqisiisanii wal-qunnamsiisuun Seera Yakkaa keessatti yakka dha. (Hanqina gaa'ila keessatti humnaan wal-qunnamsiisuu ilaallatu ilaalaa.)",
+        "ti": "ብሓይሊ ምድፋር ኣብ ገበናዊ ሕጊ ገበን እዩ። (ኣብ መርዓ ዝፍጸም ብሓይሊ ምድፋር ዝምልከት ጉድለት ርኣዩ።)"
+      },
+      "src": [["criminal_code", "620-628"]],
+      "limits": ["G1"]
+    },
+    {
+      "id": "R45",
+      "origin": "new_draft",
+      "sit": ["S6"],
+      "t": {
+        "en": "Exploiting another person for financial gain is a crime",
+        "am": "የሌላን ሰው ለገንዘብ ጥቅም መበዝበዝ ወንጀል ነው",
+        "om": "Nama biraa bu'aa maallaqaaf fayyadamuun yakka",
+        "ti": "ንሓደ ሰብ ንጥቕሚ ገንዘብ ምምዝባል ገበን እዩ"
+      },
+      "d": {
+        "en": "Exploiting another person for financial gain (listed in the source as prostitution) is a crime under the Criminal Code.",
+        "am": "የሌላን ሰው ለገንዘብ ጥቅም መበዝበዝ በወንጀል ሕጉ ወንጀል ነው።",
+        "om": "Nama biraa bu'aa maallaqaaf fayyadamuun Seera Yakkaa keessatti yakka dha.",
+        "ti": "ንሓደ ሰብ ንጥቕሚ ገንዘብ ምምዝባል ኣብ ገበናዊ ሕጊ ገበን እዩ።"
+      },
+      "src": [["criminal_code", "634"]]
+    },
+    {
+      "id": "R46",
+      "origin": "pdf",
+      "sit": ["S6"],
+      "t": {
+        "en": "Unlawful early marriage is a crime",
+        "am": "ከሕግ ውጪ የሆነ ያለ ዕድሜ ጋብቻ ወንጀል ነው",
+        "om": "Gaa'ila umurii isaa osoo hin guunne seeraan alatti yakka",
+        "ti": "ዘይሕጋዊ ቅድሚ ዕድመ መርዓ ገበን እዩ"
+      },
+      "d": {
+        "en": "Concluding a marriage with a minor outside what the Family Code allows is a crime.",
+        "am": "ከሕግ ውጪ የሆነ ያለ ዕድሜ ጋብቻ በወንጀል ሕጉ ወንጀል ነው።",
+        "om": "Gaa'ila umurii isaa osoo hin guunne seeraan alatti raawwatame yakka dha.",
+        "ti": "ብዘይሕጋዊ ዝተፈጸመ ቅድሚ ዕድመ መርዓ ገበን እዩ።"
+      },
+      "src": [["criminal_code", "648"]],
+      "limits": ["G3"]
+    },
+    {
+      "id": "R47",
+      "origin": "pdf",
+      "sit": ["S5"],
+      "t": {
+        "en": "Protection from online hatred",
+        "am": "በመስመር ላይ ጥበቃ",
+        "om": "Toora interneetii irratti eegumsa",
+        "ti": "ኣብ መስመር ሓለዋ"
+      },
+      "d": {
+        "en": "Speech that promotes hatred or attack on grounds including gender, including on social media, is prohibited by law.",
+        "am": "በፆታ ምክንያት ጥላቻን ወይም ጥቃትን የሚያነሳሳ ንግግር፣ በማኅበራዊ ሚዲያ ላይም ቢሆን፣ በሕግ የተከለከለ ነው።",
+        "om": "Dubbiin sababa koorniyaatiin jibbiinsa ykn miidhaa kakaasu, miidiyaa hawaasaa irrattuu, seeraan dhoorkamaadha.",
+        "ti": "ብሰንኪ ጾታ ጽልኢ ወይ ጥቃት ዘተባብዕ ዘረባ፣ ኣብ ማሕበራዊ ሚድያ እኳ እንተኾነ፣ ብሕጊ ክልኩል እዩ።"
+      },
+      "src": [
+        ["hate_speech", ""],
+        ["apc", ""]
+      ]
+    },
+    {
+      "id": "R48",
+      "origin": "new_draft",
+      "sit": ["S5"],
+      "t": {
+        "en": "Protection of your personal data",
+        "am": "የግል መረጃ ጥበቃ",
+        "om": "Eegumsa ragaa dhuunfaa",
+        "ti": "ሓለዋ ውልቃዊ ዳታ"
+      },
+      "d": {
+        "en": "The proclamation covers anyone processing the personal data of people in Ethiopia. It requires a lawful basis and consent, and limits transfers abroad. (Summary from the training deck; confirm with a legal lead.)",
+        "am": "አዋጅ 1321/2024 በኢትዮጵያ የሚኖሩ ሰዎችን የግል መረጃ የሚያስተናግድ ማንኛውንም አካል ይመለከታል፤ ሕጋዊ መሠረትና ፈቃድ ይጠይቃል፤ ወደ ውጭ አገር መላክንም ይገድባል (ከሕግ ባለሙያ ያረጋግጡ)።",
+        "om": "Labsiin 1321/2024 namoota Itoophiyaa keessa jiraatan ragaa dhuunfaa isaanii kan hojjetu hunda ilaala; bu'uura seeraa fi fedhii gaafata; gara biyya alaatti dabarsuus daangeessa (ogeessa seeraatiin mirkaneeffadhaa).",
+        "ti": "ኣዋጅ 1321/2024 ኣብ ኢትዮጵያ ዝነብሩ ሰባት ውልቃዊ ዳታ ዘካይድ ዝኾነ ኣካል ይምልከት፤ ሕጋዊ መሰረትን ፍቓድን የድሊ፤ ናብ ወጻኢ ምስግጋርውን ይገድብ (ምስ ክኢላ ሕጊ ኣረጋግጹ)።"
+      },
+      "src": [
+        ["data_protection", ""],
+        ["training_deck", ""]
+      ]
+    },
+    {
+      "id": "R49",
+      "origin": "new_draft",
+      "sit": ["S5"],
+      "t": {
+        "en": "Computer crimes law",
+        "am": "የኮምፒውተር ወንጀል ሕግ",
+        "om": "Seera yakkoota kompiitaraa",
+        "ti": "ሕጊ ናይ ኮምፒተር ገበናት"
+      },
+      "d": {
+        "en": "The Computer Crime Proclamation is cited as a legal tool against online abuse. (Confirm with a legal lead.)",
+        "am": "የኮምፒውተር ወንጀል አዋጅ በመስመር ላይ ጥቃት ላይ እንደ ሕጋዊ መሣሪያ ይጠቀሳል (ከሕግ ባለሙያ ያረጋግጡ)።",
+        "om": "Labsiin Yakkoota Kompiitaraa miidhaa toora interneetii irratti meeshaa seeraa ta'ee ni eerama (ogeessa seeraatiin mirkaneeffadhaa).",
+        "ti": "ኣዋጅ ገበናት ኮምፒተር ኣብ መስመር ጥቃት ሕጋዊ መሳርሒ ኮይኑ ይጥቀስ (ምስ ክኢላ ሕጊ ኣረጋግጹ)።"
+      },
+      "src": [
+        ["computer_crime", ""],
+        ["bmc_hawassa", ""]
+      ]
+    }
+  ],
+
+  "known_gaps": [
+    {
+      "id": "G1",
+      "origin": "pdf",
+      "t": {
+        "en": "Rape inside marriage",
+        "am": "በጋብቻ ውስጥ የሚፈጸም አስገድዶ መድፈር",
+        "om": "Humnaan wal-qunnamsiisuu gaa'ila keessatti",
+        "ti": "ኣብ መርዓ ዝፍጸም ብሓይሊ ምድፋር"
+      },
+      "d": {
+        "en": "Rape is defined as intercourse outside wedlock, so rape within marriage is not clearly recognised in the law. Consult a legal professional for each case.",
+        "am": "በጋብቻ ውስጥ የሚፈጸም አስገድዶ መድፈር በሕጉ ውስጥ በግልጽ እውቅና አልተሰጠውም። ለእያንዳንዱ ጉዳይ የሕግ ባለሙያ ያማክሩ።",
+        "om": "Gaa'ila keessatti humnaan wal-qunnamsiisuun seera keessatti ifatti beekamtii hin arganne. Dhimma tokkoon tokkoon ogeessa seeraa mari'adhaa.",
+        "ti": "ኣብ መርዓ ዝፍጸም ብሓይሊ ምድፋር ኣብ ሕጊ ብግልጺ ኣፍልጦ ኣይተዋህቦን። ንነፍሲ ወከፍ ጕዳይ ሕጊ ክኢላ ተሰናኣዩ።"
+      },
+      "src": [
+        ["un_women", ""],
+        ["acaps", ""]
+      ]
+    },
+    {
+      "id": "G2",
+      "origin": "pdf",
+      "t": {
+        "en": "Article 564 covers only marriage and living together",
+        "am": "አንቀጽ 564 የሚሸፍነው ጋብቻንና አብሮ መኖርን ብቻ ነው",
+        "om": "Keewwanni 564 gaa'ila fi waliin jiraachuu qofa ilaala",
+        "ti": "ዓንቀጽ 564 መርዓን ሓባር ምንባርን ጥራይ ይሽፍን"
+      },
+      "d": {
+        "en": "The family-violence article covers marriage and cohabitation rather than all domestic relationships.",
+        "am": "የቤተሰብ ጥቃት አንቀጽ የሚሸፍነው ጋብቻንና አብሮ መኖርን ነው።",
+        "om": "Keewwanni miidhaa maatii kan ilaalu gaa'ila fi waliin jiraachuu qofa.",
+        "ti": "ዓንቀጽ ጥቃት ስድራቤት ዝሽፍን መርዓን ሓባር ምንባርን ጥራይ እዩ።"
+      },
+      "src": [
+        ["un_women", ""],
+        ["acaps", ""]
+      ]
+    },
+    {
+      "id": "G3",
+      "origin": "new_draft",
+      "t": {
+        "en": "A dispensation allows marriage below 18",
+        "am": "ከ18 ዓመት በታች ጋብቻ የሚፈቅድ ልዩ ፈቃድ አለ",
+        "om": "Hayyamni gaa'ila umurii 18 gadi ni dandeessisa",
+        "ti": "ካብ 18 ዓመት ትሕቲ መርዓ ዝፈቅድ ፍሉይ ፍቓድ ኣሎ"
+      },
+      "d": {
+        "en": "The Minister of Justice can allow marriage up to two years below the minimum age for serious cause. Equality Now urges removing this exception.",
+        "am": "የፍትሕ ሚኒስትር በከባድ ምክንያት ከዝቅተኛው ዕድሜ እስከ ሁለት ዓመት በታች ጋብቻ ሊፈቅድ ይችላል። Equality Now ይህ ልዩነት እንዲወገድ ያሳስባል።",
+        "om": "Ministirri Haqaa sababa cimaadhaaf umurii gadii irraa hanga waggaa lamaa gaa'ila hayyamuu danda'a. Equality Now ciccitaan kun akka ka'u gaafata.",
+        "ti": "ሚኒስተር ፍትሒ ብከቢድ ምኽንያት ካብ ዝተሓተ ዕድመ ክሳብ ክልተ ዓመት ትሕቲ መርዓ ክፈቅድ ይኽእል። Equality Now እዚ ፍሉይ ፍቓድ ክእለ የተባብዕ።"
+      },
+      "src": [["equality_now", ""]]
+    },
+    {
+      "id": "G4",
+      "origin": "new_draft",
+      "t": {
+        "en": "No single law covering all forms of domestic violence",
+        "am": "ሁሉንም የቤተሰብ ጥቃት ዓይነቶች የሚሸፍን አንድ ሕግ የለም",
+        "om": "Seerri tokko miidhaa maatii bifa hunda hin haguugu",
+        "ti": "ኩሎም ዓይነታት ጥቃት ስድራቤት ዝሽፍን ሓደ ሕጊ የለን"
+      },
+      "d": {
+        "en": "The World Bank's Women, Business and the Law profile finds no domestic-violence law covering all forms.",
+        "am": "የዓለም ባንክ ሴቶች፣ ንግድና ሕግ መገለጫ ሁሉንም ዓይነት የሚሸፍን የቤተሰብ ጥቃት ሕግ እንደሌለ ይገልጻል።",
+        "om": "Baankiin Addunyaa Women, Business and the Law keessatti seera miidhaa maatii bifa hunda haguuggu hin argine jedha.",
+        "ti": "ናይ ባንክ ዓለም Women, Business and the Law መግለጺ ኩሎም ዓይነታት ዝሽፍን ሕጊ ጥቃት ስድራቤት ከምዘየለ የረድእ።"
+      },
+      "src": [["wbl", "2024"]]
+    },
+    {
+      "id": "G5",
+      "origin": "new_draft",
+      "t": {
+        "en": "Family Code coverage differs by region",
+        "am": "የቤተሰብ ሕጉ ተፈጻሚነት በክልል ይለያያል",
+        "om": "Seerri Maatii naannoo irratti garaagarummaa qaba",
+        "ti": "ተግባራዊነት ሕጊ ስድራቤት ብክልሊ ይፈላለ"
+      },
+      "d": {
+        "en": "The Revised Family Code applies in Addis Ababa, Dire Dawa and federal institutions; regions have their own family laws. Check which law applies where the person lives.",
+        "am": "የተሻሻለው የቤተሰብ ሕግ በአዲስ አበባ፣ በድሬዳዋና በፌዴራል ተቋማት ይሠራል፤ ክልሎች የራሳቸው የቤተሰብ ሕግ አላቸው። ሰውየው በሚኖርበት ቦታ የሚሠራውን ሕግ ያረጋግጡ።",
+        "om": "Seerri Maatii Foyyaa'e Finfinnee, Dire Dawaa fi dhaabbilee federaalaa keessatti hojiirra oola; naannooleen seera maatii mataa isaanii qabu. Bakka namni itti jiraatu seera hojiirra oolu mirkaneeffadhaa.",
+        "ti": "እቲ ዝተመሓየሸ ሕጊ ስድራቤት ኣብ ኣዲስ ኣበባ፣ ድሬዳዋን ፌደራላዊ ትካላትን ይሰርሕ፤ ክልላት ናይ ርእሰን ሕጊ ስድራቤት ኣለወን። ኣብቲ ሰብ ዝነብረሉ ቦታ ዝስራሕ ሕጊ ኣረጋግጹ።"
+      },
+      "src": [["family_code", ""]]
+    },
+    {
+      "id": "G6",
+      "origin": "new_draft",
+      "t": {
+        "en": "Laws change and practice can differ",
+        "am": "ሕጎች ይሻሻላሉ፤ አሠራርም ከሕጉ ሊለይ ይችላል",
+        "om": "Seerri ni jijjiirama; hojiin seera irraa adda ta'uu danda'a",
+        "ti": "ሕግታት ይሕደሱ፤ ኣተገባብራ ካብ ሕጊ ክፈላለ ይኽእል"
+      },
+      "d": {
+        "en": "Laws can be amended and practice often differs from the law. Check the current text with a legal lead; for a real case contact EWLA through 7711.",
+        "am": "ሕጎች ሊሻሻሉ ይችላሉ፤ አሠራርም ብዙ ጊዜ ከሕጉ ይለያል። የአሁኑን ጽሑፍ ከሕግ ባለሙያ ያረጋግጡ፤ ለእውነተኛ ጉዳይ EWLAን በ7711 ያነጋግሩ።",
+        "om": "Seerri ni foyyaa'a; hojiin yeroo baay'ee seera irraa adda. Barreeffama ammaa ogeessa seeraatiin mirkaneeffadhaa; dhimma dhugaaf EWLA 7711 irratti qunnamaa.",
+        "ti": "ሕግታት ክምሓየሹ ይኽእሉ፤ ኣተገባብራ ብዙሕ ጊዜ ካብ ሕጊ ይፈላለ። ናይ ሕጂ ጽሑፍ ምስ ክኢላ ሕጊ ኣረጋግጹ፤ ንቕንዕ ጕዳይ ንEWLA ብ7711 ደውሉ።"
+      },
+      "src": [["ewla_unfpa", ""]]
+    }
+  ],
+
+  "myths": [
+    {
+      "id": "M1",
+      "origin": "new_draft",
+      "related": ["R26"],
+      "myth": {
+        "en": "\"If the house or money is registered in my husband's name, it is only his.\"",
+        "am": "«ቤቱ ወይም ገንዘቡ በባለቤቴ ስም ከተመዘገበ የእሱ ብቻ ነው።»",
+        "om": "\"Manni ykn maallaqni maqaa abbaa warraa koottiin yoo galmaa'e kan isaa qofa.\"",
+        "ti": "«ገዛ ወይ ገንዘብ ብስም ሰብኣይ እንተተመዝገበ ናይኡ ጥራይ እዩ።»"
+      },
+      "fact": {
+        "en": "Income and property gained during marriage are presumed common property even if registered in one name, unless that spouse proves sole ownership.",
+        "am": "በጋብቻ ጊዜ የተገኘ ገቢና ንብረት በአንድ ሰው ስም ቢመዘገብም፣ ያ ባለትዳር ብቸኛ ባለቤትነቱን እስካላረጋገጠ ድረስ የጋራ ነው።",
+        "om": "Galiin fi qabeenyi yeroo gaa'ilaa argame maqaa nama tokkootiin galmaa'ee illee, hiriyyaan sun abbummaa isaa qofa osoo hin mirkaneessin, qabeenya waloo dha.",
+        "ti": "ኣብ እዋን መርዓ ዝተረኽበ እቶትን ንብረትን ብስም ሓደ እኳ እንተተመዝገበ፣ እቲ ተመርዓዋይ ጥራይ ዋና ምዃኑ ክሳብ ዘይኣረጋገጸ ሓባራዊ እዩ።"
+      },
+      "src": [["family_code", "62-63"]]
+    },
+    {
+      "id": "M2",
+      "origin": "new_draft",
+      "related": ["R26"],
+      "myth": {
+        "en": "\"My husband can sell our house or land on his own.\"",
+        "am": "«ባለቤቴ ቤታችንን ወይም መሬታችንን ብቻውን መሸጥ ይችላል።»",
+        "om": "\"Abbaan warraa koo mana ykn lafa keenya isuma qofaa gurguruu danda'a.\"",
+        "ti": "«ሰብኣየይ ገዛናን መሬትናን ንበይኑ ክሸጦ ይኽእል።»"
+      },
+      "fact": {
+        "en": "Both spouses must agree to sell, mortgage or give away common immovable property.",
+        "am": "የጋራ ቋሚ ንብረትን ለመሸጥ፣ ለማስያዝ ወይም በስጦታ ለመስጠት የሁለቱም ስምምነት ያስፈልጋል።",
+        "om": "Qabeenya waloo kan hin socho'ne gurguruuf, qabsiisuuf ykn kennaaf waliigaltee lamaanii barbaachisa.",
+        "ti": "ሓባራዊ ዘይንቀሳቐስ ንብረት ንምሻጥ፣ ንምስዕዓር ወይ ንምሃብ ስምምዕ ክልቲኦም የድልዮ።"
+      },
+      "src": [["family_code", "66-68"]]
+    },
+    {
+      "id": "M3",
+      "origin": "new_draft",
+      "related": ["R39"],
+      "myth": {
+        "en": "\"My employer can fire me because I am pregnant.\"",
+        "am": "«አሠሪዬ ስለፀነስኩ ከሥራ ሊያባርረኝ ይችላል።»",
+        "om": "\"Hojjachiisaan koo ulfaa waan ta'eef hojii irraa na baasuu danda'a.\"",
+        "ti": "«ኣሰራሒይ ስለዝጠነስኩ ካብ ስራሕ ከሰናብተኒ ይኽእል።»"
+      },
+      "fact": {
+        "en": "An employer may not end a woman's contract during pregnancy and until four months after confinement.",
+        "am": "አሠሪ ሴትን በእርግዝና ጊዜ እና ከወለደች በኋላ እስከ አራት ወር ድረስ ከሥራ ማሰናበት አይችልም።",
+        "om": "Hojjachiisaan yeroo ulfaa fi erga da'anii booda hanga ji'a afurii dubartii hojii irraa baasuu hin danda'u.",
+        "ti": "ኣሰራሒ ሰበይቲ ኣብ እዋን ጥንስን ድሕሪ ምውላድን ክሳብ ኣርባዕተ ወርሒ ካብ ስራሕ ከሰናብታ ኣይክእልን።"
+      },
+      "src": [["labour", "87(6)"]]
+    },
+    {
+      "id": "M4",
+      "origin": "new_draft",
+      "related": ["R05"],
+      "myth": {
+        "en": "\"Custom or tradition can override a woman's rights.\"",
+        "am": "«ልማድ ወይም ባህል የሴትን መብት ሊሽር ይችላል።»",
+        "om": "\"Aadaan ykn duudhaan mirga dubartootaa irra darbuu danda'a.\"",
+        "ti": "«ልምዲ ወይ ባህሊ መሰል ሰበይቲ ክሰርዝ ይኽእል።»"
+      },
+      "fact": {
+        "en": "The Constitution is the supreme law and customary practice that contradicts it has no effect. Harmful customs that oppress women are prohibited.",
+        "am": "ሕገ መንግሥቱ የበላይ ሕግ ነው፤ የሚቃረነው ልማዳዊ አሠራር ውጤት የለውም። ሴቶችን የሚጨቁኑ ጎጂ ልማዶች የተከለከሉ ናቸው።",
+        "om": "Heerri Mootummaa seera ol-aanaa dha; duudhaan isa faallessu dhiibbaa hin qabu. Aadaaleen miidhaa dubartoota cunqursan dhoorkamaadha.",
+        "ti": "ሕገ መንግስቲ ላዕለዋይ ሕጊ እዩ፤ ዝጻረር ልማዳዊ ኣተገባብራ ውጽኢት የብሉን። ደቂ ኣንስትዮ ዝጭቁኑ ጎድኣዊ ልምድታት ክልኩላት እዮም።"
+      },
+      "src": [["constitution", "9(1); 35(4)"]]
+    },
+    {
+      "id": "M5",
+      "origin": "new_draft",
+      "related": ["R24", "R25"],
+      "myth": {
+        "en": "\"A marriage of a girl under 18 is valid if her family agrees.\"",
+        "am": "«ቤተሰቧ ከተስማማ ከ18 ዓመት በታች የሆነች ልጅ ጋብቻ ልክ ነው።»",
+        "om": "\"Gaa'illi durba umurii 18 gadii maatiin yoo waliigalan seera qabeessa dha.\"",
+        "ti": "«ስድራቤታ እንተተሰማሚዑ መርዓ ካብ 18 ዓመት ትሕቲ ዝኾነት ጓል ሕጋዊ እዩ።»"
+      },
+      "fact": {
+        "en": "The minimum age is 18. A marriage under 18 can be dissolved at the request of any interested person or the public prosecutor. The Minister of Justice alone may grant a dispensation of up to two years for serious cause.",
+        "am": "ዝቅተኛው ዕድሜ 18 ነው። ከ18 ዓመት በታች የተፈጸመ ጋብቻ በማንኛውም ባለጉዳይ ወይም በዐቃቤ ሕግ ጥያቄ ሊፈርስ ይችላል። እስከ ሁለት ዓመት ድረስ በከባድ ምክንያት ሊፈቅድ የሚችለው የፍትሕ ሚኒስትር ብቻ ነው።",
+        "om": "Umurii gadii waggaa 18 dha. Gaa'illi umurii 18 gadi raawwatame gaaffii nama dhimmi ilaaluun ykn abbaa alangaatiin diigamuu danda'a. Ministirri Haqaa qofti sababa cimaadhaaf hanga waggaa lamaatti hayyamuu danda'a.",
+        "ti": "ዝተሓተ ዕድመ 18 እዩ። ካብ 18 ዓመት ትሕቲ ዝተፈጸመ መርዓ ብዝኾነ ተሓላቒ ወይ ብዐቃቢ ሕጊ ሕቶ ክፈርስ ይኽእል። ብከቢድ ምኽንያት ክሳብ ክልተ ዓመት ክፈቅድ ዝኽእል ሚኒስተር ፍትሒ ጥራይ እዩ።"
+      },
+      "src": [["family_code", "7; 31"]]
+    }
+  ],
+
+  "safety_tips": {
+    "origin": "new_draft",
+    "note": "General safety guidance, NOT from the legal sources. Have EWLA or a trained GBV counsellor review before launch.",
+    "items": [
+      {
+        "id": "T1",
+        "t": {
+          "en": "Save 7711 and 991 in your phone under a neutral name.",
+          "am": "7711ን እና 991ን በስልክዎ ውስጥ በገለልተኛ ስም ያስቀምጡ።",
+          "om": "7711 fi 991 bilbila keessan keessatti maqaa walaba jedhuun kaa'aa.",
+          "ti": "7711ን 991ን ኣብ ስልክኩም ብዘይሕለፍ ስም ሓዙ።"
+        }
+      },
+      {
+        "id": "T2",
+        "t": {
+          "en": "Write down dates and what happened, and keep photos or medical papers with a person you trust.",
+          "am": "ቀኖችን እና የተከሰተውን ይጻፉ፤ ፎቶዎችን ወይም የሕክምና ወረቀቶችን ከሚያምኑት ሰው ጋር ያስቀምጡ።",
+          "om": "Guyyaawwanii fi wanta ta'e barreessaa; suuraa ykn waraqaa yaalii nama amantan biratti kaa'aa.",
+          "ti": "ዕለታትን ዝተኸሰተን ጽሓፉ፤ ስእልታት ወይ ሕክምናዊ ወረቐት ምስ እትኣምንዎ ሰብ ሕለዉ።"
+        }
+      },
+      {
+        "id": "T3",
+        "t": {
+          "en": "Keep your ID and important papers ready in a place you can reach quickly.",
+          "am": "መታወቂያዎን እና ጠቃሚ ወረቀቶችን በፍጥነት ሊደርሱበት በሚችሉት ቦታ ዝግጁ ያድርጉ።",
+          "om": "Waraqaa eenyummaa fi waraqaawwan barbaachisoo bakka battalumatti argattan qopheessaa.",
+          "ti": "መንነትኩምን ኣገደስቲ ወረቓቕትን ብቅልጡፍ ክትረኽብዎ ኣብ እትኽእሉ ቦታ ኣዳልዉ።"
+        }
+      },
+      {
+        "id": "T4",
+        "t": {
+          "en": "Plan a safe place and a person you could go to if you need to leave quickly.",
+          "am": "በፍጥነት መውጣት ቢያስፈልግዎ የሚሄዱበትን ደህንነቱ የተጠበቀ ቦታ እና ሰው አስቀድመው ያስቡ።",
+          "om": "Yoo battalumatti ba'uun barbaachise bakka nageenya qabu fi nama deemuu dandeessan dursitanii yaadaa.",
+          "ti": "ቅልጡፍ ምውጻእ እንተድልዩ ዝትከዱሉ ውሑስ ቦታን ሰብን ኣቐዲምኩም ሕሰቡ።"
+        }
+      }
+    ]
+  },
+
+  "sources": [
+    "Constitution of the FDRE (1995): refworld.org; servat.unibe.ch/icl/et00000_.html; natlex.ilo.org; UN Women Global Gender Equality Constitutional Database",
+    "Revised Family Code, Proclamation 213/2000 (Federal Negarit Gazeta, Extraordinary Issue No. 1/2000); FAOLEX copy",
+    "Criminal Code of the FDRE, 2004; Cornell Law School Gender Justice Initiative summary of Arts 564-648",
+    "Labour Proclamation 1156/2019, Art. 87(6) (ILO NATLEX; World Bank WBL: Ethiopia, 2024)",
+    "Rural Land Administration and Use Proclamation 456/1997; Proclamation 1324/2024; IGAD briefs on women's land rights",
+    "Equality Now (2024), Family laws and protection of women and girls from violence: Ethiopia",
+    "UN Women Ethiopia Country Gender Equality Profile (2024); ACAPS GBV secondary data review (2025); APC legal analysis; Safe by Design training deck (2026); Safe Path README",
+    "EWLA and UNFPA Ethiopia on the 7711 hotline"
+  ],
+
+  "dev_notes": {
+    "data_issues_found_in_source_pdfs": [
+      "Amharic and Tigrinya PDFs show stray 'b' tags around the note and help lines (e.g. 'bማስታወሻ፦/b'): a broken bold marker. Fixed in this file.",
+      "Labour law is cited as 1156/2011 in the Amharic/Oromo/Tigrinya cards and 1156/2019 in the English guide; same law (Ethiopian vs Gregorian year). Same for hate speech 1185/2012 vs 1185/2020. Keep one convention in the UI and state it.",
+      "Amharic/Tigrinya/Oromo cards cite Family Code 7 and 31 for age; the English guide also cites Art. 35 for the six-month/two-year rule. R25 carries 31; 35.",
+      "The three local-language cards were one row per theme and omit Criminal Code Art. 634, the rights in Constitution Chapter Three (Art. 18-20, 27-33, 38-44), affirmative measures (35(3)), consultation (35(6)), compensation (FC 84), household contributions (FC 72), personal property (FC 57/59/64) and the data/computer-crime laws. They are added here as new_draft.",
+      "Rural land cites (R34, R35, R36) have blank article numbers because the sources give none: do not invent them; ask a legal lead."
+    ],
+    "product_ideas_english_only": [
+      "Situation finder: 3 tappable questions that route to a situation (S1-S8) instead of asking people to know the law.",
+      "Quick exit button on every screen plus a neutral app icon/name; clear history in one tap.",
+      "Audio for every card in all three local languages, for low-literacy users; offline-first, low-data.",
+      "Show a 'reviewed by / last verified' badge on every card; hide or grey out cards whose language review_status is still draft.",
+      "Myth vs fact cards (myths[]) as a shareable, low-text format.",
+      "Always show the 'limits and gaps' box (known_gaps[]) next to rights so the app never over-promises.",
+      "Report-a-translation-problem button feeding the reviewer; store only the card id and text, never personal data.",
+      "Glossary (consent, maintenance, custody, common property, divorce by mutual consent) with audio, still to be written and reviewed.",
+      "Directory of verified one-stop centres with 'last verified' date, filled only after phone verification.",
+      "Do not store or log any real personal data (hackathon rule)."
+    ]
+  }
+}

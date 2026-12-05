@@ -1,0 +1,47 @@
+{
+  "serviceCode": "*000#",
+  "title": "SIMULATION - not a real USSD service",
+  "language": {
+    "screen": "Choose language: 1 English 2 Amharic 3 Afaan Oromoo 4 Tigrinya",
+    "warning": "Some phones cannot show Geez script. Latin/English fallback is shown.",
+    "options": { "1": "en", "2": "am", "3": "om", "4": "ti" }
+  },
+  "menus": {
+    "en": {
+      "main": "Safe Path demo: 1 Help now 2 Medical 3 Legal 4 Safe place 5 What to say 6 Privacy",
+      "1": "Help now: Call 7711 or Police 991. Move to a safer place if you can. 9 Back 0 Exit",
+      "2": "Medical: One-Stop Centers can offer confidential care. Call 7711 for guidance. 9 Back 0 Exit",
+      "3": "Legal: EWLA offers confidential legal support. Call +251 11 550 8394. 9 Back 0 Exit",
+      "4": "Safe place: Consider a trusted person or safe public place. Do not confront danger. 9 Back 0 Exit",
+      "5": "Say: I need help. I am at __. I am safe to talk now. Ask what support is available. 9 Back 0 Exit",
+      "6": "Privacy: Real phone calls may appear in call history. Use a safer phone when possible. 9 Back 0 Exit"
+    },
+    "am": {
+      "main": "Safe Path demo: 1 አስቸኳይ እርዳታ 2 ሕክምና 3 ሕግ 4 ደህና ቦታ 5 ምን ልበል 6 ግላዊነት",
+      "1": "ለእርዳታ 7711 ወይም ፖሊስ 991 ይደውሉ። ከቻሉ ወደ ደህና ቦታ ይሂዱ። 9 ተመለስ 0 ውጣ",
+      "2": "ሕክምና፦ One-Stop ማዕከላት ሚስጥራዊ እርዳታ ይሰጣሉ። 7711 ይደውሉ። 9 ተመለስ 0 ውጣ",
+      "3": "ሕጋዊ እርዳታ፦ EWLA ሚስጥራዊ ድጋፍ ይሰጣል። +251 11 550 8394 ይደውሉ። 9 ተመለስ 0 ውጣ",
+      "4": "ደህና ቦታ፦ የሚታመን ሰው ወይም ደህና የህዝብ ቦታ ይፈልጉ። 9 ተመለስ 0 ውጣ",
+      "5": "ይበሉ፦ እርዳታ እፈልጋለሁ። ያለሁበት __ ነው። አሁን መነጋገር ደህና ነው። 9 ተመለስ 0 ውጣ",
+      "6": "ግላዊነት፦ በእውነተኛ ስልክ ጥሪ ታሪክ ሊታይ ይችላል። ከቻሉ ደህና ስልክ ይጠቀሙ። 9 ተመለስ 0 ውጣ"
+    },
+    "om": {
+      "main": "Safe Path demo: 1 Gargaarsa 2 Fayyaa 3 Seera 4 Bakka nageenyaa 5 Maal jedhu 6 Iccitii",
+      "1": "Gargaarsa: 7711 ykn Poolisii 991 bilbili. Yoo dandeesse bakka nageenyaa deemi. 9 Deebi'i 0 Ba'i",
+      "2": "Fayyaa: One-Stop Center gargaarsa iccitii ni kenna. 7711 bilbili. 9 Deebi'i 0 Ba'i",
+      "3": "Seera: EWLA gargaarsa seeraa ni kenna. +251 11 550 8394 bilbili. 9 Deebi'i 0 Ba'i",
+      "4": "Bakka nageenyaa: nama amanamu ykn bakka uummataa nageenyaa barbaadi. 9 Deebi'i 0 Ba'i",
+      "5": "Jedhi: Gargaarsa nan barbaada. Ani __ jira. Amma haasa'uun nageenya qaba. 9 Deebi'i 0 Ba'i",
+      "6": "Iccitii: Bilbilli dhugaa seenaa bilbilaa keessatti mul'achuu danda'a. 9 Deebi'i 0 Ba'i"
+    },
+    "ti": {
+      "main": "Safe Path demo: 1 ሓገዝ 2 ሕክምና 3 ሕጊ 4 ውሑስ ቦታ 5 እንታይ ክብል 6 ግላውነት",
+      "1": "ሓገዝ፦ 7711 ወይ ፖሊስ 991 ደውል። እንተኺኢልካ ናብ ውሑስ ቦታ ኪድ። 9 ተመለስ 0 ውጻእ",
+      "2": "ሕክምና፦ One-Stop Center ምስጢራዊ ሓገዝ ይህብ። 7711 ደውል። 9 ተመለስ 0 ውጻእ",
+      "3": "ሕጊ፦ EWLA ምስጢራዊ ሓገዝ ይህብ። +251 11 550 8394 ደውል። 9 ተመለስ 0 ውጻእ",
+      "4": "ውሑስ ቦታ፦ ዝእመን ሰብ ወይ ውሑስ ቦታ ድለ። 9 ተመለስ 0 ውጻእ",
+      "5": "በል፦ ሓገዝ ደልየ። ኣነ __ ኣለኹ። ሕጂ ምዝራብ ውሑስ እዩ። 9 ተመለስ 0 ውጻእ",
+      "6": "ግላውነት፦ ናይ ሓቂ ጻውዒት ኣብ ታሪኽ ስልኪ ክርአ ይኽእል። 9 ተመለስ 0 ውጻእ"
+    }
+  }
+}

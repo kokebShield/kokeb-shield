@@ -1,0 +1,68 @@
+[
+  {
+    "id": "opt-danger-now",
+    "iconId": "shield-alert",
+    "label": {
+      "en": "I'm in danger now",
+      "am": "[DRAFT TRANSLATION NEEDED] I'm in danger now",
+      "om": "[DRAFT TRANSLATION NEEDED] I'm in danger now",
+      "ti": "[DRAFT TRANSLATION NEEDED] I'm in danger now"
+    },
+    "targetCardId": "card-danger-now"
+  },
+  {
+    "id": "opt-need-doctor",
+    "iconId": "stethoscope",
+    "label": {
+      "en": "I need a doctor",
+      "am": "[DRAFT TRANSLATION NEEDED] I need a doctor",
+      "om": "[DRAFT TRANSLATION NEEDED] I need a doctor",
+      "ti": "[DRAFT TRANSLATION NEEDED] I need a doctor"
+    },
+    "targetCardId": "card-need-doctor"
+  },
+  {
+    "id": "opt-legal-help",
+    "iconId": "scale",
+    "label": {
+      "en": "I need legal help",
+      "am": "[DRAFT TRANSLATION NEEDED] I need legal help",
+      "om": "[DRAFT TRANSLATION NEEDED] I need legal help",
+      "ti": "[DRAFT TRANSLATION NEEDED] I need legal help"
+    },
+    "targetCardId": "card-legal-help"
+  },
+  {
+    "id": "opt-safe-place",
+    "iconId": "home",
+    "label": {
+      "en": "I need a safe place",
+      "am": "[DRAFT TRANSLATION NEEDED] I need a safe place",
+      "om": "[DRAFT TRANSLATION NEEDED] I need a safe place",
+      "ti": "[DRAFT TRANSLATION NEEDED] I need a safe place"
+    },
+    "targetCardId": "card-safe-place"
+  },
+  {
+    "id": "opt-money-transport",
+    "iconId": "wallet",
+    "label": {
+      "en": "I need money or transport",
+      "am": "[DRAFT TRANSLATION NEEDED] I need money or transport",
+      "om": "[DRAFT TRANSLATION NEEDED] I need money or transport",
+      "ti": "[DRAFT TRANSLATION NEEDED] I need money or transport"
+    },
+    "targetCardId": "card-money-transport"
+  },
+  {
+    "id": "opt-talk-someone",
+    "iconId": "phone-call",
+    "label": {
+      "en": "I want to talk to someone",
+      "am": "[DRAFT TRANSLATION NEEDED] I want to talk to someone",
+      "om": "[DRAFT TRANSLATION NEEDED] I want to talk to someone",
+      "ti": "[DRAFT TRANSLATION NEEDED] I want to talk to someone"
+    },
+    "targetCardId": "card-talk-someone"
+  }
+]

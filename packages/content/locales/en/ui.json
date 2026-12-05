@@ -1,0 +1,96 @@
+{
+  "status": "reviewed",
+  "TODO_REVIEW": false,
+  "reviewed_by": "Sosena (Phase 3 English baseline)",
+  "reviewed_at": "2026-12-04",
+  "calculator": {
+    "title": "Calc Plus",
+    "clear": "C",
+    "equals": "="
+  },
+  "nav": {
+    "home": "Home",
+    "immediate_safety": "Immediate Safety",
+    "support_options": "Support Options",
+    "rights": "Rights",
+    "digital_safety": "Digital Safety",
+    "services": "Support Directory",
+    "care": "Care (72h)",
+    "support": "Support",
+    "more": "More"
+  },
+  "actions": {
+    "exit": "Exit",
+    "talk_to_person": "Talk to a person",
+    "back": "Back",
+    "next": "Next",
+    "close": "Close",
+    "call_helpline": "Call helpline",
+    "change_language": "Language"
+  },
+  "privacy_meter": {
+    "label": "Privacy level",
+    "high": "High privacy (on-device only)",
+    "medium": "Standard privacy",
+    "low": "Shared or monitored risk"
+  },
+  "badges": {
+    "ai": "AI",
+    "draft_not_reviewed": "Draft, not reviewed",
+    "translation_pending": "Translation pending, showing English",
+    "synthetic": "SYNTHETIC DEMO"
+  },
+  "helper": {
+    "title": "Help Chat",
+    "welcome": "Hello. I'm here to help you understand your options, find support and learn how to use Safe Path.\n\nYou don't have to explain everything at once. You can type or speak in your preferred language. You decide what you want to share.",
+    "safety_notice": "AI Guide · Not monitored · Cannot send help automatically",
+    "voice": {
+      "start": "Speak",
+      "stop": "Stop recording",
+      "recording": "Recording… tap Stop when finished",
+      "preview_label": "Review and edit your voice transcript before sending:",
+      "confirm_send": "Send transcript",
+      "cancel": "Cancel",
+      "listen": "Listen",
+      "pause": "Pause",
+      "resume": "Resume",
+      "stop_audio": "Stop",
+      "replay": "Replay",
+      "privacy_note": "No background recording. Audio is not stored by Safe Path."
+    },
+    "cards": {
+      "how_it_works": {
+        "title": "How Safe Path works",
+        "summary": "Learn what Safe Path does, how privacy works, and how to use each tool."
+      },
+      "feel_safe": {
+        "title": "I need to feel safe",
+        "summary": "Explore immediate safety options at your own pace, without pressure."
+      },
+      "health_care": {
+        "title": "Health and medical care",
+        "summary": "Understand the 72-hour care guide, wash/preserve choices, and clinics."
+      },
+      "know_rights": {
+        "title": "Know my rights",
+        "summary": "Plain-language information on support and reporting options."
+      },
+      "find_help": {
+        "title": "Find someone to help",
+        "summary": "Browse healthcare, legal aid, shelters, counselling, and helplines."
+      },
+      "protect_info": {
+        "title": "Protect my information",
+        "summary": "Understand the Evidence Vault, Tell-once Passport, and what stays local."
+      },
+      "phone_safety": {
+        "title": "My phone isn't safe",
+        "summary": "Practical digital safety for devices, accounts, and location sharing."
+      },
+      "help_someone": {
+        "title": "Help someone I care about",
+        "summary": "How to support a friend or family member without pressure or judgment."
+      }
+    }
+  }
+}

@@ -1,0 +1,212 @@
+### Safe Path API v1 — REST Client Examples (Synthetic Local Dev Only)
+### Works with VS Code REST Client / JetBrains HTTP Client against `pnpm dev:api`.
+
+@baseUrl = http://127.0.0.1:3001/api/v1
+@portalOrigin = http://localhost:5174
+@serviceId = svc-synth-001
+@targetServiceId = svc-synth-002
+
+### ---------------------------------------------------------------------------
+### Public Discovery & Health
+### ---------------------------------------------------------------------------
+
+### Health check
+GET {{baseUrl}}/health
+
+### List synthetic support services (filterable by type, region, language, capacity_status)
+GET {{baseUrl}}/services?region=Synthetic%20Region%20A&page=1&limit=20
+
+### Get single synthetic service by id
+GET {{baseUrl}}/services/{{serviceId}}
+
+### ---------------------------------------------------------------------------
+### Survivor Encrypted Passports (Zero-Knowledge Server Storage)
+### ---------------------------------------------------------------------------
+### Note: ciphertext & iv below are valid base64 dummy placeholders only (never real data).
+### Client encryption keys travel out-of-band (e.g. URL `#` fragment / QR) and NEVER hit this API.
+
+# @name createPassport
+POST {{baseUrl}}/passports
+Content-Type: application/json
+
+{
+  "ciphertext": "c3ludGhldGljLWVuY3J5cHRlZC1wYXlsb2FkLWJ5dGVz",
+  "iv": "AQIDBAUGBwgJCgsM",
+  "scopes": ["triage_summary"],
+  "routing": "{{serviceId}}",
+  "codeWord": "river-cedar-stone",
+  "consent": true
+}
+
+### Capture values from createPassport response before running status/revoke:
+@passportId = {{createPassport.response.body.$.id}}
+@passportCode = {{createPassport.response.body.$.code}}
+@revokeToken = {{createPassport.response.body.$.revokeToken}}
+
+### Check passport status via revokeToken
+POST {{baseUrl}}/passports/status
+Content-Type: application/json
+
+{
+  "code": "{{passportCode}}",
+  "revokeToken": "{{revokeToken}}"
+}
+
+### Check passport status via optional codeWord
+POST {{baseUrl}}/passports/status
+Content-Type: application/json
+
+{
+  "code": "{{passportCode}}",
+  "codeWord": "river-cedar-stone"
+}
+
+### Revoke passport & irreversibly wipe ciphertext + IV in DB
+DELETE {{baseUrl}}/passports/{{passportId}}
+Content-Type: application/json
+
+{
+  "revokeToken": "{{revokeToken}}"
+}
+
+### ---------------------------------------------------------------------------
+### AI Shell (Disabled by default), Receipts, Simulated USSD / SMS / Alerts
+### ---------------------------------------------------------------------------
+
+### AI classify shell (AI_ENABLED=false returns disabled fallback, zero outbound calls)
+POST {{baseUrl}}/ai/classify
+Content-Type: application/json
+
+{
+  "text": "synthetic classification probe",
+  "language": "en",
+  "smartAssistOptIn": false
+}
+
+### Fetch Ed25519 verification public key
+GET {{baseUrl}}/receipts/public-key
+
+### Sign a SHA-256 hex digest for tamper-evident receipt proof
+POST {{baseUrl}}/receipts/sign
+Content-Type: application/json
+
+{
+  "hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "clientTimestamp": "2026-12-04T12:00:00.000Z"
+}
+
+### Simulated USSD menu probe
+POST {{baseUrl}}/ussd
+Content-Type: application/json
+
+{
+  "sessionId": "sim-session-001",
+  "serviceCode": "*000#",
+  "text": ""
+}
+
+### Simulated inbound SMS probe
+POST {{baseUrl}}/sms/inbound
+Content-Type: application/json
+
+{
+  "keyword": "HELP",
+  "locale": "en"
+}
+
+### Simulated coarse alert (notifies opted-in responders only; no auto-dispatch)
+POST {{baseUrl}}/alerts
+Content-Type: application/json
+
+{
+  "kind": "checkin",
+  "regionCoarse": "Synthetic Region A"
+}
+
+### ---------------------------------------------------------------------------
+### Staff Portal Auth & Operations (Requires Origin + x-safepath-csrf: 1 + Cookie)
+### ---------------------------------------------------------------------------
+### Obtain local password & TOTP secret from `pnpm seed` stdout output.
+
+### Step 1: Staff login (sets pre-MFA httpOnly sp_staff_session cookie)
+POST {{baseUrl}}/auth/login
+Origin: {{portalOrigin}}
+x-safepath-csrf: 1
+Content-Type: application/json
+
+{
+  "email": "admin@synthetic.local",
+  "password": "REPLACE_WITH_PNPM_SEED_PASSWORD"
+}
+
+### Step 2: Verify 6-digit TOTP MFA (rotates session cookie)
+POST {{baseUrl}}/auth/mfa
+Origin: {{portalOrigin}}
+x-safepath-csrf: 1
+Content-Type: application/json
+
+{
+  "code": "123456"
+}
+
+### Inspect authenticated staff profile
+GET {{baseUrl}}/auth/me
+
+### Redeem a survivor passport at receiving service
+POST {{baseUrl}}/staff/passports/redeem
+Origin: {{portalOrigin}}
+x-safepath-csrf: 1
+Content-Type: application/json
+
+{
+  "code": "{{passportCode}}"
+}
+
+### List metadata-only intake queue for current service
+GET {{baseUrl}}/staff/intake?page=1&limit=20
+
+### Update passport intake status (redeemed -> accepted | referred | closed)
+PATCH {{baseUrl}}/staff/passports/{{passportId}}/status
+Origin: {{portalOrigin}}
+x-safepath-csrf: 1
+Content-Type: application/json
+
+{
+  "status": "accepted"
+}
+
+### Create warm handoff referral to another synthetic service
+POST {{baseUrl}}/staff/referrals
+Origin: {{portalOrigin}}
+x-safepath-csrf: 1
+Content-Type: application/json
+
+{
+  "passportId": "{{passportId}}",
+  "toServiceId": "{{targetServiceId}}"
+}
+
+### Update owning service capacity status (available | limited | full | paused)
+PATCH {{baseUrl}}/staff/service/capacity
+Origin: {{portalOrigin}}
+x-safepath-csrf: 1
+Content-Type: application/json
+
+{
+  "capacity_status": "limited"
+}
+
+### Query k-anonymized service gaps (responder or admin role; K_ANON_MIN = 5)
+GET {{baseUrl}}/staff/gaps?region=Synthetic%20Region%20A
+
+### Query paginated audit log metadata (admin role only)
+GET {{baseUrl}}/staff/audit?page=1&limit=25
+
+### Subscribe to role-filtered SSE stream
+GET {{baseUrl}}/staff/stream
+Accept: text/event-stream
+
+### Logout and revoke staff session
+POST {{baseUrl}}/auth/logout
+Origin: {{portalOrigin}}
+x-safepath-csrf: 1

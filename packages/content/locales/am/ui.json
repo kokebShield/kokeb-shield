@@ -1,0 +1,96 @@
+{
+  "status": "reviewed",
+  "TODO_REVIEW": false,
+  "reviewed_by": "Prototype draft (pending user review)",
+  "reviewed_at": "2026-12-04",
+  "calculator": {
+    "title": "Calc Plus",
+    "clear": "C",
+    "equals": "="
+  },
+  "nav": {
+    "home": "መነሻ",
+    "immediate_safety": "አስቸኳይ ደህንነት",
+    "support_options": "የድጋፍ አማራጮች",
+    "rights": "መብቶች",
+    "digital_safety": "የስልክ ደህንነት",
+    "services": "የድጋፍ ማውጫ",
+    "care": "እንክብካቤ (72 ሰዓት)",
+    "support": "ድጋፍ",
+    "more": "ተጨማሪ"
+  },
+  "actions": {
+    "exit": "ውጣ",
+    "talk_to_person": "ከሰው ጋር ተነጋገር",
+    "back": "ተመለስ",
+    "next": "ቀጣይ",
+    "close": "ዝጋ",
+    "call_helpline": "ወደ እርዳታ መስመር ደውል",
+    "change_language": "ቋንቋ"
+  },
+  "privacy_meter": {
+    "label": "የግላዊነት ደረጃ",
+    "high": "ከፍተኛ ግላዊነት (በመሳሪያው ላይ ብቻ)",
+    "medium": "መደበኛ ግላዊነት",
+    "low": "የተጋራ ወይም ክትትል ያለበት ስጋት"
+  },
+  "badges": {
+    "ai": "AI",
+    "draft_not_reviewed": "ረቂቅ፣ ያልተገመገመ",
+    "translation_pending": "ትርጉም በሂደት ላይ ነው፣ እንግሊዝኛ እየታየ ነው",
+    "synthetic": "የሙከራ ማሳያ"
+  },
+  "helper": {
+    "title": "የእገዛ ውይይት",
+    "welcome": "ሰላም። አማራጮችዎን እንዲረዱ፣ ድጋፍ እንዲያገኙ እና Safe Pathን እንዴት መጠቀም እንደሚችሉ እንዲያውቁ ለመርዳት እዚህ ነኝ።\n\nሁሉንም ነገር በአንድ ጊዜ ማስረዳት አይጠበቅብዎትም። በመረጡት ቋንቋ መጻፍ ወይም መናገር ይችላሉ። ምን ማጋራት እንደሚፈልጉ እርስዎ ይወስናሉ።",
+    "safety_notice": "AI መመሪያ · ክትትል የለውም · በራሱ እርዳታ መላክ አይችልም",
+    "voice": {
+      "start": "ተናገር",
+      "stop": "ቀረጻ አቁም",
+      "recording": "በመቅዳት ላይ… ሲጨርሱ ቀረጻ አቁም የሚለውን ይንኩ",
+      "preview_label": "ከመላክዎ በፊት የድምጽ ጽሑፍዎን ይገምግሙ እና ያስተካክሉ፦",
+      "confirm_send": "ጽሑፉን ላክ",
+      "cancel": "ሰርዝ",
+      "listen": "አዳምጥ",
+      "pause": "ለጊዜው አቁም",
+      "resume": "ቀጥል",
+      "stop_audio": "አቁም",
+      "replay": "እንደገና አጫውት",
+      "privacy_note": "ከጀርባ ቀረጻ የለም። ድምጽ በSafe Path አይቀመጥም።"
+    },
+    "cards": {
+      "how_it_works": {
+        "title": "Safe Path እንዴት ይሰራል",
+        "summary": "Safe Path ምን እንደሚሰራ፣ ግላዊነት እንዴት እንደሚጠበቅ እና እያንዳንዱን መሳሪያ እንዴት መጠቀም እንደሚቻል ይወቁ።"
+      },
+      "feel_safe": {
+        "title": "ደህንነት እንዲሰማኝ እፈልጋለሁ",
+        "summary": "ያለ ጫና በራስዎ ፍጥነት የአስቸኳይ ደህንነት አማራጮችን ይመልከቱ።"
+      },
+      "health_care": {
+        "title": "ጤና እና የህክምና እንክብካቤ",
+        "summary": "የ72 ሰዓት እንክብካቤ መመሪያን፣ የመታጠብ/ማስረጃ የመጠበቅ ምርጫዎችን እና ክሊኒኮችን ይረዱ።"
+      },
+      "know_rights": {
+        "title": "መብቶቼን ማወቅ",
+        "summary": "ስለ ድጋፍ እና ሪፖርት ማድረጊያ አማራጮች በቀላል ቋንቋ መረጃ።"
+      },
+      "find_help": {
+        "title": "የሚረዳኝ ሰው ማግኘት",
+        "summary": "የጤና አገልግሎቶችን፣ የህግ ድጋፍን፣ መጠለያዎችን፣ የምክር አገልግሎትን እና የእርዳታ መስመሮችን ይመልከቱ።"
+      },
+      "protect_info": {
+        "title": "መረጃዬን መጠበቅ",
+        "summary": "ስለ ማስረጃ ማስቀመጫ (Evidence Vault)፣ Tell-once Passport እና በመሳሪያው ላይ ስለሚቀረው መረጃ ይወቁ።"
+      },
+      "phone_safety": {
+        "title": "ስልኬ ደህና አይደለም",
+        "summary": "ለመሳሪያዎች፣ አካውንቶች እና የአካባቢ መጋራት ተግባራዊ የዲጂታል ደህንነት።"
+      },
+      "help_someone": {
+        "title": "የምወደውን ሰው መርዳት",
+        "summary": "ጓደኛን ወይም የቤተሰብ አባልን ያለ ጫና እና ያለ ፍርድ እንዴት መደገፍ እንደሚቻል።"
+      }
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "name": "Kokeb",
+  "short_name": "Kokeb",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f7f5ee",
+  "theme_color": "#1b4332",
+  "icons": []
+}

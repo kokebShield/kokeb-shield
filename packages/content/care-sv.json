@@ -1,0 +1,27 @@
+[
+  {
+    "id": "care-sv-window-01",
+    "type": "care_item",
+    "category": "sexual",
+    "title": "Time-sensitive health care",
+    "body": "After sexual violence, visiting a health clinic or one-stop centre soon can help with medical care and support. You do not have to decide everything at once. TODO_REVIEW: exact medical care windows and clinical guidance must be confirmed by a nurse.",
+    "status": "draft",
+    "TODO_REVIEW": true,
+    "safety_critical": true,
+    "source": "TODO_REVIEW: source pending",
+    "locales": ["en"],
+    "timeframe": "TODO_REVIEW: nurse to confirm care window"
+  },
+  {
+    "id": "care-sv-psychosocial-02",
+    "type": "care_item",
+    "category": "sexual",
+    "title": "Talking with a health worker or counsellor",
+    "body": "You may want to speak with a trained nurse or counsellor about how you are feeling and what care options are available to you. TODO_REVIEW: psychosocial care referral framing to be reviewed by a counsellor.",
+    "status": "draft",
+    "TODO_REVIEW": true,
+    "safety_critical": false,
+    "source": "TODO_REVIEW: source pending",
+    "locales": ["en"]
+  }
+]
